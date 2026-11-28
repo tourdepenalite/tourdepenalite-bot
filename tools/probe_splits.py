@@ -44,21 +44,37 @@ for o in root["O"]:
             if isinstance(v, str):
                 parents[v].append((o["I"], "[]"))
 short = lambda t: (t or "").split(",")[0].split(".")[-1]
-print("TYPES", Counter(short(t) for t in types.values()).most_common(60))
-# props des types interessants
-for tname in ("BTHShot", "BTHShooting", "BTHResult", "Competitor", "Starter", "Result"):
-    ids = [i for i, t in types.items() if short(t).startswith(tname)]
-    if ids:
-        print(f"PROPS[{tname}] n={len(ids)}", sorted(props[ids[0]].items())[:40])
-shots = [i for i, t in types.items() if short(t) == "BTHShooting"]
-for sid in shots[:2]:
-    print("\nCHAIN for", sid, props[sid])
-    cur, depth = sid, 0
-    while cur and depth < 8:
+parents = defaultdict(list)
+for oid, pr in props.items():
+    for k, v in pr.items():
+        if isinstance(v, str) and v.startswith("$:"):
+            parents[v].append((oid, k))
+for cid, items in coll.items():
+    for v in items:
+        if isinstance(v, str) and v.startswith("$:"):
+            parents[v].append((cid, "[]"))
+for did, m in dicts.items():
+    for k, v in m.items():
+        if isinstance(v, str) and v.startswith("$:"):
+            parents[v].append((did, f"[{k}]"))
+shootings = [i for i, t in types.items() if short(t) == "BTHShooting"]
+for sid in shootings[:3]:
+    print("\nCHAIN", sid, props[sid].get("Code"), props[sid].get("Target"))
+    cur = sid
+    for depth in range(9):
         ps = parents.get(cur) or []
         if not ps:
-            break
+            print("  (racine)"); break
         pid, via = ps[0]
         scal = {k: v for k, v in props[pid].items() if not (isinstance(v, str) and v.startswith("$:"))}
-        print(f"  <- {pid} {short(types.get(pid))} via {via} scalars={json.dumps(scal, ensure_ascii=False)[:500]}")
-        cur, depth = pid, depth + 1
+        refs = {k: v for k, v in props[pid].items() if isinstance(v, str) and v.startswith("$:")}
+        print(f"  <- {pid} {short(types.get(pid))} via {via} n_parents={len(ps)} scal={json.dumps(scal, ensure_ascii=False)[:400]} refs={list(refs)[:12]}")
+        cur = pid
+bth = [i for i, t in types.items() if short(t) == "BTHCompetitor"]
+print("\nBTHCompetitor", props[bth[0]] if bth else None)
+st = [i for i, t in types.items() if short(t) == "BTHStarter"]
+print("BTHStarter", props[st[0]] if st else None)
+comp = [i for i, t in types.items() if short(t) == "Competitor" and not props[i].get("IsTeam")]
+print("Competitor(athlete)", props[comp[0]] if comp else None)
+units = [i for i, t in types.items() if short(t) in ("Unit", "BTHUnit")]
+for u in units: print("UNIT", u, short(types[u]), {k: v for k, v in props[u].items() if not str(v).startswith("$:")})
