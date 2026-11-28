@@ -340,6 +340,26 @@
     "18110842304214425"
    ],
    "published": "2026-11-28T15:16:11.704656+01:00"
+  },
+  "post:BT2627SWRLCP01MXRL": {
+   "kind": "relais",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP01MXRL/20261128154131_s_01.jpg"
+   ],
+   "story_urls": [],
+   "caption": "La France 2e du relais, sans aucun tour de pénalité 🥈\nRelais de biathlon en Coupe du monde : la Norvège s'impose.\nLes Bleus terminent 2e, avec 0 tour de pénalité.\nUn relais propre, et une belle place sur le podium.\nUn relais sans pénalité, ça vous donne confiance pour la suite ?\n\n#biathlon #kontiolahti #relais #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : La France 2e du relais, sans aucun tour de pénalité 🥈 (visuel 1/1)"
+   ],
+   "created": "2026-11-28T16:41:20.976623+01:00",
+   "expires": "2026-11-29T12:41:20.976623+01:00",
+   "files": [
+    "out/post_BT2627SWRLCP01MXRL/s_01.jpg"
+   ],
+   "ig_id": "18034831373880780",
+   "ig_story_ids": [],
+   "published": "2026-11-28T16:41:20.976623+01:00"
   }
  },
  "tg_offset": 969544682,
