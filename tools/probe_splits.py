@@ -1,21 +1,39 @@
-"""Sonde 9 : donnees compactes d'un relais reel (prototype du Reel relais)."""
+"""Sonde 10 : peut-on obtenir l'ordre des cibles ? SessionInfo, Stats, StatItems, autres methodes."""
+import base64
+import gzip
 import json
+import re
 import sys
+import zlib
 
 sys.path.insert(0, ".")
-from tdp.ibu import Client  # noqa: E402
+from tdp.ibu import Client, SITE  # noqa: E402
 
 c = Client()
-RID = "BT2526SWRLCP01SWRL"
-res = c.get("Results", RaceId=RID)
-an = {}
-for t in [f"LAP{i}" for i in range(1, 13)] + [f"CRS{i}" for i in range(1, 13)]:
-    an[t] = {x["IBUId"]: x.get("TotalTime") for x in (c.get("AnalyticResults", RaceId=RID, TypeId=t).get("Results") or [])}
-keep = ("IBUId", "IsTeam", "Name", "FamilyName", "GivenName", "Nat", "Bib", "Leg", "Rank", "IRM", "Shootings", "ShootingTotal",
-        "TotalTime", "Behind", "LegRank", "TeamRankAfterLeg")
-rows = [{k: r.get(k) for k in keep} for r in res["Results"]]
-comp = res.get("Competition") or {}
-print("DATA_BEGIN")
-print(json.dumps({"comp": {k: comp.get(k) for k in ("RaceId", "km", "ShortDescription", "DisciplineId", "catId")}, "rows": rows, "an": an},
-                 ensure_ascii=False, separators=(",", ":")))
-print("DATA_END")
+RID = "BT2627SWRLCP01SWIN"
+for m, p in (("SessionInfo", {"RaceId": RID}), ("SessionInfo", {"raceId": RID}), ("Stats", {"RaceId": RID}),
+             ("StatItems", {"RaceId": RID}), ("ShootingDetails", {"RaceId": RID}), ("Shootings", {"RaceId": RID}),
+             ("Targets", {"RaceId": RID}), ("RangeDetails", {"RaceId": RID}), ("LiveData", {"RaceId": RID})):
+    try:
+        r = c.s.get(f"{SITE}modules/sportapi/api/{m}", params={**p, "apikey": c.key}, timeout=30)
+        print(f"\n== {m} {r.status_code} {r.headers.get('content-type')} len={len(r.content)}")
+        body = r.content
+        print("head:", body[:300])
+        try:
+            d = r.json()
+            print("json keys:", list(d)[:20] if isinstance(d, dict) else type(d), json.dumps(d, ensure_ascii=False)[:800])
+            if isinstance(d, dict):
+                for k, v in d.items():
+                    if isinstance(v, str) and len(v) > 200:
+                        raw = v.encode()
+                        for name, fn in (("b64", lambda x: base64.b64decode(x)), ("b64+gzip", lambda x: gzip.decompress(base64.b64decode(x))),
+                                         ("b64+zlib", lambda x: zlib.decompress(base64.b64decode(x))), ("b64+raw", lambda x: zlib.decompress(base64.b64decode(x), -15))):
+                            try:
+                                out = fn(raw)
+                                print(f"  {k} {name} ok len={len(out)}:", out[:600])
+                            except Exception as exc:  # noqa: BLE001
+                                print(f"  {k} {name} fail {str(exc)[:60]}")
+        except Exception:
+            pass
+    except Exception as exc:  # noqa: BLE001
+        print(m, "ERR", exc)
