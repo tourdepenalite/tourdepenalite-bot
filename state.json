@@ -301,6 +301,26 @@
     "18079967891752074"
    ],
    "published": "2026-11-28T14:05:52.688450+01:00"
+  },
+  "post:BT2627SWRLCP01MXSR": {
+   "kind": "relais",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP01MXSR/20261128131108_s_01.jpg"
+   ],
+   "story_urls": [],
+   "caption": "🥉 La France 3e du relais, zéro tour de pénalité\n\nLa Suède s'impose en relais de biathlon en Coupe du monde.\nLes Bleus montent sur le podium sans aucun tour de pénalité.\nUn relais propre au tir, ça change tout.\n\nQuel relais français t'a le plus marqué cette saison ? Dis-le en commentaire.\n\n#biathlon #kontiolahti #relais #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : 🥉 La France 3e du relais, zéro tour de pénalité (visuel 1/1)"
+   ],
+   "created": "2026-11-28T14:11:02.811949+01:00",
+   "expires": "2026-11-29T10:11:02.811949+01:00",
+   "files": [
+    "out/post_BT2627SWRLCP01MXSR/s_01.jpg"
+   ],
+   "ig_id": "18118837736335209",
+   "ig_story_ids": [],
+   "published": "2026-11-28T14:11:02.811949+01:00"
   }
  },
  "tg_offset": 969544682,
@@ -363,7 +383,7 @@
   },
   "BT2627SWRLCP01MXSR": {
    "sig": "60d9e2e71eff80365f4abc7e071d2e07",
-   "status": "Unofficial | Unofficial"
+   "status": "Final | Unofficial"
   }
  }
 }
