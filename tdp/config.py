@@ -23,7 +23,8 @@ SCHEDULE = {
     "bleus": {"weekday": 1, "hour": 9},        # mardi 9h
     "duel": {"weekday": 1, "hour": 13},        # mardi 13h
     "anniversaire_hour": 9,                     # chaque jour, 9h
-    "leaders": {"weekday": 0, "hour": 18},     # lundi 18h, une semaine sur deux (semaines ISO paires)
+    "leaders": {"weekday": 0, "hour": 18},
+    "profils": {"weekday": 3, "hour": 9},      # jeudi 9h : profils des 5 meilleurs Francais et Francaises     # lundi 18h, une semaine sur deux (semaines ISO paires)
 }
 LEADERS_MIN_RACES = 3        # courses individuelles minimum pour figurer dans les meilleurs tireurs / skieurs
 REEL = os.environ.get("TDP_REEL", "1") == "1"   # Reel « Revivre la course » apres chaque course individuelle

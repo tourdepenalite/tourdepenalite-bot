@@ -726,3 +726,38 @@ def season_leaders(season_races: list[tuple[dict, list[dict]]], min_races: int =
     ski, ski_fr = top([a for a in pool if a["ski_avg"] is not None], lambda a: (a["ski_avg"], -a["n"], a["name"]))
     return {"shoot": shoot, "shoot_fr": shoot_fr, "ski": ski, "ski_fr": ski_fr, "pool": len(pool)}
 
+
+PROFILE_AXES = [("perf", "Résultat"), ("ski", "Ski"), ("hit", "Réussite au tir"), ("shoot", "Vitesse de tir"), ("range", "Pas de tir")]
+
+
+def profile(races: list[tuple[dict, list[dict]]], ibu: str) -> dict | None:
+    """Profil d'un athlete sur un ensemble de courses individuelles : 5 notes de 0 a 100, chacune etant la position
+    dans le peloton de la course (100 = meilleur, 0 = dernier), moyennee sur les courses.
+    Resultat (classement), ski (temps de parcours), reussite au tir (% de balles touchees), vitesse de tir
+    (temps de tir pur), pas de tir (temps passe au stand)."""
+    acc = {k: [] for k, _ in PROFILE_AXES}
+    n_races = 0
+
+    def pct(rank, n):
+        return 100.0 * (n - rank) / (n - 1) if n > 1 else 100.0
+    for _, rows in races:
+        me = next((r for r in rows if r["ibu"] == ibu and r["rank"]), None)
+        if not me:
+            continue
+        n_races += 1
+        fin = [r for r in rows if r["rank"]]
+        acc["perf"].append(pct(me["rank"], len(fin)))
+        for key, field in (("ski", "ski"), ("shoot", "shoot"), ("range", "range")):
+            vals = [r[field] for r in fin if r.get(field)]
+            if me.get(field) and vals:
+                rank = 1 + sum(1 for v in vals if v[0] < me[field][0])
+                acc[key].append(pct(rank, len(vals)))
+        rates = [(r["shots"] - (r["misses_total"] or 0)) / r["shots"] for r in fin if r["shots"]]
+        if me["shots"] and rates:
+            mine = (me["shots"] - (me["misses_total"] or 0)) / me["shots"]
+            rank = 1 + sum(1 for v in rates if v > mine)
+            acc["hit"].append(pct(rank, len(rates)))
+    if not n_races:
+        return None
+    return {"n": n_races, **{k: (round(sum(v) / len(v)) if v else None) for k, v in acc.items()}}
+

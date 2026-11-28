@@ -221,7 +221,7 @@ def do_publish(st: dict, key: str):
 KIND_FR = {"apres_course": "Post après course", "avant_course": "Avant course", "reel": "Reel", "depart": "Story « C'est parti ! »",
            "grille": "Story grille de départ", "programme": "Programme", "classement": "Classement général",
            "bilan": "Bilan du lundi", "bleus": "Carrousel des Bleu·es", "duel": "Duel du mardi", "an_dernier": "L'an dernier ici",
-           "anniversaire": "Story anniversaire", "relais": "Post après relais", "leaders": "Meilleurs tireurs et skieurs"}
+           "anniversaire": "Story anniversaire", "relais": "Post après relais", "leaders": "Meilleurs tireurs et skieurs", "profils": "Profils des Bleus (jeudi)"}
 
 
 def notify_published(key: str, p: dict):
@@ -944,6 +944,47 @@ def p_leaders(st, S: Season, ev):
     produce(st, f"leaders:{ev['EventId']}", "leaders", slides, cap["caption"])
 
 
+def p_profils(st, S: Season, key: str):
+    """Jeudi 9h : profils des 5 meilleurs Francais et des 5 meilleures Francaises (general), du 5e au 1er,
+    en alternant femmes et hommes ; radar dernier week-end / saison. Seules les courses d'avant ce jeudi comptent."""
+    today = NOW.date()
+    races = [(m, r) for m, r in S.finished_races() if not m["relay"] and m["start"].date() < today]
+    if not races:
+        return
+    last_ev = max(races, key=lambda x: x[0]["start"])[0]["event_id"]
+    site = next(m["site"] for m, _ in races if m["event_id"] == last_ev)
+    week_label = f"Week-end : {site}"
+    tops = {}
+    for cat in ("SW", "SM"):
+        gen = [g for g in stats.standings(S.c, S.id, cat) if g["nat"] == config.HOME_NAT][:5]
+        cat_races = [(m, r) for m, r in races if m["cat"] == cat]
+        tops[cat] = []
+        for i, g in enumerate(gen):
+            season = stats.profile(cat_races, g["ibu"])
+            if not season:
+                continue
+            week = stats.profile([(m, r) for m, r in cat_races if m["event_id"] == last_ev], g["ibu"])
+            tops[cat].append((i + 1, g, season, week))
+    order = []
+    for rank in range(5, 0, -1):
+        for cat in ("SW", "SM"):
+            order += [(cat, x) for x in tops[cat] if x[0] == rank]
+    if not order:
+        return
+    slides, facts = [], []
+    for i, (cat, (fr_rank, g, season, week)) in enumerate(order):
+        slides.append(templates.profile_slide(cat, g, g.get("rank"), fr_rank, g.get("score", 0), week, season, week_label, i + 1, len(order)))
+        lab = "Française" if cat == "SW" else "Français"
+        facts.append(f"{lab} n°{fr_rank} : {g['name']} ({g.get('rank')}e au général). Notes saison /100 : "
+                     + ", ".join(f"{l.lower()} {season[k]}" for k, l in stats.PROFILE_AXES if season.get(k) is not None)
+                     + (". Dernier week-end : " + ", ".join(f"{l.lower()} {week[k]}" for k, l in stats.PROFILE_AXES if week.get(k) is not None) if week else ". Absent du dernier week-end") + ".")
+    fb = ["📊 Le profil des 5 meilleurs Français et Françaises", "Ski, tir, pas de tir : leurs forces, le dernier week-end et sur la saison.",
+          "Notes sur 100 : 100 = meilleur du peloton, 50 = milieu de peloton.", "Qui a le profil le plus complet ? 👇"]
+    cap = captions.generic("profils radar des meilleurs Français (notes de 0 à 100 par rapport au peloton)", "\n".join(facts),
+                           "Le profil des Bleus", "\n".join(fb), ["profil", "equipedefrance"])
+    produce(st, key, "profils", slides, cap["caption"])
+
+
 # ================================================================ boucle
 
 def finished(st: dict, key: str) -> bool:
@@ -1020,6 +1061,8 @@ def _run(st: dict, now: dt.datetime):
             todo.append((f"bleus:{done['EventId']}:{cat}", lambda cat=cat: p_bleus(st, S, done, cat)))
     if done and at(now, config.SCHEDULE["duel"]):
         todo.append((f"duel:{done['EventId']}", lambda: p_duel(st, S, done)))
+    if at(now, config.SCHEDULE["profils"]) and S.finished_races():
+        todo.append((f"profils:{now.date().isoformat()}", lambda: p_profils(st, S, f"profils:{now.date().isoformat()}")))
     if done and at(now, config.SCHEDULE["leaders"]) and now.isocalendar()[1] % 2 == 0:
         todo.append((f"leaders:{done['EventId']}", lambda: p_leaders(st, S, done)))
     todo += birthdays_todo(st, S, now)

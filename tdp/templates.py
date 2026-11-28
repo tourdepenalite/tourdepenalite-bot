@@ -964,3 +964,69 @@ def leaders_slide(cat: str, kind: str, rows: list[dict], fr: dict | None, min_ra
 <div style='position:absolute;top:420px;left:72px;right:72px'>{lines}{fr_line}</div>"""
     return page(body, "Saison", "Tir et ski", idx, total)
 
+
+SEASON_COLOR = "#1d8a5a"   # serie « saison » (validee CVD contre le rose et le violet)
+
+
+def _radar(week: dict | None, season: dict, color: str, size: int = 880) -> str:
+    """Radar 5 axes (0-100) : saison en vert pointille, dernier week-end en couleur pleine."""
+    import math
+    from .stats import PROFILE_AXES
+    cx = cy = size / 2
+    R = size / 2 - 190
+    n = len(PROFILE_AXES)
+    ang = [-math.pi / 2 + 2 * math.pi * i / n for i in range(n)]
+    pt = lambda i, v: (cx + R * (v / 100) * math.cos(ang[i]), cy + R * (v / 100) * math.sin(ang[i]))
+    grid = ""
+    for lvl in (25, 50, 75, 100):
+        pts = " ".join(f"{pt(i, lvl)[0]:.1f},{pt(i, lvl)[1]:.1f}" for i in range(n))
+        grid += f"<polygon points='{pts}' fill='none' stroke='var(--line)' stroke-width='{2 if lvl == 100 else 1.5}'/>"
+    axes = ""
+    for i, (_, lab) in enumerate(PROFILE_AXES):
+        x, y = pt(i, 100)
+        axes += f"<line x1='{cx}' y1='{cy}' x2='{x:.1f}' y2='{y:.1f}' stroke='var(--line)' stroke-width='1.5'/>"
+        lx, ly = pt(i, 128)
+        anchor = "middle" if abs(lx - cx) < 20 else ("start" if lx > cx else "end")
+        axes += f"<text x='{lx:.1f}' y='{ly + 8:.1f}' text-anchor='{anchor}' font-size='26' font-weight='800' fill='var(--ink)'>{e(lab)}</text>"
+    axes += f"<text x='{cx + 6}' y='{cy - R * 0.5 + 22:.1f}' font-size='18' fill='var(--muted)'>50</text>"
+
+    def poly(d, col, dash, fill):
+        vals = [(d.get(k) if d.get(k) is not None else 0) for k, _ in PROFILE_AXES]
+        pts = " ".join(f"{pt(i, v)[0]:.1f},{pt(i, v)[1]:.1f}" for i, v in enumerate(vals))
+        dots = "".join(f"<circle cx='{pt(i, v)[0]:.1f}' cy='{pt(i, v)[1]:.1f}' r='9' fill='{col}' stroke='var(--bg)' stroke-width='3'/>"
+                       for i, v in enumerate(vals))
+        return (f"<polygon points='{pts}' fill='{col}' fill-opacity='{fill}' stroke='{col}' stroke-width='4' "
+                f"stroke-linejoin='round' {'stroke-dasharray=\'14 10\'' if dash else ''}/>{dots}")
+    series = poly(season, SEASON_COLOR, True, 0.06) + (poly(week, color, False, 0.16) if week else "")
+    return f"<svg width='{size}' height='{size}' viewBox='0 0 {size} {size}'>{grid}{axes}{series}</svg>"
+
+
+def profile_slide(cat: str, a: dict, gen_rank: int | None, fr_rank: int, score: int, week: dict | None, season: dict,
+                  week_label: str, idx: int, total: int) -> str:
+    """Profil d'un.e Francais.e : radar dernier week-end / saison, et le detail des 5 notes."""
+    from .stats import PROFILE_AXES
+    set_cat(cat)
+    fem = cat == "SW"
+    o = ordinal_f if fem else ordinal
+    color = config.FLASH_BY_CAT.get(cat, O)
+    rows = "".join(
+        f"<div style='display:flex;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:23px;font-weight:700'>"
+        f"<span style='flex:1;color:var(--soft)'>{e(lab)}</span>"
+        f"<span class='num' style='width:150px;text-align:right;font-weight:900;color:{color}'>{(week or {}).get(k) if week and week.get(k) is not None else '-'}</span>"
+        f"<span class='num' style='width:150px;text-align:right;font-weight:900;color:{SEASON_COLOR}'>{season.get(k) if season.get(k) is not None else '-'}</span></div>"
+        for k, lab in PROFILE_AXES)
+    legend = (f"<div style='display:flex;gap:30px;font-size:24px;font-weight:800;margin-top:6px'>"
+              f"<span><span style='display:inline-block;width:34px;height:6px;background:{color};vertical-align:middle;margin-right:10px'></span>{e(week_label)}{'' if week else ' (absent' + ('e' if fem else '') + ')'}</span>"
+              f"<span><span style='display:inline-block;width:34px;height:0;border-top:5px dashed {SEASON_COLOR};vertical-align:middle;margin-right:10px'></span>Saison ({season['n']} course{'s' if season['n'] > 1 else ''})</span></div>")
+    gen = f"{o(gen_rank)} au général · {score} pts" if gen_rank else ""
+    body = f"""<div style='position:absolute;top:150px;left:72px;right:72px;display:flex;align-items:flex-end;gap:24px'>
+<div style='font-size:150px;font-weight:900;line-height:.8;color:{color}'>{fr_rank}</div>
+<div style='flex:1'>{kicker(('FRANÇAISE' if fem else 'FRANÇAIS') + ' N°' + str(fr_rank) + ' · PROFIL')}
+<div style='font-size:28px;color:{GREY};font-weight:700;margin-top:6px'>{e(a['first'])}</div>
+<div class='fr' style='font-size:{58 if len(a['last']) < 13 else 46}px;font-weight:900;text-transform:uppercase;line-height:1'>{e(a['last'])}</div>
+<div style='font-size:24px;color:var(--soft);font-weight:700;margin-top:6px'>{e(gen)}</div></div></div>
+<div style='position:absolute;top:300px;left:100px;height:640px;overflow:visible'><div style='margin-top:-85px'>{_radar(week, season, color)}</div></div>
+<div style='position:absolute;top:960px;left:72px;right:72px'>{legend}
+<div style='display:flex;font-size:18px;color:{MUTED};font-weight:800;letter-spacing:.08em;margin-top:10px'><span style='flex:1'>NOTE /100 (100 = MEILLEUR DU PELOTON)</span><span style='width:150px;text-align:right'>WEEK-END</span><span style='width:150px;text-align:right'>SAISON</span></div>{rows}</div>"""
+    return page(body, "Profils des Bleu·es", week_label, idx, total)
+

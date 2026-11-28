@@ -191,6 +191,17 @@ def test_season_leaders():
     assert L["shoot"][0]["pct"] == 100 and L["shoot"][0]["hits"] == 60
 
 
+def test_profile():
+    r = lambda ibu, rank, ski, sh, rng, miss: {"ibu": ibu, "rank": rank, "ski": (ski, 0), "shoot": (sh, 0), "range": (rng, 0),
+                                               "shots": 20, "misses_total": miss}
+    race = ({}, [r("a", 1, 100, 30, 120, 0), r("b", 2, 101, 25, 110, 2), r("c", 3, 99, 35, 130, 4)])
+    p = stats.profile([race], "a")
+    assert p == {"n": 1, "perf": 100, "ski": 50, "hit": 100, "shoot": 50, "range": 50}
+    p = stats.profile([race, race], "c")
+    assert p["perf"] == 0 and p["ski"] == 100 and p["n"] == 2
+    assert stats.profile([race], "zz") is None
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
