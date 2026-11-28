@@ -24,6 +24,9 @@ for key in ("SMIN",):
 for ibu, d in out["MXRL"]["session"].items():
     for code, v in d.items():
         v.pop("arrival_us", None)
-print("DATA_BEGIN")
-print(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+import base64, zlib
+blob = base64.b64encode(zlib.compress(json.dumps(out, separators=(",", ":")).encode(), 9)).decode()
+print("DATA_BEGIN", len(blob))
+for i in range(0, len(blob), 4000):
+    print("D|" + blob[i:i + 4000])
 print("DATA_END")
