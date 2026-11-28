@@ -53,10 +53,15 @@ for cid, items in coll.items():
     for v in items:
         if isinstance(v, str) and v.startswith("$:"):
             parents[v].append((cid, "[]"))
+g2id = {v: k for k, v in strings.items() if isinstance(v, str) and len(v) == 22}
 for did, m in dicts.items():
-    for k, v in m.items():
-        if isinstance(v, str) and v.startswith("$:"):
-            parents[v].append((did, f"[{k}]"))
+    for k, v in list(m.items()):
+        if isinstance(v, str):
+            vid = v if v.startswith("$:") else g2id.get(v)
+            if vid:
+                m[k] = vid
+                parents[vid].append((did, f"[{k}]"))
+print("DICT sample", list(dicts.items())[:3])
 shootings = [i for i, t in types.items() if short(t) == "BTHShooting"]
 for sid in shootings[:3]:
     print("\nCHAIN", sid, props[sid].get("Code"), props[sid].get("Target"))
