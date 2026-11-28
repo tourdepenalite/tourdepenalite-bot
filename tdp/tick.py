@@ -211,10 +211,34 @@ def do_publish(st: dict, key: str):
         p["ig_story_ids"] = [publish.publish_story(u) for u in stories]
         p["status"] = "published"
         p["published"] = (NOW or dt.datetime.now(config.TZ)).isoformat()
+        notify_published(key, p)
     except Exception as exc:
         p["status"] = "failed"
         p["error"] = str(exc)[:500]
         publish.notify(f"⚠️ Échec de publication {key} : {exc}")
+
+
+KIND_FR = {"apres_course": "Post après course", "avant_course": "Avant course", "reel": "Reel", "depart": "Story « C'est parti ! »",
+           "grille": "Story grille de départ", "programme": "Programme", "classement": "Classement général",
+           "bilan": "Bilan du lundi", "bleus": "Carrousel des Bleu·es", "duel": "Duel du mardi", "an_dernier": "L'an dernier ici",
+           "anniversaire": "Story anniversaire", "relais": "Post après relais"}
+
+
+def notify_published(key: str, p: dict):
+    """Message Telegram a chaque publication, avec le lien, pour aller verifier."""
+    parts = []
+    if p.get("video_url"):
+        parts.append("Reel")
+    elif p.get("urls"):
+        parts.append(f"{len(p['urls'])} visuel{'s' if len(p['urls']) > 1 else ''} dans le fil")
+    if p.get("ig_story_ids"):
+        n = len(p["ig_story_ids"])
+        parts.append(f"{n} stor{'ies' if n > 1 else 'y'}")
+    link = publish.permalink(p.get("ig_id")) if p.get("ig_id") else None
+    if not link and p.get("ig_story_ids"):
+        link = publish.permalink(p["ig_story_ids"][0])
+    link = link or "https://www.instagram.com/tourdepenalite/"
+    publish.notify(f"📣 Publié : {KIND_FR.get(p.get('kind'), p.get('kind'))} ({' + '.join(parts)})\n{key}\n{link}")
 
 
 def handle_decisions(st: dict, now: dt.datetime):
@@ -230,7 +254,8 @@ def handle_decisions(st: dict, now: dt.datetime):
             do_publish(st, key)
             ok = p["status"] == "published"
             publish.mark_message(ref, f"✅ PUBLIÉ à {hhmm}" if ok else f"⚠️ ÉCHEC de publication à {hhmm} : {p.get('error', '')[:200]}")
-            publish.notify(f"✅ {key} publié sur Instagram." if ok else f"⚠️ {key} : échec de publication, voir le journal.")
+            if not ok:
+                publish.notify(f"⚠️ {key} : échec de publication, voir le journal.")
         else:
             p["status"] = "cancelled"
             publish.mark_message(ref, f"❌ ANNULÉ à {hhmm}")
