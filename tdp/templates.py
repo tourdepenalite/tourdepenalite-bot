@@ -928,3 +928,39 @@ def story_tricolore_relay(meta: dict, team: dict, legs: list[dict]) -> str:
                  else f"PODIUM<br><span style='color:{ROUGE}'>TRICOLORE</span>")
     return _tricolore_frame("🇫🇷 ALLEZ LES BLEU" + ("ES" if fem else "S") + " !", title_txt, f"{meta['label']} · {meta['site']}", card)
 
+
+def leaders_slide(cat: str, kind: str, rows: list[dict], fr: dict | None, min_races: int, n_races: int,
+                  idx: int, total: int) -> str:
+    """Top 5 de la saison : tir (% de reussite) ou ski (rang moyen sur le temps de parcours)."""
+    set_cat(cat)
+    fem = cat == "SW"
+    o = ordinal_f if fem else ordinal
+    if kind == "shoot":
+        kick = "AU TIR"
+        head = "Les meilleures tireuses" if fem else "Les meilleurs tireurs"
+        val = lambda a: (f"{a['pct']:.1f} %".replace(".", ","), f"{a['hits']}/{a['shots']}")
+    else:
+        kick = "À SKI"
+        head = "Les plus rapides à ski"
+        val = lambda a: (f"{a['ski_avg']:.1f}".replace(".", ",") + "e", "rang moyen")
+
+    def line(a, big):
+        v, sub = val(a)
+        is_fr = a["nat"] == HOME
+        return (f"<div style='display:flex;align-items:center;gap:22px;padding:{22 if big else 16}px 26px;border-radius:24px;margin-bottom:12px;"
+                f"background:{'var(--fr-bg)' if is_fr else 'var(--row)'}'>"
+                f"<span style='width:56px;font-size:{46 if big else 34}px;font-weight:900;color:{O if a['rank'] == 1 else GREY}'>{a['rank']}</span>"
+                f"{nat(a['nat'], 40)}<div style='flex:1'><div style='font-size:24px;color:{GREY};font-weight:600'>{e(a['first'])}</div>"
+                f"<div class='{'fr' if is_fr else ''}' style='font-size:{38 if big else 32}px;font-weight:900;text-transform:uppercase;line-height:1'>{e(a['last'] or a['name'])}</div></div>"
+                f"<div style='text-align:right'><div class='num' style='font-size:{44 if big else 36}px;font-weight:900;color:{O}'>{e(v)}</div>"
+                f"<div style='font-size:22px;color:{GREY};font-weight:700'>{e(sub)} · {a['n']} course{'s' if a['n'] > 1 else ''}</div></div></div>")
+    lines = "".join(line(a, a["rank"] == 1) for a in rows)
+    fr_line = ""
+    if fr:
+        fr_line = (f"<div style='font-size:24px;font-weight:800;color:{GREY};letter-spacing:.08em;margin:22px 0 10px'>"
+                   f"{'MEILLEURE FRANÇAISE' if fem else 'MEILLEUR FRANÇAIS'}</div>" + line(fr, False))
+    body = f"""<div style='position:absolute;top:180px;left:72px;right:72px'>{kicker(('FEMMES · ' if fem else 'HOMMES · ') + kick)}{title(head, 60)}
+<div style='font-size:24px;color:var(--soft);font-weight:700;margin-top:8px'>Saison en cours · {n_races} courses individuelles · minimum {min_races} courses</div></div>
+<div style='position:absolute;top:420px;left:72px;right:72px'>{lines}{fr_line}</div>"""
+    return page(body, "Saison", "Tir et ski", idx, total)
+

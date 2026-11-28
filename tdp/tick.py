@@ -221,7 +221,7 @@ def do_publish(st: dict, key: str):
 KIND_FR = {"apres_course": "Post après course", "avant_course": "Avant course", "reel": "Reel", "depart": "Story « C'est parti ! »",
            "grille": "Story grille de départ", "programme": "Programme", "classement": "Classement général",
            "bilan": "Bilan du lundi", "bleus": "Carrousel des Bleu·es", "duel": "Duel du mardi", "an_dernier": "L'an dernier ici",
-           "anniversaire": "Story anniversaire", "relais": "Post après relais"}
+           "anniversaire": "Story anniversaire", "relais": "Post après relais", "leaders": "Meilleurs tireurs et skieurs"}
 
 
 def notify_published(key: str, p: dict):
@@ -909,6 +909,41 @@ def p_redo(st, S: Season, m: dict):
     p_post_race(st, S, m, payload)
 
 
+def p_leaders(st, S: Season, ev):
+    """Lundi 18h, une semaine sur deux : top 5 tir et ski, hommes et femmes, sur la saison."""
+    races = [(m, r) for m, r in S.finished_races() if not m["relay"]]
+    slides_spec, facts = [], []
+    for kind in ("shoot", "ski"):
+        for cat in ("SM", "SW"):
+            cat_races = [(m, r) for m, r in races if m["cat"] == cat]
+            if len(cat_races) < config.LEADERS_MIN_RACES:
+                continue
+            L = stats.season_leaders(cat_races, config.LEADERS_MIN_RACES, config.HOME_NAT)
+            rows, fr = L[kind], L[f"{kind}_fr"]
+            if not rows:
+                continue
+            slides_spec.append((cat, kind, rows, fr, len(cat_races)))
+            g = "Femmes" if cat == "SW" else "Hommes"
+            if kind == "shoot":
+                facts.append(f"{g}, tir : " + ", ".join(f"{a['name']} ({a['nat']}) {a['pct']:.1f} %" for a in rows[:3])
+                             + (f" ; meilleur Français {fr['name']} {fr['rank']}e" if fr else "") + ".")
+            else:
+                facts.append(f"{g}, ski (rang moyen) : " + ", ".join(f"{a['name']} ({a['nat']}) {a['ski_avg']:.1f}" for a in rows[:3])
+                             + (f" ; meilleur Français {fr['name']} {fr['rank']}e" if fr else "") + ".")
+    if not slides_spec:
+        print("[leaders] pas assez de courses individuelles pour le classement tir / ski")
+        return
+    total = len(slides_spec)
+    slides = [templates.leaders_slide(cat, kind, rows, fr, config.LEADERS_MIN_RACES, n, i + 1, total)
+              for i, (cat, kind, rows, fr, n) in enumerate(slides_spec)]
+    fb = ["🎯⛷️ Les meilleurs tireurs et les plus rapides à ski de la saison",
+          "Top 5 hommes et femmes, et la place des Bleus.", "Plutôt tir ou plutôt ski ? 👇",
+          "📌 Enregistre pour suivre l'évolution"]
+    cap = captions.generic("classement saison tir et ski (contenu de référence)", "\n".join(facts),
+                           "Tir et ski : les meilleurs de la saison", "\n".join(fb), ["tir", "ski"])
+    produce(st, f"leaders:{ev['EventId']}", "leaders", slides, cap["caption"])
+
+
 # ================================================================ boucle
 
 def finished(st: dict, key: str) -> bool:
@@ -985,6 +1020,8 @@ def _run(st: dict, now: dt.datetime):
             todo.append((f"bleus:{done['EventId']}:{cat}", lambda cat=cat: p_bleus(st, S, done, cat)))
     if done and at(now, config.SCHEDULE["duel"]):
         todo.append((f"duel:{done['EventId']}", lambda: p_duel(st, S, done)))
+    if done and at(now, config.SCHEDULE["leaders"]) and now.isocalendar()[1] % 2 == 0:
+        todo.append((f"leaders:{done['EventId']}", lambda: p_leaders(st, S, done)))
     todo += birthdays_todo(st, S, now)
 
     for key, fn in todo:
