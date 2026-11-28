@@ -403,6 +403,10 @@
   "BT2627SWRLCP01MXSR": {
    "sig": "60d9e2e71eff80365f4abc7e071d2e07",
    "status": "Final | Unofficial"
+  },
+  "BT2627SWRLCP01MXRL": {
+   "sig": "c2d5309a57eed4b55d7c25e74dcac85f",
+   "status": "Running | Running"
   }
  }
 }
