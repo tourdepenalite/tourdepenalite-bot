@@ -41,6 +41,8 @@ def load_rows(client, race_id: str, nr_shootings: int) -> list[dict]:
                        for x in client.analytic(race_id, t).get("Results") or []}
         except Exception:
             laps[t] = {}
+    from . import session
+    shots = session.shootings(client, race_id)
     rows = []
     for x in res.get("Results") or []:
         if x.get("IsTeam"):
@@ -50,7 +52,8 @@ def load_rows(client, race_id: str, nr_shootings: int) -> list[dict]:
                      "rank": int(x["Rank"]) if str(x.get("Rank") or "").isdigit() else None, "total": x.get("TotalTime"),
                      "shootings": x.get("Shootings"), "start": x.get("StartTime"),
                      "lap": [laps.get(f"LAP{k}", {}).get(i) for k in range(1, nr_shootings + 2)],
-                     "crs": [laps.get(f"CRS{k}", {}).get(i) for k in range(1, nr_shootings + 2)]})
+                     "crs": [laps.get(f"CRS{k}", {}).get(i) for k in range(1, nr_shootings + 2)],
+                     "session": shots.get(i) or {}})
     return rows
 
 
@@ -86,6 +89,21 @@ def course_info(client, race_id: str) -> dict:
 
 def _fmt_km(km: float) -> str:
     return f"{km:.1f}".rstrip("0").rstrip(".").replace(".", ",") + " km"
+
+
+def _seq(sh: dict | None) -> list | None:
+    """Tirs reels d'une serie : [[cible touchee (1-5) ou 0 si manquee, instant relatif 0..1], ...].
+    Le rythme est celui de l'athlete (intervalles reels entre les balles, installation exclue)."""
+    shots = (sh or {}).get("shots") or []
+    if not shots:
+        return None
+    t, times = 0.0, []
+    for i, q in enumerate(shots):
+        if i:
+            t += max(0.0, q.get("interval_s") or 0.0)
+        times.append(t)
+    total = times[-1] or 1.0
+    return [[q.get("target") or 0 if q.get("hit") else 0, round(x / total, 3)] for q, x in zip(shots, times)]
 
 
 def _loop_km(meta: dict, n: int) -> str:
@@ -185,13 +203,14 @@ def build(meta: dict, rows: list[dict]) -> dict:
         "climb": (meta.get("course") or {}).get("climb"),
         "focus": [{"last": a["show"], "nat": a["nat"], "flag": flag(a["nat"]), "fr": a["nat"] == HOME, "misses": a["misses"],
                    "arr": [arr_rank[k].get(a["ibu"]) for k in range(n)], "nvis": [len(v) for v in vis],
-                   "pos": [at_pos[k][a["ibu"]] for k in range(n)], "slot": [slots[k].get(a["ibu"]) for k in range(n)]} for a in focus],
+                   "pos": [at_pos[k][a["ibu"]] for k in range(n)], "slot": [slots[k].get(a["ibu"]) for k in range(n)],
+                   "seq": [_seq((a.get("session") or {}).get(f"S{k + 1}")) for k in range(n)]} for a in focus],
         "nrows": max(len(v) for v in vis),
         "standings": [[{**s, "flag": flag(s["nat"]), "fr": s["nat"] == HOME} for s in st] for st in standings],
         "podium": [{**p, "flag": flag(p["nat"]), "fr": p["nat"] == HOME} for p in podium],
         "best_fr": ({"name": f"{best_fr['first']} {best_fr['last']}", "rank": o(best_fr["rank"])}
                     if best_fr and best_fr["rank"] > 3 else None),
-        "timing": {"hook": HOOK, "intro": INTRO, "stage": STAGE, "finish": FINISH, "outro": OUTRO, "spread": 2.1, "sd": 3.2},
+        "timing": {"hook": HOOK, "intro": INTRO, "stage": STAGE, "finish": FINISH, "outro": OUTRO, "spread": 2.0, "sd": 3.4, "win": 1.3},
     }
 
 
@@ -248,7 +267,8 @@ def load_relay(client, race_id: str, laps: int = 12) -> dict:
             an[t] = {x.get("IBUId"): x.get("Result") or x.get("TotalTime") for x in client.analytic(race_id, t).get("Results") or []}
         except Exception:
             an[t] = {}
-    return {"rows": res.get("Results") or [], "an": an}
+    from . import session
+    return {"rows": res.get("Results") or [], "an": an, "session": session.shootings(client, race_id)}
 
 
 def build_relay(meta: dict, raw: dict) -> dict:
@@ -305,8 +325,10 @@ def build_relay(meta: dict, raw: dict) -> dict:
         if len(cum) < n:
             continue                          # equipe doublee : pas de temps sur tous les tirs
         rank = int(team["Rank"]) if str(team.get("Rank") or "").isdigit() else None
+        sess = (raw.get("session") or {}).get(team.get("IBUId")) or {}
         ath.append({"ibu": nat, "nat": nat, "name": NAT_FR.get(nat, nat), "rank": rank, "total": team.get("TotalTime"),
-                    "cum": cum, "arrive": arrive, "pen": pen, "spare": spare, "who": who})
+                    "cum": cum, "arrive": arrive, "pen": pen, "spare": spare, "who": who,
+                    "seq": [_seq(sess.get(f"S{k + 1}")) for k in range(n)]})
     if len(ath) < 3:
         return {}
     final = sorted([a for a in ath if a["rank"]], key=lambda a: a["rank"])
@@ -352,7 +374,7 @@ def build_relay(meta: dict, raw: dict) -> dict:
         "label": meta["label"], "site": meta["site"], "stages": stages_lbl, "fem": fem, "loops": [], "climb": None,
         "tl_labels": tl, "banners": banners, "unit": "P",
         "focus": [{"last": a["name"], "nat": a["nat"], "flag": flag(a["nat"]), "fr": a["nat"] == HOME,
-                   "misses": a["pen"], "spares": a["spare"], "count": a["spare"], "who": a["who"],
+                   "misses": a["pen"], "spares": a["spare"], "count": a["spare"], "who": a["who"], "seq": a["seq"],
                    "arr": [arr_rank[k].get(a["ibu"]) for k in range(n)], "nvis": [len(v) for v in vis],
                    "pos": [at_pos[k][a["ibu"]] for k in range(n)], "slot": [slots[k].get(a["ibu"]) for k in range(n)],
                    "rank": o(a["rank"]) if a["rank"] else ""} for a in focus],
@@ -360,7 +382,7 @@ def build_relay(meta: dict, raw: dict) -> dict:
         "standings": [[{**x, "flag": flag(x["nat"]), "fr": x["nat"] == HOME} for x in st] for st in standings],
         "podium": podium, "best_fr": ({"name": "France", "rank": o(fr["rank"])} if fr and fr["rank"] > 3 else None),
         "hooks": {"vainqueur": hook}, "hook": "vainqueur",
-        "timing": {"hook": HOOK, "intro": INTRO, "stage": RELAY_STAGE, "finish": FINISH, "outro": OUTRO, "spread": 1.5, "sd": 2.5},
+        "timing": {"hook": HOOK, "intro": INTRO, "stage": RELAY_STAGE, "finish": FINISH, "outro": OUTRO, "spread": 1.2, "sd": 2.8, "win": 1.2},
     }
 
 
@@ -423,7 +445,7 @@ tl.innerHTML = "<div class='bar'></div><div class='fill' id='fill'></div>" + lab
   return `<div class='st' style='left:${{x}}px'>${{l}}</div><div class='pt' id='pt${{i}}' style='left:${{x}}px'></div>${{km}}`; }}).join('');
 const rows = document.getElementById('rows');
 rows.innerHTML = D.focus.map((a, i) => `<div class='row' id='r${{i}}' style='top:600px;opacity:0'>
-  <span class='ps' id='p${{i}}' style='width:58px;font-size:24px;color:var(--grey);font-weight:900'></span><span style='font-size:30px'>${{a.flag}}</span><span class='nm' style='color:${{a.fr ? "var(--fr)" : "var(--ink)"}}'>${{a.last}} <span id='w${{i}}' style='font-size:19px;color:var(--grey);font-weight:700;text-transform:none'></span></span><span id='sp${{i}}' style='width:44px;text-align:center;font-size:20px;font-weight:900;color:#e8a400'></span>
+  <span class='ps' id='p${{i}}' style='width:58px;font-size:24px;color:var(--grey);font-weight:900'></span><span style='font-size:30px'>${{a.flag}}</span><span class='nm' style='color:${{a.fr ? "var(--fr)" : "var(--ink)"}}'>${{a.last}} <span id='w${{i}}' style='font-size:19px;color:var(--grey);font-weight:700;text-transform:none'></span></span><span id='mx${{i}}' style='width:30px;text-align:center;font-size:30px;font-weight:900;color:var(--flash);opacity:0'>✕</span><span id='sp${{i}}' style='width:44px;text-align:center;font-size:20px;font-weight:900;color:#e8a400'></span>
   ${{[0,1,2,3,4].map(j => `<span class='tg' id='t${{i}}_${{j}}'></span>`).join('')}}<span class='cnt' id='c${{i}}'></span></div>`).join('');
 const SD_TOP = 590 + D.nrows * 49 + 18;
 function stageStart(k) {{ return T.intro + k * T.stage; }}
@@ -501,21 +523,44 @@ function draw(t0) {{
     const nf = a.nvis[kk];
     const on = cur != null;
     const ts = on ? s0 + 0.9 + T.spread * (a.arr[kk] / Math.max(1, nf - 1)) : 1e9;
+    const seq = a.seq && a.seq[kk];
     if (a.who) document.getElementById('w' + i).textContent = a.who[kk] || '';
     const spEl = document.getElementById('sp' + i);
-    spEl.textContent = (a.spares && inStages && on && t >= ts + 0.9 && a.spares[kk]) ? '+' + a.spares[kk] : '';
-    const shooting = inStages && on && t >= ts && t < ts + 1.0;
+    spEl.textContent = (a.spares && inStages && on && t >= ts + (a.seq && a.seq[kk] ? T.win + 0.15 : 0.9) && a.spares[kk]) ? '+' + a.spares[kk] : '';
+    const shooting = inStages && on && t >= ts && t < ts + (seq ? T.win + 0.15 : 1.0);
     r.style.background = shooting ? 'var(--lead-bg)' : (a.fr ? 'var(--fr-bg)' : 'var(--row)');
     const miss = a.misses[kk];
-    for (let j = 0; j < 5; j++) {{
-      const el = document.getElementById(`t${{i}}_${{j}}`);
-      const done = inStages && on && t >= ts + 0.18 * j;
-      el.className = 'tg' + (done ? (j >= 5 - miss ? ' miss' : ' hit') : '');
+    const mx = document.getElementById('mx' + i);
+    if (seq) {{
+      // Vrais tirs : chaque balle a son instant (rythme reel compresse sur T.win s) ; la cible touchee tombe,
+      // une balle manquee fait clignoter une croix ; a la fin, les cibles encore debout passent en rouge.
+      const down = new Set();
+      let flash = false;
+      for (const [tg, rel] of seq) {{
+        const at = ts + rel * T.win;
+        if (inStages && on && t >= at) {{
+          if (tg) down.add(tg);
+          else if (t < at + 0.28) flash = true;
+        }}
+      }}
+      const over = inStages && on && t >= ts + T.win + 0.15;
+      for (let j = 0; j < 5; j++) {{
+        const el = document.getElementById(`t${{i}}_${{j}}`);
+        el.className = 'tg' + (down.has(j + 1) ? ' hit' : (over ? ' miss' : ''));
+      }}
+      mx.style.opacity = flash ? 1 : 0;
+    }} else {{
+      for (let j = 0; j < 5; j++) {{
+        const el = document.getElementById(`t${{i}}_${{j}}`);
+        const done = inStages && on && t >= ts + 0.18 * j;
+        el.className = 'tg' + (done ? (j >= 5 - miss ? ' miss' : ' hit') : '');
+      }}
+      mx.style.opacity = 0;
     }}
     let tot = 0;
     const cntv = a.count || a.misses;
     for (let q = 0; q < kk; q++) tot += cntv[q];
-    if (inStages && on && t >= ts + 0.9) tot += cntv[kk];
+    if (inStages && on && t >= ts + (seq ? T.win + 0.15 : 0.9)) tot += cntv[kk];
     const c = document.getElementById('c' + i);
     c.textContent = t >= T.intro ? tot + ' ' + (D.unit || 'F') : '';
     c.style.color = tot ? 'var(--flash)' : 'var(--muted)';

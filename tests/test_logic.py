@@ -156,6 +156,30 @@ def test_pursuit_moves():
     assert mv["fr"] is None                                              # remontee francaise < 10 places
 
 
+def test_session_parse():
+    import base64, json as js, zlib
+    from tdp import session, reel
+    ops = [{"O": 7, "X": "$:t1", "V": "X.Starter, A"}, {"O": 7, "X": "$:t2", "V": "X.Competitor, A"},
+           {"O": 7, "X": "$:t3", "V": "X.BTHShooting, A"}, {"O": 7, "X": "$:t4", "V": "X.BTHShot, A"},
+           {"O": 7, "X": "$:d", "V": "GUIDGUIDGUIDGUIDGUID01"}, {"O": 7, "X": "$:sh", "V": "GUIDGUIDGUIDGUIDGUID02"},
+           {"O": 1, "I": "$:s", "N": "$:t1"}, {"O": 1, "I": "$:c", "N": "$:t2"}, {"O": 2, "I": "$:c", "X": "IFId", "V": "BTFRA1"},
+           {"O": 2, "I": "$:s", "X": "Competitor", "V": "$:c"}, {"O": 2, "I": "$:s", "X": "RaceData", "V": "$:d"},
+           {"O": 1, "I": "$:sh", "N": "$:t3"}, {"O": 2, "I": "$:sh", "X": "Target", "V": "04301"},
+           {"O": 2, "I": "$:sh", "X": "MissedShots", "V": 2}, {"O": 2, "I": "$:sh", "X": "Shots", "V": "$:col"},
+           {"O": 4, "I": "$:d", "V": js.dumps({"KV": "S1", "VV": "GUIDGUIDGUIDGUIDGUID02"})}]
+    for nr, (tg, hit, iv) in enumerate([(5, True, 15e6), (None, False, 3e6), (3, True, 3e6), (2, True, 3e6), (None, False, 3e6)], 1):
+        ops += [{"O": 1, "I": f"$:q{nr}", "N": "$:t4"}, {"O": 2, "I": f"$:q{nr}", "X": "ShotNr", "V": nr},
+                {"O": 2, "I": f"$:q{nr}", "X": "TargetNr", "V": tg}, {"O": 2, "I": f"$:q{nr}", "X": "Hit", "V": hit},
+                {"O": 2, "I": f"$:q{nr}", "X": "IntervalTime", "V": iv}, {"O": 4, "I": "$:col", "V": f"$:q{nr}"}]
+    raw = zlib.compressobj(9, zlib.DEFLATED, -15)
+    blob = raw.compress(js.dumps({"O": ops}).encode()) + raw.flush()
+    root = session._decode("D" + base64.b64encode(blob).decode().rstrip("="))
+    d = session.parse(root)
+    assert d["BTFRA1"]["S1"]["target"] == "04301" and d["BTFRA1"]["S1"]["misses"] == 2
+    seq = reel._seq(d["BTFRA1"]["S1"])
+    assert [x[0] for x in seq] == [5, 0, 3, 2, 0] and seq[0][1] == 0 and seq[-1][1] == 1.0
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
