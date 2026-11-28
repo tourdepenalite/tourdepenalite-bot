@@ -19,7 +19,7 @@ import pathlib
 import time
 import zlib
 
-from .ibu import API, CACHE_DIR, Client
+from .ibu import API, CACHE_DIR, FIXTURES, Client
 
 
 def _decode(text: str) -> dict:
@@ -101,6 +101,8 @@ def parse(root: dict, race_id: str | None = None) -> dict[str, dict[str, dict]]:
 
 def shootings(client: Client, race_id: str, cache_s: int = 6 * 3600) -> dict[str, dict[str, dict]]:
     """Detail des tirs d'une course (mis en cache, version reduite). {} si indisponible."""
+    if FIXTURES:
+        return {}
     cache = CACHE_DIR / f"session_{race_id}.json"
     if cache.exists() and time.time() - cache.stat().st_mtime < cache_s:
         data = json.loads(cache.read_text())

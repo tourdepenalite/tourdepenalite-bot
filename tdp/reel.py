@@ -523,13 +523,13 @@ function draw(t0) {{
     const nf = a.nvis[kk];
     const on = cur != null;
     const ts = on ? s0 + 0.9 + T.spread * (a.arr[kk] / Math.max(1, nf - 1)) : 1e9;
+    const seq = a.seq && a.seq[kk];
     if (a.who) document.getElementById('w' + i).textContent = a.who[kk] || '';
     const spEl = document.getElementById('sp' + i);
     spEl.textContent = (a.spares && inStages && on && t >= ts + (a.seq && a.seq[kk] ? T.win + 0.15 : 0.9) && a.spares[kk]) ? '+' + a.spares[kk] : '';
     const shooting = inStages && on && t >= ts && t < ts + (seq ? T.win + 0.15 : 1.0);
     r.style.background = shooting ? 'var(--lead-bg)' : (a.fr ? 'var(--fr-bg)' : 'var(--row)');
     const miss = a.misses[kk];
-    const seq = a.seq && a.seq[kk];
     const mx = document.getElementById('mx' + i);
     if (seq) {{
       // Vrais tirs : chaque balle a son instant (rythme reel compresse sur T.win s) ; la cible touchee tombe,
