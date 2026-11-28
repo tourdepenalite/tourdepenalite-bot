@@ -69,14 +69,57 @@ def _decor(height: int) -> str:
 <polygon points='0,260 140,200 250,240 380,175 510,245 640,205 760,255 900,195 1080,250 1080,330 0,330' fill='var(--mount1)'/></svg>"""
 
 
+NEXT_MARK = "[[SUITE]]"
+
+
+def suite(label: str) -> str:
+    """Libelle explicite d'une slide pour l'annonce « slide suivante » du carrousel precedent."""
+    return f"<!--SUITE:{e(label)}-->"
+
+
+def next_labels(slides: list[str]) -> list[str]:
+    """Remplace le repere de chaque slide par le titre (surtitre) de la slide suivante."""
+    import html as _html
+    import re as _re
+    out = []
+    for i, h in enumerate(slides):
+        if NEXT_MARK in h:
+            lab = "La suite"
+            if i + 1 < len(slides):
+                nxt = slides[i + 1]
+                m = _re.search(r"<!--SUITE:(.*?)-->", nxt)
+                if m:
+                    lab = _html.unescape(m.group(1)).strip()
+                else:
+                    m = _re.search(r"<div class='k'[^>]*>(.*?)</div>", nxt, _re.S)
+                    txt = _html.unescape(_re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else ""
+                    if txt:
+                        low = txt.lower()
+                        j = next((k for k, ch in enumerate(low) if ch.isalpha()), 0)
+                        lab = low[:j] + low[j:j + 1].upper() + low[j + 1:]
+                        for w in ("bleues", "bleus", "bleu·es", "françaises", "français", "française"):
+                            lab = _re.sub(rf"\b{w}\b", w[:1].upper() + w[1:], lab)
+                lab = lab if len(lab) <= 34 else lab[:33].rstrip() + "…"
+            h = h.replace(NEXT_MARK, e(lab))
+        out.append(h)
+    return out
+
+
 def page(body: str, h1: str, h2: str, idx: int = 0, total: int = 0, height: int = 1350) -> str:
     count = f" · {idx}/{total}" if total else ""
     story = height > 1350
     top = f"<div class='top'><div class='brand'><span class='dot'></span>TOUR DE PÉNALITÉ</div><div class='hd'><b>{e(h1)}</b><br>{e(h2)}</div></div>"
     # Stories : Instagram couvre le haut (nom du compte) et le bas (barre de reponse) :
     # pas de bandeau en haut, source remontee au-dessus de la barre.
-    foot = (f"<div class='foot' style='bottom:{360 if story else 52}px'>"
-            f"<span>{'' if story else '@tourdepenalite'}</span><span>Données : IBU{count}</span></div>")
+    if total and idx < total and not story:
+        # Carrousel : la slide suivante est annoncee en bas a droite (libelle insere par next_labels()).
+        foot = (f"<div class='foot' style='bottom:52px;align-items:center'>"
+                f"<span>@tourdepenalite · Données : IBU{count}</span>"
+                f"<span style='display:flex;align-items:center;gap:12px;font-size:26px;font-weight:900;color:{O}'>"
+                f"{NEXT_MARK}<span style='font-size:40px;line-height:1'>→</span></span></div>")
+    else:
+        foot = (f"<div class='foot' style='bottom:{360 if story else 52}px'>"
+                f"<span>{'' if story else '@tourdepenalite'}</span><span>Données : IBU{count}</span></div>")
     mock = "<div class='mock'>MAQUETTE · DONNÉES FICTIVES</div>" if config.WATERMARK else ""
     return f"""<html><head><meta charset='utf-8'><style>{_theme_css()}{CSS}body{{height:{height}px}}</style></head><body>{_decor(height)}
 {"" if story else top}
@@ -271,7 +314,7 @@ def _athlete(meta, r, i, n, h1, h2, idx, total):
     rank_txt = _ord(meta, r["rank"])
     num, suf = (rank_txt[:-2], rank_txt[-2:]) if rank_txt.endswith(("er", "re")) else (rank_txt[:-1], rank_txt[-1:])
     body = f"""<div style='position:absolute;top:190px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:flex-end'>
-<div>{kicker(f'🇫🇷 {label} · {i}/{n}', 'var(--fr)')}<div style='font-size:34px;color:{GREY};font-weight:600;margin-top:16px'>{e(r['first'])}</div>
+<div>{suite(f"🇫🇷 {r['first']} {r['last'].title() if r['last'].isupper() else r['last']}")}{kicker(f'🇫🇷 {label} · {i}/{n}', 'var(--fr)')}<div style='font-size:34px;color:{GREY};font-weight:600;margin-top:16px'>{e(r['first'])}</div>
 <div style='font-size:{92 if len(r['last'])<11 else 70}px;font-weight:900;text-transform:uppercase;line-height:1'>{e(r['last'])}</div></div>
 <div style='text-align:right'><div style='font-size:170px;font-weight:900;line-height:.85;color:{O}'>{num}<span style='font-size:80px'>{suf}</span></div>
 <div class='num' style='font-size:32px;font-weight:700;color:{GREY};margin-top:10px'>{e(fmt_gap(r['behind_s']) if r['rank']>1 else fmt_time(r['time_s']))}</div></div></div>
@@ -470,7 +513,7 @@ def bleus(cat: str, site: str, athletes: list[dict]) -> list[str]:
         gr = o(a["gen_rank"]) if a.get("gen_rank") else "-"
         num, suf = (gr[:-2], gr[-2:]) if gr.endswith(("er", "re")) else (gr[:-1], gr[-1:])
         body = f"""<div style='position:absolute;top:190px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:flex-end'>
-<div>{kicker(f"{label.split(' ·')[0]} · {i+1}/{n}", 'var(--fr)')}<div style='font-size:34px;color:{GREY};font-weight:600;margin-top:16px'>{e(a['first'])}</div><div style='font-size:{92 if len(a['last'])<11 else 70}px;font-weight:900;line-height:1;text-transform:uppercase'>{e(a['last'])}</div></div>
+<div>{suite(f"🇫🇷 {a['first']} {a['last'].title() if a['last'].isupper() else a['last']}")}{kicker(f"{label.split(' ·')[0]} · {i+1}/{n}", 'var(--fr)')}<div style='font-size:34px;color:{GREY};font-weight:600;margin-top:16px'>{e(a['first'])}</div><div style='font-size:{92 if len(a['last'])<11 else 70}px;font-weight:900;line-height:1;text-transform:uppercase'>{e(a['last'])}</div></div>
 <div style='text-align:right'><div style='font-size:24px;color:{GREY};font-weight:800;letter-spacing:.08em'>GÉNÉRAL</div><div style='font-size:120px;font-weight:900;color:{O};line-height:.9'>{num}<span style='font-size:60px'>{suf}</span></div></div></div>
 <div style='position:absolute;top:470px;left:72px;right:72px'>
 <div style='display:flex;font-size:20px;color:{MUTED};font-weight:800;letter-spacing:.08em;padding-bottom:10px'><span style='flex:1'></span><span style='width:220px;text-align:right'>WEEK-END</span><span style='width:220px;text-align:right'>SAISON</span></div>
@@ -692,14 +735,14 @@ def _penalty_slides(site: str, pen: dict, done: int, total: int) -> list[str]:
     rows = "".join(row(n["nat"], NAT_FR.get(n["nat"], n["nat"]), _fmt_pen(n["tours"], n["minutes"]),
                        _fmt_pen(s_nat.get(n["nat"], n)["tours"], s_nat.get(n["nat"], n)["minutes"]),
                        moy(s_nat.get(n["nat"], n)["moy"]), n["nat"] == HOME) for n in nations)
-    s1 = f"""<div style='position:absolute;top:190px;left:72px;right:72px'>{kicker('LE COMPTEUR DE TOURS DE PÉNALITÉ')}{title('Par nation', 66)}</div>
+    s1 = f"""<div style='position:absolute;top:190px;left:72px;right:72px'>{suite('Tours de pénalité par nation')}{kicker('LE COMPTEUR DE TOURS DE PÉNALITÉ')}{title('Par nation', 66)}</div>
 <div style='position:absolute;top:360px;left:72px;right:72px'>{head('MOY. / ATHLÈTE')}{rows}{note}</div>"""
     ath = week["athletes"][:7]
     home = [a for a in week["athletes"] if a["nat"] == HOME and a not in ath][:2]
     rows2 = "".join(row(a["nat"], a["name"], _fmt_pen(a["tours"], a["minutes"]),
                         _fmt_pen(s_ath.get(a["ibu"], a)["tours"], s_ath.get(a["ibu"], a)["minutes"]),
                         moy(s_ath.get(a["ibu"], a)["moy"]), a["nat"] == HOME) for a in ath + home)
-    s2 = f"""<div style='position:absolute;top:190px;left:72px;right:72px'>{kicker('LE COMPTEUR DE TOURS DE PÉNALITÉ')}{title('Les plus pénalisés', 66)}</div>
+    s2 = f"""<div style='position:absolute;top:190px;left:72px;right:72px'>{suite('Les plus pénalisés')}{kicker('LE COMPTEUR DE TOURS DE PÉNALITÉ')}{title('Les plus pénalisés', 66)}</div>
 <div style='position:absolute;top:360px;left:72px;right:72px'>{head('MOY. / COURSE')}{rows2}{note}</div>"""
     return [page(s1, site, "Bilan de l'étape", done + 1, total), page(s2, site, "Bilan de l'étape", done + 2, total)]
 

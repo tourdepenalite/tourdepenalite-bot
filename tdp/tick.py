@@ -162,6 +162,7 @@ def produce(st: dict, key: str, kind: str, slides: list[str], caption: str, stor
     """story : une story ou une liste de stories, publiees apres le post du fil."""
     stories = [x for x in (story if isinstance(story, list) else [story]) if x]
     folder = OUT / key.replace(":", "_")
+    slides = templates.next_labels(slides)
     paths = render(slides + stories, folder, "s")
     stamp = dt.datetime.now().strftime("%Y%m%d%H%M%S")
     urls = [publish.upload(p, f"{key.replace(':', '/')}/{stamp}_{p.name}") for p in paths]
