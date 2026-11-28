@@ -7,15 +7,16 @@ import sys
 import zlib
 
 sys.path.insert(0, ".")
-from tdp.ibu import Client, SITE  # noqa: E402
+from tdp.ibu import API, Client  # noqa: E402
 
 c = Client()
+c.key = c._fetch_key()
 RID = "BT2627SWRLCP01SWIN"
 for m, p in (("SessionInfo", {"RaceId": RID}), ("SessionInfo", {"raceId": RID}), ("Stats", {"RaceId": RID}),
              ("StatItems", {"RaceId": RID}), ("ShootingDetails", {"RaceId": RID}), ("Shootings", {"RaceId": RID}),
              ("Targets", {"RaceId": RID}), ("RangeDetails", {"RaceId": RID}), ("LiveData", {"RaceId": RID})):
     try:
-        r = c.s.get(f"{SITE}modules/sportapi/api/{m}", params={**p, "apikey": c.key}, timeout=30)
+        r = c.s.get(API + m, params=p, headers={"apikey": c.key or ""}, timeout=30)
         print(f"\n== {m} {r.status_code} {r.headers.get('content-type')} len={len(r.content)}")
         body = r.content
         print("head:", body[:300])
