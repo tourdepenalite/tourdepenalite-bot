@@ -180,6 +180,17 @@ def test_session_parse():
     assert [x[0] for x in seq] == [5, 0, 3, 2, 0] and seq[0][1] == 0 and seq[-1][1] == 1.0
 
 
+def test_season_leaders():
+    r = lambda ibu, nat, miss, skr: {"ibu": ibu, "name": ibu, "first": "", "last": ibu, "nat": nat, "shots": 20,
+                                    "misses_total": miss, "ski": (100.0, skr)}
+    races = [({}, [r("a", "NOR", 0, 5), r("b", "FRA", 2, 1), r("c", "GER", 1, 3)]) for _ in range(3)]
+    races.append(({}, [r("d", "ITA", 0, 1)]))                    # 1 seule course : exclu
+    L = stats.season_leaders(races, min_races=3, n=2)
+    assert [a["ibu"] for a in L["shoot"]] == ["a", "c"] and L["shoot_fr"]["ibu"] == "b" and L["shoot_fr"]["rank"] == 3
+    assert [a["ibu"] for a in L["ski"]] == ["b", "c"] and L["ski_fr"] is None and L["pool"] == 3
+    assert L["shoot"][0]["pct"] == 100 and L["shoot"][0]["hits"] == 60
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

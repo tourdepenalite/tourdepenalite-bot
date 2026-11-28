@@ -696,3 +696,33 @@ def relay_favorites(meta: dict, relays: list[tuple[dict, list[dict]]], gen: dict
     return [{"name": NAT_FR.get(nat, nat), "nat": nat,
              "why": f"{nb} {who} au général{(' ' + prefix) if prefix else ''} : {pts} pts"} for nat, pts in best]
 
+
+def season_leaders(season_races: list[tuple[dict, list[dict]]], min_races: int = 3, home: str = "FRA", n: int = 5) -> dict:
+    """Meilleurs tireurs (% de reussite) et plus rapides a ski (rang moyen sur le temps de parcours, CRST)
+    sur les courses individuelles de la saison. Seuls les athletes avec au moins min_races courses comptent."""
+    acc = {}
+    for _, rows in season_races:
+        for r in rows:
+            if not r["shots"]:
+                continue
+            a = acc.setdefault(r["ibu"], {"ibu": r["ibu"], "name": r["name"], "first": r.get("first", ""), "last": r.get("last", ""),
+                                          "nat": r["nat"], "hits": 0, "shots": 0, "ski": [], "n": 0})
+            a["n"] += 1
+            a["shots"] += r["shots"]
+            a["hits"] += r["shots"] - (r["misses_total"] or 0)
+            if r.get("ski") and r["ski"][1]:
+                a["ski"].append(r["ski"][1])
+    pool = [a for a in acc.values() if a["n"] >= min_races]
+    for a in pool:
+        a["pct"] = 100 * a["hits"] / a["shots"] if a["shots"] else 0
+        a["ski_avg"] = mean(a["ski"]) if len(a["ski"]) >= min_races else None
+
+    def top(rows, key):
+        ranked = sorted(rows, key=key)
+        out = [{**a, "rank": i + 1} for i, a in enumerate(ranked[:n])]
+        fr = next(({**a, "rank": i + 1} for i, a in enumerate(ranked) if a["nat"] == home), None)
+        return out, (fr if fr and fr["rank"] > n else None)
+    shoot, shoot_fr = top(pool, lambda a: (-a["pct"], -a["shots"], a["name"]))
+    ski, ski_fr = top([a for a in pool if a["ski_avg"] is not None], lambda a: (a["ski_avg"], -a["n"], a["name"]))
+    return {"shoot": shoot, "shoot_fr": shoot_fr, "ski": ski, "ski_fr": ski_fr, "pool": len(pool)}
+
