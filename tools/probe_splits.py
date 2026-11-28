@@ -1,33 +1,32 @@
-"""Sonde 12 : decodage du fichier de session (base64 + deflate brut)."""
-import base64
-import json
+"""Sonde 13 : comment le site decode le fichier de session (recherche dans son JavaScript)."""
 import re
 import sys
-import zlib
-from collections import Counter
+from urllib.parse import urljoin
 
 sys.path.insert(0, ".")
-from tdp.ibu import API, Client  # noqa: E402
+from tdp.ibu import _SCRIPT_SRC, Client  # noqa: E402
 
 c = Client()
-c.key = c._fetch_key()
-RID = "BT2627SWRLCP01SWIN"
-info = c.s.get(API + "SessionInfo", params={"RaceId": RID}, headers={"apikey": c.key}, timeout=30).json()
-body = c.s.get(info["FullUri"] + "?" + info["SASToken"], timeout=60).text.strip()
-raw = base64.b64decode(body)
-out = None
-for name, fn in (("raw", lambda b: zlib.decompress(b, -15)), ("zlib", zlib.decompress), ("gzip", lambda b: zlib.decompress(b, 31))):
+SITE = "https://biathlonresults.com/"
+pages = [SITE, SITE + "#/live", SITE + "live"]
+srcs = set()
+for p in pages:
     try:
-        out = fn(raw); print("DECODE", name, len(out)); break
+        html = c.s.get(p, timeout=30).text
+        srcs |= set(_SCRIPT_SRC.findall(html))
     except Exception as exc:  # noqa: BLE001
-        print("FAIL", name, str(exc)[:80])
-if out:
-    txt = out.decode("utf-8", "replace")
-    print("HEAD", txt[:3000])
-    keys = Counter(re.findall(r'"([A-Za-z_][A-Za-z0-9_]{1,30})"\s*:', txt))
-    print("KEYS", keys.most_common(120))
-    for kw in ("Shot", "shot", "Target", "target", "Hit", "Miss", "Range", "Lane", "Spare"):
-        i = txt.find(kw)
-        if i >= 0:
-            print(f"CTX[{kw}]", txt[max(0, i - 400): i + 900].replace("\n", " "))
-    open("session.json", "w").write(txt)
+        print("page", p, exc)
+print("SCRIPTS", sorted(srcs))
+pat = re.compile(r"(SASToken|FullUri|initchangeset|changeset|session\.js|pako|inflate|atob|decrypt|CryptoJS|AES|xor|charCodeAt|fromCharCode|Uint8Array|DecompressionStream|LZString|lzstring)")
+for src in sorted(srcs):
+    js = c.s.get(urljoin(SITE, src), timeout=60).text
+    hits = [(m.group(1), m.start()) for m in pat.finditer(js)]
+    print(f"\n### {src} len={len(js)} hits={sorted(set(h for h, _ in hits))}")
+    shown = 0
+    for kw in ("SASToken", "FullUri", "initchangeset", "changeset", "session.js", "inflate", "DecompressionStream", "decrypt", "LZString", "pako"):
+        for m in re.finditer(re.escape(kw), js):
+            print(f"CTX[{kw}]", js[max(0, m.start() - 500): m.start() + 700].replace("\n", " "))
+            shown += 1
+            if shown > 12:
+                break
+            break
