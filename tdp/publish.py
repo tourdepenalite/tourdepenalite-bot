@@ -103,6 +103,16 @@ def publish_story(url: str) -> str:
     return _ig("POST", f"{config.IG_USER_ID}/media_publish", creation_id=cid)["id"]
 
 
+def permalink(media_id: str) -> str | None:
+    """Lien public d'une publication (None si indisponible, ex. mode test)."""
+    if config.DRY_RUN or not media_id or media_id == "dry-run":
+        return None
+    try:
+        return _ig("GET", media_id, fields="permalink").get("permalink")
+    except Exception:
+        return None
+
+
 def quota() -> dict:
     return _ig("GET", f"{config.IG_USER_ID}/content_publishing_limit", fields="quota_usage,config")
 

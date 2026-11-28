@@ -211,10 +211,34 @@ def do_publish(st: dict, key: str):
         p["ig_story_ids"] = [publish.publish_story(u) for u in stories]
         p["status"] = "published"
         p["published"] = (NOW or dt.datetime.now(config.TZ)).isoformat()
+        notify_published(key, p)
     except Exception as exc:
         p["status"] = "failed"
         p["error"] = str(exc)[:500]
         publish.notify(f"⚠️ Échec de publication {key} : {exc}")
+
+
+KIND_FR = {"apres_course": "Post après course", "avant_course": "Avant course", "reel": "Reel", "depart": "Story « C'est parti ! »",
+           "grille": "Story grille de départ", "programme": "Programme", "classement": "Classement général",
+           "bilan": "Bilan du lundi", "bleus": "Carrousel des Bleu·es", "duel": "Duel du mardi", "an_dernier": "L'an dernier ici",
+           "anniversaire": "Story anniversaire", "relais": "Post après relais"}
+
+
+def notify_published(key: str, p: dict):
+    """Message Telegram a chaque publication, avec le lien, pour aller verifier."""
+    parts = []
+    if p.get("video_url"):
+        parts.append("Reel")
+    elif p.get("urls"):
+        parts.append(f"{len(p['urls'])} visuel{'s' if len(p['urls']) > 1 else ''} dans le fil")
+    if p.get("ig_story_ids"):
+        n = len(p["ig_story_ids"])
+        parts.append(f"{n} stor{'ies' if n > 1 else 'y'}")
+    link = publish.permalink(p.get("ig_id")) if p.get("ig_id") else None
+    if not link and p.get("ig_story_ids"):
+        link = publish.permalink(p["ig_story_ids"][0])
+    link = link or "https://www.instagram.com/tourdepenalite/"
+    publish.notify(f"📣 Publié : {KIND_FR.get(p.get('kind'), p.get('kind'))} ({' + '.join(parts)})\n{key}\n{link}")
 
 
 def handle_decisions(st: dict, now: dt.datetime):
@@ -230,7 +254,8 @@ def handle_decisions(st: dict, now: dt.datetime):
             do_publish(st, key)
             ok = p["status"] == "published"
             publish.mark_message(ref, f"✅ PUBLIÉ à {hhmm}" if ok else f"⚠️ ÉCHEC de publication à {hhmm} : {p.get('error', '')[:200]}")
-            publish.notify(f"✅ {key} publié sur Instagram." if ok else f"⚠️ {key} : échec de publication, voir le journal.")
+            if not ok:
+                publish.notify(f"⚠️ {key} : échec de publication, voir le journal.")
         else:
             p["status"] = "cancelled"
             publish.mark_message(ref, f"❌ ANNULÉ à {hhmm}")
@@ -818,6 +843,24 @@ def birthdays_todo(st, S: Season, now: dt.datetime) -> list:
 def p_reel(st, S: Season, m: dict):
     """Reel « Revivre la course » : la course rejouee tir par tir (courses individuelles)."""
     from . import reel
+    if m["relay"]:
+        data = reel.build_relay(m, reel.load_relay(S.c, m["race_id"]))
+        if not data:
+            raise NotReady("temps par relayeur pas encore publies")
+        w = data["podium"][0]
+        facts = [f"Vainqueur : {w['last']}, {w['time']}, {w['shots']}."]
+        for k, stt in enumerate(data["standings"]):
+            facts.append(f"Après {data['banners'][k].lower()} : 1. {stt[0]['last']}, 2. {stt[1]['last']}, 3. {stt[2]['last']}.")
+        if data["best_fr"]:
+            facts.append(f"France : {data['best_fr']['rank']}.")
+        fb = [f"⏪ Revivez {le(m['label'])} {templates.a_site_txt(m['site'])}, tir par tir",
+              f"Victoire : {w['last']} ({w['shots']}).", "Quel relais a fait la différence ? 👇"]
+        cap = captions.generic("Reel qui rejoue le relais tir par tir", "\n".join(facts), "Revivre le relais",
+                               "\n".join(fb), [m["site"]])
+        path = OUT / f"reel:{m['race_id']}".replace(":", "_") / "reel.mp4"
+        reel.record(data, path, audio=reel.pick_music(m["race_id"], reel.duration(data)))
+        produce_video(st, f"reel:{m['race_id']}", "reel", path, cap["caption"], thumb_ms=1600)
+        return
     nr = len(config.DISCIPLINES.get(m["disc"], {}).get("stages") or [])
     course = reel.course_info(S.c, m["race_id"])
     data = reel.build({**m, "km": m["_comp"].get("km"), "course": course}, reel.load_rows(S.c, m["race_id"], nr))
@@ -919,7 +962,7 @@ def _run(st: dict, now: dt.datetime):
             if (not m["relay"] and -12 * 60 <= delta < -20 and post.get("status") == "pending"
                     and post.get("kind") == "apres_course" and not post.get("complete")):
                 todo.append((f"redo:{m['race_id']}:{post.get('created', '')}", lambda m=m: p_redo(st, S, m)))
-            if (config.REEL and not m["relay"] and -12 * 60 <= delta < -20 and post.get("status") in ("pending", "published")
+            if (config.REEL and m["disc"] != "SR" and -12 * 60 <= delta < -20 and post.get("status") in ("pending", "published")
                     and not finished(st, f"reel:{m['race_id']}")):
                 todo.append((f"reel:{m['race_id']}", lambda m=m: p_reel(st, S, m)))
 

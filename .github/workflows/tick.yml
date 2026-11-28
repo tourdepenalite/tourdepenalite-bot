@@ -24,6 +24,13 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Etat le plus recent (un run mis en file d'attente doit voir ce que le run precedent a publie)
+        run: |
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          git log -1 --format="etat du %cd (%h)"
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -55,6 +62,7 @@ jobs:
           TDP_REQUIRE_APPROVAL: ${{ vars.TDP_REQUIRE_APPROVAL || '1' }}
           TDP_DRY_RUN: ${{ vars.TDP_DRY_RUN || '0' }}
         run: |
+          git fetch -q origin main && git checkout -q origin/main -- state.json
           if [ -n "${{ inputs.now }}" ]; then python -m tdp.tick --now "${{ inputs.now }}"; else python -m tdp.tick; fi
       - name: Visuels produits (telechargeables depuis la page du run)
         if: always()

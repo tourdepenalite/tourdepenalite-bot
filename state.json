@@ -219,6 +219,164 @@
    "ig_id": "18123757747963614",
    "ig_story_ids": [],
    "published": "2026-11-27T21:05:57.220766+01:00"
+  },
+  "pre:BT2627SWRLCP01MXSR": {
+   "kind": "avant_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP01MXSR/20261128104648_s_01.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP01MXSR/20261128104648_s_02.jpg"
+   ],
+   "caption": "⏱️ Relais mixte simple à Kontiolahti, départ à 13:10\nLes équipes favorites : Allemagne, Norvège, Suède.\nQuel podium pour ce relais ? 👇\n\n#biathlon #kontiolahti #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : ⏱️ Relais mixte simple à Kontiolahti, départ à 13:10 (visuel 1/1)"
+   ],
+   "created": "2026-11-28T11:46:35.268266+01:00",
+   "expires": "2026-11-28T13:10:00+01:00",
+   "files": [
+    "out/pre_BT2627SWRLCP01MXSR/s_01.jpg",
+    "out/pre_BT2627SWRLCP01MXSR/s_02.jpg"
+   ],
+   "ig_id": "17915347614664980",
+   "ig_story_ids": [
+    "18004885017013159"
+   ],
+   "published": "2026-11-28T11:46:35.268266+01:00"
+  },
+  "grid:BT2627SWRLCP01MXSR": {
+   "kind": "grille",
+   "status": "published",
+   "urls": [],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/grid/BT2627SWRLCP01MXSR/20261128110136_s_01.jpg"
+   ],
+   "caption": "",
+   "alts": [],
+   "created": "2026-11-28T12:01:34.073462+01:00",
+   "expires": "2026-11-28T13:10:00+01:00",
+   "files": [
+    "out/grid_BT2627SWRLCP01MXSR/s_01.jpg"
+   ],
+   "ig_story_ids": [
+    "18137841550708847"
+   ],
+   "published": "2026-11-28T12:01:34.073462+01:00"
+  },
+  "go:BT2627SWRLCP01MXSR": {
+   "kind": "depart",
+   "status": "published",
+   "urls": [],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/go/BT2627SWRLCP01MXSR/20261128121109_s_01.jpg"
+   ],
+   "caption": "",
+   "alts": [],
+   "created": "2026-11-28T13:11:06.471425+01:00",
+   "expires": "2026-11-28T13:40:00+01:00",
+   "files": [
+    "out/go_BT2627SWRLCP01MXSR/s_01.jpg"
+   ],
+   "ig_story_ids": [
+    "18136825276863479"
+   ],
+   "published": "2026-11-28T13:11:06.471425+01:00"
+  },
+  "grid:BT2627SWRLCP01MXRL": {
+   "kind": "grille",
+   "status": "published",
+   "urls": [],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/grid/BT2627SWRLCP01MXRL/20261128130555_s_01.jpg"
+   ],
+   "caption": "",
+   "alts": [],
+   "created": "2026-11-28T14:05:52.688450+01:00",
+   "expires": "2026-11-28T15:15:00+01:00",
+   "files": [
+    "out/grid_BT2627SWRLCP01MXRL/s_01.jpg"
+   ],
+   "ig_story_ids": [
+    "18079967891752074"
+   ],
+   "published": "2026-11-28T14:05:52.688450+01:00"
+  },
+  "post:BT2627SWRLCP01MXSR": {
+   "kind": "relais",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP01MXSR/20261128131108_s_01.jpg"
+   ],
+   "story_urls": [],
+   "caption": "🥉 La France 3e du relais, zéro tour de pénalité\n\nLa Suède s'impose en relais de biathlon en Coupe du monde.\nLes Bleus montent sur le podium sans aucun tour de pénalité.\nUn relais propre au tir, ça change tout.\n\nQuel relais français t'a le plus marqué cette saison ? Dis-le en commentaire.\n\n#biathlon #kontiolahti #relais #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : 🥉 La France 3e du relais, zéro tour de pénalité (visuel 1/1)"
+   ],
+   "created": "2026-11-28T14:11:02.811949+01:00",
+   "expires": "2026-11-29T10:11:02.811949+01:00",
+   "files": [
+    "out/post_BT2627SWRLCP01MXSR/s_01.jpg"
+   ],
+   "ig_id": "18118837736335209",
+   "ig_story_ids": [],
+   "published": "2026-11-28T14:11:02.811949+01:00"
+  },
+  "go:BT2627SWRLCP01MXRL": {
+   "kind": "depart",
+   "status": "published",
+   "urls": [],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/go/BT2627SWRLCP01MXRL/20261128141614_s_01.jpg"
+   ],
+   "caption": "",
+   "alts": [],
+   "created": "2026-11-28T15:16:11.704656+01:00",
+   "expires": "2026-11-28T15:45:00+01:00",
+   "files": [
+    "out/go_BT2627SWRLCP01MXRL/s_01.jpg"
+   ],
+   "ig_story_ids": [
+    "18110842304214425"
+   ],
+   "published": "2026-11-28T15:16:11.704656+01:00"
+  },
+  "post:BT2627SWRLCP01MXRL": {
+   "kind": "relais",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP01MXRL/20261128154131_s_01.jpg"
+   ],
+   "story_urls": [],
+   "caption": "La France 2e du relais, sans aucun tour de pénalité 🥈\nRelais de biathlon en Coupe du monde : la Norvège s'impose.\nLes Bleus terminent 2e, avec 0 tour de pénalité.\nUn relais propre, et une belle place sur le podium.\nUn relais sans pénalité, ça vous donne confiance pour la suite ?\n\n#biathlon #kontiolahti #relais #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : La France 2e du relais, sans aucun tour de pénalité 🥈 (visuel 1/1)"
+   ],
+   "created": "2026-11-28T16:41:20.976623+01:00",
+   "expires": "2026-11-29T12:41:20.976623+01:00",
+   "files": [
+    "out/post_BT2627SWRLCP01MXRL/s_01.jpg"
+   ],
+   "ig_id": "18034831373880780",
+   "ig_story_ids": [],
+   "published": "2026-11-28T16:41:20.976623+01:00"
+  },
+  "reel:BT2627SWRLCP01MXRL": {
+   "kind": "reel",
+   "status": "published",
+   "urls": [],
+   "story_urls": [],
+   "video_url": "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/reel/BT2627SWRLCP01MXRL/20261128155828_reel.mp4",
+   "thumb_ms": 1600,
+   "caption": "⏪ Revivez le relais mixte à Kontiolahti, tir par tir\nVictoire : Norvège (5 pioches).\nQuel relais a fait la différence ? 👇\n\n#biathlon #kontiolahti #biathlonfrance #coupedumondebiathlon",
+   "created": "2026-11-28T16:57:12.575117+01:00",
+   "expires": "2026-11-29T12:57:12.575117+01:00",
+   "files": [
+    "out/reel_BT2627SWRLCP01MXRL/reel.mp4"
+   ],
+   "ig_id": "18222625606348952",
+   "ig_story_ids": [],
+   "published": "2026-11-28T16:57:12.575117+01:00"
   }
  },
  "tg_offset": 969544682,
@@ -278,6 +436,14 @@
    "sig": "8b9c0114b736b1eb5de5b530a6856b73",
    "status": "Unofficial | Unofficial",
    "ready_at": "2026-11-27T18:21:45.936554+01:00"
+  },
+  "BT2627SWRLCP01MXSR": {
+   "sig": "60d9e2e71eff80365f4abc7e071d2e07",
+   "status": "Final | Unofficial"
+  },
+  "BT2627SWRLCP01MXRL": {
+   "sig": "fe720b43fc141dc657f441fa9e6fb5c2",
+   "status": "Unofficial | Unofficial"
   }
  }
 }
