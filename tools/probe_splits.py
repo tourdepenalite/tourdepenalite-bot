@@ -1,4 +1,5 @@
-"""Sonde 16 : validation du decodeur de tirs contre les resultats officiels."""
+"""Sonde 17 : donnees compactes (tirs reels + relais mixte) pour les prototypes."""
+import json
 import sys
 
 sys.path.insert(0, ".")
@@ -6,31 +7,23 @@ from tdp import session  # noqa: E402
 from tdp.ibu import Client  # noqa: E402
 
 c = Client()
-for RID in ("BT2627SWRLCP01SWIN", "BT2627SWRLCP01SMIN", "BT2627SWRLCP01MXRL"):
-    shots = session.shootings(c, RID, cache_s=0)
-    res = c.get("Results", RaceId=RID)["Results"]
-    ok = bad = miss = 0
-    for r in res:
-        if r.get("IsTeam"):
-            continue
-        d = shots.get(r["IBUId"])
-        off = [x for x in str(r.get("Shootings") or "").replace(" ", "+").split("+") if x != ""]
-        if not d:
-            miss += 1
-            continue
-        codes = sorted(d)
-        got = [d[k]["target"].count("0") if d[k]["target"] else None for k in codes]
-        if "RL" in RID or "MX" in RID:
-            ok += 1
-            continue
-        if [str(x) for x in got] == off[: len(got)]:
-            ok += 1
-        else:
-            bad += 1
-            if bad <= 3:
-                print("  DIFF", r["ShortName"], r.get("Shootings"), codes, [d[k]["target"] for k in codes])
-    print(f"== {RID} athletes decodes={len(shots)} ok={ok} diff={bad} absents={miss}")
-    if shots:
-        ibu, d = next(iter(shots.items()))
-        name = next((r["ShortName"] for r in res if r.get("IBUId") == ibu), ibu)
-        print("  EXEMPLE", name, {k: (v["target"], round(v["time_s"] or 0, 1), v["lane"], [(q["target"], q["hit"], round(q["interval_s"], 1)) for q in v["shots"]]) for k, v in sorted(d.items())})
+out = {"SMIN": session.shootings(c, "BT2627SWRLCP01SMIN", cache_s=0)}
+RID = "BT2627SWRLCP01MXRL"
+res = c.get("Results", RaceId=RID)
+an = {}
+for t in [f"LAP{i}" for i in range(1, 13)] + [f"CRS{i}" for i in range(1, 13)]:
+    an[t] = {x["IBUId"]: x.get("TotalTime") for x in (c.get("AnalyticResults", RaceId=RID, TypeId=t).get("Results") or [])}
+keep = ("IBUId", "IsTeam", "Name", "FamilyName", "GivenName", "Nat", "Bib", "Leg", "Rank", "IRM", "Shootings", "ShootingTotal", "TotalTime", "Behind")
+out["MXRL"] = {"rows": [{k: r.get(k) for k in keep} for r in res["Results"]], "an": an, "session": session.shootings(c, RID, cache_s=0),
+               "comp": {k: (res.get("Competition") or {}).get(k) for k in ("km", "ShortDescription", "catId")}}
+# on garde l'essentiel des tirs (cible, rythme) pour limiter la taille
+for key in ("SMIN",):
+    for ibu, d in out[key].items():
+        for code, v in d.items():
+            v.pop("arrival_us", None)
+for ibu, d in out["MXRL"]["session"].items():
+    for code, v in d.items():
+        v.pop("arrival_us", None)
+print("DATA_BEGIN")
+print(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+print("DATA_END")
