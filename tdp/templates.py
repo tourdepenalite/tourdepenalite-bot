@@ -843,3 +843,88 @@ def story_poursuite(meta: dict, mv: dict) -> str:
 {card('🇫🇷 ' + ('LA REMONTÉE FRANÇAISE'), fr, 'var(--fr)', '▲', 1140) if fr else ''}"""
     return page(body, meta["site"], "Poursuite", height=1920)
 
+
+BLEU, BLANC, ROUGE = "#0055A4", "#FFFFFF", "#EF4135"
+
+
+def _tricolore_frame(kicker_txt: str, title_txt: str, sub: str, cards: str) -> str:
+    """Story bleu-blanc-rouge : bandes verticales, titre en couleurs du drapeau."""
+    body = f"""<style>
+.tc-bg{{position:absolute;inset:0;background:linear-gradient(90deg,{BLEU} 0 33.3%,{BLANC} 33.3% 66.6%,{ROUGE} 66.6% 100%);opacity:.12}}
+.tc-band{{position:absolute;left:0;right:0;height:18px;background:linear-gradient(90deg,{BLEU} 0 33.3%,{BLANC} 33.3% 66.6%,{ROUGE} 66.6% 100%)}}
+.tc-card{{background:rgba(255,255,255,.94);border-radius:30px;padding:30px 36px;margin-bottom:22px;box-shadow:0 6px 24px rgba(0,40,100,.12);border-left:14px solid {BLEU}}}
+.tc-stat{{flex:1;background:#f2f5fb;border-radius:18px;padding:16px 18px}}
+.tc-stat .k{{font-size:20px;color:#5a6b85;font-weight:800;letter-spacing:.06em}}
+.tc-stat .v{{font-size:40px;font-weight:900;color:#0b1f44;line-height:1.1}}
+.tc-stat .r{{font-size:22px;font-weight:800;color:{BLEU}}}
+</style>
+<div class='tc-bg'></div><div class='tc-band' style='top:0'></div><div class='tc-band' style='bottom:0'></div>
+<div style='position:absolute;top:250px;left:72px;right:72px'>
+<div style='font-size:30px;font-weight:900;letter-spacing:.12em;color:{ROUGE}'>{e(kicker_txt)}</div>
+<div style='font-size:92px;font-weight:900;line-height:.98;margin-top:12px;color:{BLEU}'>{title_txt}</div>
+<div style='font-size:34px;font-weight:700;color:#0b1f44;margin-top:14px'>{e(sub)}</div></div>
+<div style='position:absolute;top:640px;left:72px;right:72px'>{cards}</div>"""
+    return page(body, "", "", height=1920)
+
+
+def story_tricolore(meta: dict, podium_fr: list[dict]) -> str:
+    """Victoire ou podium francais (course individuelle) : place, ski, tir, pas de tir de chaque Francais.e du podium."""
+    fem = meta.get("cat") == "SW"
+    o = ordinal_f if fem else ordinal
+    win = any(r["rank"] == 1 for r in podium_fr)
+    many = len(podium_fr) > 1
+    big = 1.3 if not many else (1.05 if len(podium_fr) == 2 else 0.8)
+    cards = ""
+    for r in podium_fr:
+        ski = r.get("ski") or (None, None)
+        rng = r.get("range") or (None, None)
+        hits = r["shots"] - (r["misses_total"] or 0) if r["shots"] else None
+
+        def stat(k, v, rk=None):
+            rk_txt = f"<div class='r' style='font-size:{int(22 * big)}px'>{ordinal(rk)} temps</div>" if rk else ""
+            return (f"<div class='tc-stat' style='padding:{int(16 * big)}px 18px'><div class='k' style='font-size:{int(20 * big)}px'>{e(k)}</div>"
+                    f"<div class='v' style='font-size:{int(40 * big)}px'>{e(v)}</div>{rk_txt}</div>")
+        stats_html = (stat("SKI", fmt_time(ski[0]) if ski[0] else "-", ski[1])
+                      + stat("TIR", f"{hits}/{r['shots']}" if hits is not None else "-")
+                      + stat("PAS DE TIR", fmt_time(rng[0]) if rng[0] else "-", rng[1]))
+        medal = {1: "🥇", 2: "🥈", 3: "🥉"}.get(r["rank"], "")
+        cards += (f"<div class='tc-card' style='border-left-color:{[BLEU, ROUGE, BLEU][r['rank'] - 1]}'>"
+                  f"<div style='display:flex;align-items:center;gap:20px'>"
+                  f"<span style='font-size:{int(84 * big)}px;font-weight:900;color:{ROUGE}'>{o(r['rank'])}</span>"
+                  f"<span style='font-size:{int(60 * big)}px'>{medal}</span>"
+                  f"<div style='flex:1'><div style='font-size:{int(32 * big)}px;color:#5a6b85;font-weight:700'>{e(r.get('first') or '')}</div>"
+                  f"<div style='font-size:{int(62 * big)}px;font-weight:900;line-height:1;color:{BLEU};text-transform:uppercase'>{e(r.get('last') or r['name'])}</div></div>"
+                  f"<span class='num' style='font-size:{int(34 * big)}px;font-weight:900;color:#0b1f44'>{e(fmt_time(r['time_s']) if r['rank'] == 1 else fmt_gap(r['behind_s']))}</span></div>"
+                  f"<div style='display:flex;gap:14px;margin-top:{int(22 * big)}px'>{stats_html}</div></div>")
+    if win:
+        title_txt = f"VICTOIRE<br><span style='color:{ROUGE}'>FRANÇAISE</span>"
+    else:
+        title_txt = f"PODIUM<br><span style='color:{ROUGE}'>{'FRANÇAIS' if not fem else 'TRICOLORE'}</span>"
+    if many:
+        title_txt = f"{len(podium_fr)} BLEU{'E' if fem else ''}S<br><span style='color:{ROUGE}'>SUR LE PODIUM</span>"
+    return _tricolore_frame("🇫🇷 ALLEZ LES BLEU" + ("ES" if fem else "S") + " !", title_txt,
+                            f"{meta['label']} · {meta['site']}", cards)
+
+
+def story_tricolore_relay(meta: dict, team: dict, legs: list[dict]) -> str:
+    """Relais : la France sur le podium, ses relayeurs et leurs tirs (tours de penalite + balles de pioche)."""
+    fem = meta.get("cat") == "SW"
+    o = ordinal_f
+    rows = "".join(
+        f"<div style='display:flex;align-items:center;gap:18px;padding:10px 0;border-top:1px solid #e3e8f2'>"
+        f"<span style='width:44px;font-size:34px;font-weight:900;color:{ROUGE}'>{i + 1}</span>"
+        f"<span style='flex:1;font-size:38px;font-weight:900;color:{BLEU}'>{e(l['name'])}</span>"
+        f"<span style='font-size:26px;font-weight:800;color:#5a6b85'>{e(l['shots'])}</span></div>" for i, l in enumerate(legs))
+    pl, sp = team["penalties"], team["spares"]
+    card = (f"<div class='tc-card'><div style='display:flex;align-items:center;gap:20px;margin-bottom:10px'>"
+            f"<span style='font-size:84px;font-weight:900;color:{ROUGE}'>{o(team['rank'])}</span>"
+            f"<span style='font-size:60px'>{ {1: '🥇', 2: '🥈', 3: '🥉'}.get(team['rank'], '') }</span>"
+            f"<div style='flex:1;text-align:right'><div class='num' style='font-size:40px;font-weight:900'>"
+            f"{e(fmt_time(team['time_s']) if team['rank'] == 1 else fmt_gap(team['behind_s']))}</div>"
+            f"<div style='font-size:26px;font-weight:800;color:#5a6b85'>{sp} pioche{'s' if sp > 1 else ''}"
+            f"{f' · {pl} tour' + ('s' if pl > 1 else '') if pl else ' · aucun tour'}</div></div></div>{rows}"
+            f"<div style='font-size:20px;color:#5a6b85;margin-top:10px'>Tirs : tours de pénalité + balles de pioche, couché puis debout</div></div>")
+    title_txt = (f"VICTOIRE<br><span style='color:{ROUGE}'>FRANÇAISE</span>" if team["rank"] == 1
+                 else f"PODIUM<br><span style='color:{ROUGE}'>TRICOLORE</span>")
+    return _tricolore_frame("🇫🇷 ALLEZ LES BLEU" + ("ES" if fem else "S") + " !", title_txt, f"{meta['label']} · {meta['site']}", card)
+
