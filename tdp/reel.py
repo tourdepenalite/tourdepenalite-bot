@@ -256,6 +256,7 @@ def _hooks(meta, ath, final, positions, n, t0) -> dict:
 # ---------------------------------------------------------------- relais
 
 RELAY_STAGE = 3.6   # secondes par tir (8 tirs en relais)
+RELAY_EXCH = 2.2    # secondes pour chaque passage de relais
 
 
 def load_relay(client, race_id: str, laps: int = 12) -> dict:
@@ -326,7 +327,8 @@ def build_relay(meta: dict, raw: dict) -> dict:
             continue                          # equipe doublee : pas de temps sur tous les tirs
         rank = int(team["Rank"]) if str(team.get("Rank") or "").isdigit() else None
         sess = (raw.get("session") or {}).get(team.get("IBUId")) or {}
-        ath.append({"ibu": nat, "nat": nat, "name": NAT_FR.get(nat, nat), "rank": rank, "total": team.get("TotalTime"),
+        legs_end = [sum(laps[: 3 * leg]) for leg in range(1, nlegs)]   # temps au passage de relais 1, 2, 3
+        ath.append({"legs_end": legs_end, "ibu": nat, "nat": nat, "name": NAT_FR.get(nat, nat), "rank": rank, "total": team.get("TotalTime"),
                     "cum": cum, "arrive": arrive, "pen": pen, "spare": spare, "who": who,
                     "seq": [_seq(sess.get(f"S{k + 1}")) for k in range(n)]})
     if len(ath) < 3:
@@ -355,6 +357,20 @@ def build_relay(meta: dict, raw: dict) -> dict:
     focus = []
     for v in vis:
         focus += [a for a in v if a not in focus]
+    # Passages de relais : ordre des nations a la fin de chaque relayeur (avant le tir couche du suivant)
+    exch = {}
+    for leg in range(1, nlegs):
+        order = sorted(ath, key=lambda a: a["legs_end"][leg - 1])
+        lead = order[0]["legs_end"][leg - 1]
+        k_next = 2 * leg
+        rows_x = [{"rank": i + 1, "last": a["name"], "nat": a["nat"], "flag": flag(a["nat"]), "fr": a["nat"] == HOME,
+                   "gap": _gap(a["legs_end"][leg - 1] - lead), "who": a["who"][k_next]} for i, a in enumerate(order[:6])]
+        frx = next(((i + 1, a) for i, a in enumerate(order) if a["nat"] == HOME), None)
+        if frx and frx[0] > 6:
+            a = frx[1]
+            rows_x.append({"rank": frx[0], "last": a["name"], "nat": HOME, "flag": flag(HOME), "fr": True,
+                           "gap": _gap(a["legs_end"][leg - 1] - lead), "who": a["who"][k_next]})
+        exch[k_next] = {"banner": f"PASSAGE DE RELAIS {leg} → {leg + 1}", "title": f"ORDRE AU PASSAGE DE RELAIS {leg}", "rows": rows_x}
     slots = [{a["ibu"]: i for i, a in enumerate(v)} for v in vis]
     arr_rank = [{a["ibu"]: i for i, a in enumerate(sorted(v, key=lambda a: a["arrive"][k]))} for k, v in enumerate(vis)]
     win = final[0]
@@ -372,7 +388,7 @@ def build_relay(meta: dict, raw: dict) -> dict:
             "word": "VICTOIRE", "rewind": "Revivez la course"}
     return {
         "label": meta["label"], "site": meta["site"], "stages": stages_lbl, "fem": fem, "loops": [], "climb": None,
-        "tl_labels": tl, "banners": banners, "unit": "P",
+        "tl_labels": tl, "banners": banners, "unit": "P", "exch": exch,
         "focus": [{"last": a["name"], "nat": a["nat"], "flag": flag(a["nat"]), "fr": a["nat"] == HOME,
                    "misses": a["pen"], "spares": a["spare"], "count": a["spare"], "who": a["who"], "seq": a["seq"],
                    "arr": [arr_rank[k].get(a["ibu"]) for k in range(n)], "nvis": [len(v) for v in vis],
@@ -382,13 +398,14 @@ def build_relay(meta: dict, raw: dict) -> dict:
         "standings": [[{**x, "flag": flag(x["nat"]), "fr": x["nat"] == HOME} for x in st] for st in standings],
         "podium": podium, "best_fr": ({"name": "France", "rank": o(fr["rank"])} if fr and fr["rank"] > 3 else None),
         "hooks": {"vainqueur": hook}, "hook": "vainqueur",
-        "timing": {"hook": HOOK, "intro": INTRO, "stage": RELAY_STAGE, "finish": FINISH, "outro": OUTRO, "spread": 1.2, "sd": 2.8, "win": 1.2},
+        "timing": {"hook": HOOK, "intro": INTRO, "stage": RELAY_STAGE, "finish": FINISH, "outro": OUTRO, "spread": 1.2, "sd": 2.8, "win": 1.2, "ex": RELAY_EXCH},
     }
 
 
 def duration(data: dict) -> float:
     t = data["timing"]
-    return t["hook"] + t["intro"] + t["stage"] * len(data["stages"]) + t["finish"] + t["outro"]
+    return (t["hook"] + t["intro"] + t["stage"] * len(data["stages"]) + t.get("ex", 0) * len(data.get("exch") or {})
+            + t["finish"] + t["outro"])
 
 
 # ---------------------------------------------------------------- page animee
@@ -448,7 +465,9 @@ rows.innerHTML = D.focus.map((a, i) => `<div class='row' id='r${{i}}' style='top
   <span class='ps' id='p${{i}}' style='width:58px;font-size:24px;color:var(--grey);font-weight:900'></span><span style='font-size:30px'>${{a.flag}}</span><span class='nm' style='color:${{a.fr ? "var(--fr)" : "var(--ink)"}}'>${{a.last}} <span id='w${{i}}' style='font-size:19px;color:var(--grey);font-weight:700;text-transform:none'></span></span><span id='mx${{i}}' style='width:30px;text-align:center;font-size:30px;font-weight:900;color:var(--flash);opacity:0'>✕</span><span id='sp${{i}}' style='width:44px;text-align:center;font-size:20px;font-weight:900;color:#e8a400'></span>
   ${{[0,1,2,3,4].map(j => `<span class='tg' id='t${{i}}_${{j}}'></span>`).join('')}}<span class='cnt' id='c${{i}}'></span></div>`).join('');
 const SD_TOP = 590 + D.nrows * 49 + 18;
-function stageStart(k) {{ return T.intro + k * T.stage; }}
+const PRE = D.stages.map((_, k) => (D.exch && D.exch[k]) ? T.ex : 0);
+function exStart(k) {{ let x = T.intro; for (let j = 0; j < k; j++) x += T.stage + PRE[j]; return x; }}
+function stageStart(k) {{ return k >= N ? exStart(N) : exStart(k) + PRE[k]; }}
 function drawHook(t) {{
   const el = document.getElementById('hook'), H = D.hooks[D.hook];
   if (t >= T.hook) {{ el.style.display = 'none'; return; }}
@@ -500,8 +519,10 @@ function draw(t0) {{
   document.getElementById('fill').style.width = (W * target) + 'px';
   labels.forEach((_, i) => document.getElementById('pt' + i).className = 'pt' + (i <= prog ? ' on' : ''));
   // stage courante
-  const k = Math.min(N - 1, Math.max(0, Math.floor((t - T.intro) / T.stage)));
+  let k = 0;
+  for (let j = 0; j < N; j++) if (t >= exStart(j)) k = j;
   const s0 = stageStart(k), inStages = t >= T.intro && t < fin0;
+  const inEx = inStages && t < s0;   // passage de relais avant ce tir
   const showRows = t >= -0.3 && t < fin0 + 0.3;
   const kk = t < T.intro ? 0 : k;
   const mv = (t < T.intro || kk === 0) ? 1 : ease((t - s0 + 0.1) / 0.6);
@@ -515,7 +536,7 @@ function draw(t0) {{
     if (cur != null && prv != null) vis = 1;
     else if (cur != null) vis = mv;            // entre dans le top 10
     else if (prv != null) vis = 1 - mv;        // sort du top 10
-    r.style.opacity = showRows ? Math.min(appear, out, vis) : 0;
+    r.style.opacity = showRows ? Math.min(appear, out, vis) * (inEx ? 0.35 : 1) : 0;
     r.style.transform = `translateX(${{(1 - Math.min(appear, vis)) * -40}}px)`;
     const y0 = prv ?? cur ?? 0, y1 = cur ?? prv ?? 0;
     r.style.top = (590 + 49 * (y0 + (y1 - y0) * mv)) + 'px';
@@ -571,10 +592,20 @@ function draw(t0) {{
   b.style.opacity = inStages && bt >= 0 && bt < 1 ? (bt < 0.2 ? bt / 0.2 : bt > 0.75 ? (1 - bt) / 0.25 : 1) : 0;
   b.style.transform = `scale(${{0.9 + 0.1 * ease(bt / 0.3)}})`;
   b.firstChild.textContent = D.banners ? D.banners[k] : `TIR ${{k + 1}} · ${{D.stages[k]}}`;
+  if (inEx) b.style.opacity = 0;
   // classement apres le tir k
   const sds = document.getElementById('sds');
   const sk = t >= s0 + T.sd ? k : k - 1;
-  if (sk >= 0 && inStages) {{
+  if (inEx) {{
+    const X = D.exch[k], since = t - exStart(k);
+    sds.innerHTML = `<div style='position:absolute;top:${{SD_TOP - 14}}px;left:72px;font-size:32px;font-weight:900;letter-spacing:.06em;color:var(--flash)'>🔁 ${{X.banner}}</div>` +
+      X.rows.map((s, i) => {{
+        const a = ease((since - 0.15 - i * 0.08) / 0.35);
+        return `<div class='sd' style='top:${{SD_TOP + 36 + i * 41}}px;opacity:${{a}};transform:translateY(${{(1 - a) * 16}}px)'>
+          <span class='r'>${{s.rank}}</span><span>${{s.flag}}</span><span class='n' style='color:${{s.fr ? "var(--fr)" : "var(--ink)"}}'>${{s.last}}
+          <span style='font-size:19px;color:var(--grey);text-transform:none;font-weight:700'>→ ${{s.who}}</span></span>
+          <span class='g'>${{s.gap || 'en tête'}}</span></div>`; }}).join('');
+  }} else if (sk >= 0 && inStages) {{
     const st = D.standings[sk], since = t - (sk === k ? s0 + T.sd : stageStart(k));
     sds.innerHTML = `<div style='position:absolute;top:${{SD_TOP}}px;left:72px;font-size:24px;font-weight:800;letter-spacing:.1em;color:var(--grey)'>CLASSEMENT APRÈS ${{D.banners ? D.banners[sk] : 'LE TIR ' + (sk + 1)}}</div>` +
       st.map((s, i) => {{
