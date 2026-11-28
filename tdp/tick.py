@@ -588,7 +588,15 @@ def p_post_race(st, S: Season, m: dict, payload: dict):
         fb = [f"🏆 {head} {templates.a_site_txt(m['site'])}", f"Le classement du {m['label'].lower()} de Coupe du monde de biathlon.",
               {"SW": "Votre relayeuse du jour ?", "SM": "Votre relayeur du jour ?"}.get(m["cat"], "Votre relayeur ou relayeuse du jour ?")]
         cap = captions.generic("résultat de relais", "\n".join(facts), head, "\n".join(fb), [m["site"], "relais"])
-        produce(st, f"post:{m['race_id']}", "relais", templates.relay_image(m, teams, cap["headline"] or head), cap["caption"])
+        stories = []
+        if home and home["rank"] and home["rank"] <= 3:
+            legs = sorted((r for r in payload.get("Results") or [] if not r.get("IsTeam") and r.get("Nat") == config.HOME_NAT
+                           and r.get("Leg")), key=lambda r: int(r["Leg"]))
+            stories.append(templates.story_tricolore_relay(m, home, [
+                {"name": f"{(r.get('GivenName') or '')} {(r.get('FamilyName') or '').title()}".strip(), "shots": " · ".join((r.get("Shootings") or "").split())}
+                for r in legs]))
+        produce(st, f"post:{m['race_id']}", "relais", templates.relay_image(m, teams, cap["headline"] or head), cap["caption"],
+                stories or None)
         return
     rows = stats.individual_results(S.c, m["race_id"], payload)
     fin = [r for r in rows if r["rank"]]
@@ -644,6 +652,9 @@ def p_post_race(st, S: Season, m: dict, payload: dict):
     clean = stats.clean_sheets(rows)
     best_shooters = sorted([r for r in fin if r["shots"]], key=lambda r: (r["misses_total"] or 0, r["rank"]))[:5]
     stories = ([templates.story_bleus(m, home)] if home else []) + [templates.story_sans_faute(m, clean, best_shooters)]
+    podium_fr = [r for r in fin[:3] if r["nat"] == config.HOME_NAT]
+    if podium_fr:   # victoire ou podium francais : story tricolore en premier
+        stories.insert(0, templates.story_tricolore(m, podium_fr))
     if start_ranks:
         mv = stats.pursuit_moves(rows, start_ranks, config.HOME_NAT)
         if mv.get("up") or mv.get("down"):
