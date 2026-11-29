@@ -377,6 +377,31 @@
    "ig_id": "18222625606348952",
    "ig_story_ids": [],
    "published": "2026-11-28T16:57:12.575117+01:00"
+  },
+  "pre:BT2627SWRLCP01SMSP": {
+   "kind": "avant_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP01SMSP/20261129100142_s_01.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP01SMSP/20261129100142_s_02.jpg"
+   ],
+   "caption": "⏱️ Sprint hommes 10 km à Kontiolahti, départ à 13:00\nNos favoris : Campbell Wright, Justus Strelow, Vetle Sjaastad Christiansen.\nVotre pronostic pour la victoire ? 👇\n\n#biathlon #kontiolahti #campbellwright #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : ⏱️ Sprint hommes 10 km à Kontiolahti, départ à 13:00 (visuel 1/1)"
+   ],
+   "created": "2026-11-29T11:01:30.600817+01:00",
+   "expires": "2026-11-29T13:00:00+01:00",
+   "files": [
+    "out/pre_BT2627SWRLCP01SMSP/s_01.jpg",
+    "out/pre_BT2627SWRLCP01SMSP/s_02.jpg"
+   ],
+   "ig_id": "18129380548926056",
+   "ig_story_ids": [
+    "17904671358674629"
+   ],
+   "published": "2026-11-29T11:01:30.600817+01:00"
   }
  },
  "tg_offset": 969544682,
