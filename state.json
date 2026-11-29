@@ -440,6 +440,31 @@
     "18093908450704947"
    ],
    "published": "2026-11-29T13:01:48.206012+01:00"
+  },
+  "pre:BT2627SWRLCP01SWSP": {
+   "kind": "avant_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP01SWSP/20261129131618_s_01.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP01SWSP/20261129131618_s_02.jpg"
+   ],
+   "caption": "⏱️ Sprint femmes 7,5 km à Kontiolahti, départ à 16:15\nNos favoris : Elvira Oeberg, Sonja Leinamo, Julia Simon.\nVotre pronostic pour la victoire ? 👇\n\n#biathlon #kontiolahti #elviraoeberg #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : ⏱️ Sprint femmes 7,5 km à Kontiolahti, départ à 16:15 (visuel 1/1)"
+   ],
+   "created": "2026-11-29T14:16:05.540599+01:00",
+   "expires": "2026-11-29T16:15:00+01:00",
+   "files": [
+    "out/pre_BT2627SWRLCP01SWSP/s_01.jpg",
+    "out/pre_BT2627SWRLCP01SWSP/s_02.jpg"
+   ],
+   "ig_id": "17929333371441607",
+   "ig_story_ids": [
+    "18069590363795277"
+   ],
+   "published": "2026-11-29T14:16:05.540599+01:00"
   }
  },
  "tg_offset": 969544682,
