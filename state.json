@@ -560,6 +560,25 @@
     "18032739434920687"
    ],
    "published": "2026-11-29T15:06:02.205582+01:00"
+  },
+  "go:BT2627SWRLCP01SWSP": {
+   "kind": "depart",
+   "status": "published",
+   "urls": [],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/go/BT2627SWRLCP01SWSP/20261129151608_s_01.jpg"
+   ],
+   "caption": "",
+   "alts": [],
+   "created": "2026-11-29T16:16:05.997835+01:00",
+   "expires": "2026-11-29T16:45:00+01:00",
+   "files": [
+    "out/go_BT2627SWRLCP01SWSP/s_01.jpg"
+   ],
+   "ig_story_ids": [
+    "18097068533703184"
+   ],
+   "published": "2026-11-29T16:16:05.997835+01:00"
   }
  },
  "tg_offset": 969544682,
