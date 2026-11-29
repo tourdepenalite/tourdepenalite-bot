@@ -651,6 +651,10 @@
    "sig": "b9d68799d43c2bdf4e1bb665e955fcf0",
    "status": "Final | Final",
    "ready_at": "2026-11-29T14:31:18.545073+01:00"
+  },
+  "BT2627SWRLCP01SWSP": {
+   "sig": "a92b66671a76c5b8144f9a3ed8b6dff4",
+   "status": "Running | Running"
   }
  }
 }
