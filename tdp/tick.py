@@ -222,7 +222,7 @@ def do_publish(st: dict, key: str):
 KIND_FR = {"apres_course": "Post après course", "avant_course": "Avant course", "reel": "Reel", "depart": "Story « C'est parti ! »",
            "grille": "Story grille de départ", "programme": "Programme", "classement": "Classement général",
            "bilan": "Bilan du lundi", "bleus": "Carrousel des Bleu·es", "duel": "Duel du mardi", "an_dernier": "L'an dernier ici",
-           "anniversaire": "Story anniversaire", "relais": "Post après relais", "leaders": "Meilleurs tireurs et skieurs", "profils": "Profils des Bleus (jeudi)"}
+           "anniversaire": "Story anniversaire", "relais": "Post après relais", "leaders": "Meilleurs tireurs et skieurs", "profils": "Profils des Bleus (jeudi)", "tricolore": "Story tricolore"}
 
 
 def notify_published(key: str, p: dict):
@@ -576,6 +576,28 @@ def fautes(n) -> str:
     return "sans faute" if n == 0 else f"{n} faute{'s' if n > 1 else ''}"
 
 
+def p_tricolore(st, S: Season, m: dict, payload: dict):
+    """Victoire ou podium francais : story tricolore publiee des que le classement est connu, sans attendre
+    les temps d'analyse (ski, pas de tir) : ils sont affiches s'ils sont deja publies, sinon omis."""
+    if m["relay"]:
+        teams = stats.relay_results(payload)
+        home = next((t for t in teams if t["nat"] == config.HOME_NAT), None)
+        if not home or not home["rank"] or home["rank"] > 3:
+            return
+        legs = sorted((r for r in payload.get("Results") or [] if not r.get("IsTeam") and r.get("Nat") == config.HOME_NAT
+                       and r.get("Leg")), key=lambda r: int(r["Leg"]))
+        story = templates.story_tricolore_relay(m, home, [
+            {"name": f"{(r.get('GivenName') or '')} {(r.get('FamilyName') or '').title()}".strip(),
+             "shots": " · ".join((r.get("Shootings") or "").split())} for r in legs])
+    else:
+        fin = [r for r in stats.individual_results(S.c, m["race_id"], payload) if r["rank"]]
+        podium_fr = [r for r in fin[:3] if r["nat"] == config.HOME_NAT]
+        if not podium_fr:
+            return
+        story = templates.story_tricolore(m, podium_fr)
+    produce(st, f"tri:{m['race_id']}", "tricolore", [], "🇫🇷 Victoire ou podium français", story=story)
+
+
 def p_post_race(st, S: Season, m: dict, payload: dict):
     if m["relay"]:
         teams = stats.relay_results(payload)
@@ -590,12 +612,6 @@ def p_post_race(st, S: Season, m: dict, payload: dict):
               {"SW": "Votre relayeuse du jour ?", "SM": "Votre relayeur du jour ?"}.get(m["cat"], "Votre relayeur ou relayeuse du jour ?")]
         cap = captions.generic("résultat de relais", "\n".join(facts), head, "\n".join(fb), [m["site"], "relais"])
         stories = []
-        if home and home["rank"] and home["rank"] <= 3:
-            legs = sorted((r for r in payload.get("Results") or [] if not r.get("IsTeam") and r.get("Nat") == config.HOME_NAT
-                           and r.get("Leg")), key=lambda r: int(r["Leg"]))
-            stories.append(templates.story_tricolore_relay(m, home, [
-                {"name": f"{(r.get('GivenName') or '')} {(r.get('FamilyName') or '').title()}".strip(), "shots": " · ".join((r.get("Shootings") or "").split())}
-                for r in legs]))
         produce(st, f"post:{m['race_id']}", "relais", templates.relay_image(m, teams, cap["headline"] or head), cap["caption"],
                 stories or None)
         return
@@ -653,9 +669,6 @@ def p_post_race(st, S: Season, m: dict, payload: dict):
     clean = stats.clean_sheets(rows)
     best_shooters = sorted([r for r in fin if r["shots"]], key=lambda r: (r["misses_total"] or 0, r["rank"]))[:5]
     stories = ([templates.story_bleus(m, home)] if home else []) + [templates.story_sans_faute(m, clean, best_shooters)]
-    podium_fr = [r for r in fin[:3] if r["nat"] == config.HOME_NAT]
-    if podium_fr:   # victoire ou podium francais : story tricolore en premier
-        stories.insert(0, templates.story_tricolore(m, podium_fr))
     if start_ranks:
         mv = stats.pursuit_moves(rows, start_ranks, config.HOME_NAT)
         if mv.get("up") or mv.get("down"):
@@ -1045,6 +1058,7 @@ def _run(st: dict, now: dt.datetime):
                 w["sig"] = sig
                 w["status"] = stats.status_text(payload, m["_comp"])
                 if ok or stable:
+                    todo.insert(0, (f"tri:{m['race_id']}", lambda m=m, p=payload: p_tricolore(st, S, m, p)))
                     todo.append((f"post:{m['race_id']}", lambda m=m, p=payload: p_post_race(st, S, m, p)))
             post = st["posts"].get(f"post:{m['race_id']}") or {}
             if (not m["relay"] and -12 * 60 <= delta < -20 and post.get("status") == "pending"
