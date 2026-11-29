@@ -524,6 +524,23 @@
    ],
    "published": "2026-11-29T14:46:06.521981+01:00",
    "complete": true
+  },
+  "reel:BT2627SWRLCP01SMSP": {
+   "kind": "reel",
+   "status": "published",
+   "urls": [],
+   "story_urls": [],
+   "video_url": "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/reel/BT2627SWRLCP01SMSP/20261129135150_reel.mp4",
+   "thumb_ms": 1600,
+   "caption": "⏪ Revivez le sprint hommes 10 km à Kontiolahti, tir par tir\nPerrot s'impose, aucune faute · parti 51e.\nÀ quel tir la course s'est-elle jouée ? 👇\n\n#biathlon #kontiolahti #ericperrot #biathlonfrance #coupedumondebiathlon",
+   "created": "2026-11-29T14:51:04.643883+01:00",
+   "expires": "2026-11-30T10:51:04.643883+01:00",
+   "files": [
+    "out/reel_BT2627SWRLCP01SMSP/reel.mp4"
+   ],
+   "ig_id": "18088264931333986",
+   "ig_story_ids": [],
+   "published": "2026-11-29T14:51:04.643883+01:00"
   }
  },
  "tg_offset": 969544682,
