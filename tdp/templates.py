@@ -69,6 +69,34 @@ def _decor(height: int) -> str:
 <polygon points='0,260 140,200 250,240 380,175 510,245 640,205 760,255 900,195 1080,250 1080,330 0,330' fill='var(--mount1)'/></svg>"""
 
 
+# Icones (trait, 24x24) de l'appel a l'action, proches de celles d'Instagram.
+ICON = {
+    "save": "<path d='M6 3.5h12v17l-6-4.6-6 4.6z'/>",
+    "share": "<path d='M21.5 2.5 10.6 13.4'/><path d='M21.5 2.5 14.7 21l-4.1-7.6L3 9.3z'/>",
+    "follow": "<circle cx='9' cy='8' r='4'/><path d='M2 21c0-3.9 3.1-6.2 7-6.2s7 2.3 7 6.2'/><path d='M19 7.5v6M16 10.5h6'/>",
+}
+
+
+def icon(name: str, size: int, color: str = "currentColor", width: float = 2.3) -> str:
+    return (f"<svg width='{size}' height='{size}' viewBox='0 0 24 24' fill='none' stroke='{color}' stroke-width='{width}' "
+            f"stroke-linecap='round' stroke-linejoin='round' style='flex:none'>{ICON[name]}</svg>")
+
+
+CTA_ITEMS = (("save", "Enregistrer"), ("share", "Partager"), ("follow", "S'abonner"))
+
+
+def cta_pill() -> str:
+    """Pastille « Enregistrer · Partager · S'abonner » en pied de derniere slide."""
+    sep = "<span style='width:2px;height:30px;background:var(--line);flex:none'></span>"
+    items = sep.join(
+        f"<span style='display:flex;align-items:center;gap:10px;color:{'var(--on-flash)' if k == 'follow' else 'var(--ink)'};"
+        f"{'background:var(--flash);border-radius:999px;padding:10px 20px 10px 16px;margin-right:-14px' if k == 'follow' else ''}'>"
+        f"{icon(k, 30, 'var(--on-flash)' if k == 'follow' else 'var(--flash)')}{lab}</span>"
+        for k, lab in CTA_ITEMS)
+    return (f"<span style='display:flex;align-items:center;gap:20px;background:#fff;border-radius:999px;padding:8px 14px 8px 24px;"
+            f"box-shadow:0 6px 22px rgba(0,40,100,.14);font-size:24px;font-weight:800;letter-spacing:-.2px'>{items}</span>")
+
+
 NEXT_MARK = "[[SUITE]]"
 
 
@@ -119,9 +147,8 @@ def page(body: str, h1: str, h2: str, idx: int = 0, total: int = 0, height: int 
                 f"{NEXT_MARK}<span style='font-size:40px;line-height:1'>→</span></span></div>")
     elif not story:
         # Derniere slide (ou image seule) : appel a l'action enregistrer / partager / s'abonner.
-        foot = (f"<div class='foot' style='bottom:52px;align-items:center'>"
-                f"<span>@tourdepenalite · Données : IBU{count}</span>"
-                f"<span style='font-size:25px;font-weight:900;color:{O}'>💾 Enregistrer · 🔁 Partager · ➕ S'abonner</span></div>")
+        foot = (f"<div class='foot' style='bottom:44px;align-items:center'>"
+                f"<span>Données : IBU{count}</span>{cta_pill()}</div>")
     else:
         foot = (f"<div class='foot' style='bottom:360px'>"
                 f"<span></span><span>Données : IBU{count}</span></div>")

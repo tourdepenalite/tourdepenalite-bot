@@ -21,32 +21,14 @@ Légende Instagram (champ "caption"), optimisée pour la découverte :
 - Ligne 1 = accroche de 90 caractères maximum, visible avant « plus » : le nom de l'athlète et le fait le plus fort. Un emoji au plus.
 - Puis 2 à 4 lignes courtes, avec en clair les mots que les fans recherchent : biathlon, Coupe du monde, le lieu, la discipline, les noms des Français.
 - Dernière ligne : une question simple qui appelle un commentaire. Pour un carrousel, invite aussi à faire défiler.
-- Pas d'appel à s'abonner, partager ou enregistrer, ni de hashtag : ils sont ajoutés automatiquement."""
+- Pas d'appel à s'abonner, partager ou enregistrer (il est sur la dernière slide), ni de hashtag : ils sont ajoutés automatiquement."""
 
 HASHTAGS = "#biathlon #biathlonfrance #coupedumondebiathlon #equipedefrance"  # secours
 
 
-# Appel a l'action en fin de legende (abonnement, partage, enregistrement), varie d'un post a l'autre.
-CTA_FEED = [
-    "💾 Enregistrez ce post · 🔁 Partagez-le à un fan de biathlon · ➕ Abonnez-vous à @tourdepenalite pour toutes les stats",
-    "➕ Suivez @tourdepenalite pour les stats de chaque course · 🔁 Partagez à vos amis fans de biathlon · 💾 Enregistrez pour plus tard",
-    "🔁 Un ami fan de biathlon doit voir ça ? Partagez-lui · 💾 Enregistrez · ➕ Abonnez-vous à @tourdepenalite",
-]
-CTA_REEL = [
-    "🔁 Partagez ce Reel à un fan de biathlon · 💾 Enregistrez-le · ➕ Abonnez-vous à @tourdepenalite pour revivre chaque course",
-    "➕ Suivez @tourdepenalite pour revivre chaque course tir par tir · 🔁 Partagez · 💾 Enregistrez",
-]
-
-
-def cta(text: str, reel: bool = False) -> str:
-    import hashlib
-    pool = CTA_REEL if reel else CTA_FEED
-    return pool[int(hashlib.md5(text.encode()).hexdigest(), 16) % len(pool)]
-
-
 def _finish(cap: str, tags: list[str] | None, reel: bool = False) -> str:
     cap = (cap or "").strip()
-    return cap + "\n\n" + cta(cap, reel) + "\n\n" + hashtags(tags)
+    return cap + "\n\n" + hashtags(tags)   # l'appel a l'action est dans le visuel (derniere slide, fin du Reel)
 
 
 def _tag(text: str) -> str:
