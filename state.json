@@ -535,7 +535,8 @@
   },
   "BT2627SWRLCP01SMSP": {
    "sig": "b9d68799d43c2bdf4e1bb665e955fcf0",
-   "status": "Unofficial | Running"
+   "status": "Unofficial | Unofficial",
+   "ready_at": "2026-11-29T14:31:18.545073+01:00"
   }
  }
 }
