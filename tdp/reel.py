@@ -24,7 +24,7 @@ from .stats import fmt_time, ordinal, ordinal_f, parse_time
 from .templates import HOME, flag, page, set_cat, a_site_txt, e
 
 FPS = 30
-HOOK, INTRO, STAGE, FINISH, OUTRO = 3.0, 1.0, 4.8, 4.4, 1.8
+HOOK, INTRO, STAGE, FINISH, OUTRO = 3.0, 1.0, 4.8, 4.4, 2.6
 TOP_ROWS = 10
 TOP_FR = 3
 
@@ -634,7 +634,8 @@ function draw(t0) {{
   // fin
   const ou = document.getElementById('outro');
   const ot = t - (fin0 + T.finish);
-  ou.innerHTML = ot >= 0 ? `<div style='position:absolute;top:1400px;left:72px;right:150px;font-size:34px;font-weight:800;opacity:${{ease(ot / 0.4)}}'>Toutes les stats sur <span style='color:var(--flash)'>@tourdepenalite</span> 🎯</div>` : '';
+  ou.innerHTML = ot >= 0 ? `<div style='position:absolute;top:1400px;left:72px;right:150px;font-size:34px;font-weight:800;opacity:${{ease(ot / 0.4)}}'>➕ Abonnez-vous à <span style='color:var(--flash)'>@tourdepenalite</span> 🎯
+      <div style='margin-top:14px;font-size:30px;color:var(--grey);opacity:${{ease((ot - 0.5) / 0.4)}}'>💾 Enregistrez · 🔁 Partagez à un fan de biathlon</div></div>` : '';
 }}
 window.draw = draw;
 draw(0);

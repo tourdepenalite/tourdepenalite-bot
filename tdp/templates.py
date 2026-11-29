@@ -117,9 +117,14 @@ def page(body: str, h1: str, h2: str, idx: int = 0, total: int = 0, height: int 
                 f"<span>@tourdepenalite · Données : IBU{count}</span>"
                 f"<span style='display:flex;align-items:center;gap:12px;font-size:26px;font-weight:900;color:{O}'>"
                 f"{NEXT_MARK}<span style='font-size:40px;line-height:1'>→</span></span></div>")
+    elif not story:
+        # Derniere slide (ou image seule) : appel a l'action enregistrer / partager / s'abonner.
+        foot = (f"<div class='foot' style='bottom:52px;align-items:center'>"
+                f"<span>@tourdepenalite · Données : IBU{count}</span>"
+                f"<span style='font-size:25px;font-weight:900;color:{O}'>💾 Enregistrer · 🔁 Partager · ➕ S'abonner</span></div>")
     else:
-        foot = (f"<div class='foot' style='bottom:{360 if story else 52}px'>"
-                f"<span>{'' if story else '@tourdepenalite'}</span><span>Données : IBU{count}</span></div>")
+        foot = (f"<div class='foot' style='bottom:360px'>"
+                f"<span></span><span>Données : IBU{count}</span></div>")
     mock = "<div class='mock'>MAQUETTE · DONNÉES FICTIVES</div>" if config.WATERMARK else ""
     return f"""<html><head><meta charset='utf-8'><style>{_theme_css()}{CSS}body{{height:{height}px}}</style></head><body>{_decor(height)}
 {"" if story else top}
