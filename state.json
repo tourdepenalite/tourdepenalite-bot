@@ -654,6 +654,23 @@
    ],
    "published": "2026-11-29T18:01:40.146106+01:00",
    "complete": true
+  },
+  "reel:BT2627SWRLCP01SWSP": {
+   "kind": "reel",
+   "status": "published",
+   "urls": [],
+   "story_urls": [],
+   "video_url": "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/reel/BT2627SWRLCP01SWSP/20261129170639_reel.mp4",
+   "thumb_ms": 1600,
+   "caption": "⏪ Revivez le sprint femmes 7,5 km à Kontiolahti, tir par tir\nOeberg s'impose, 1 faute · partie 42e.\nÀ quel tir la course s'est-elle jouée ? 👇\n\n#biathlon #kontiolahti #elviraoeberg #biathlonfrance #coupedumondebiathlon",
+   "created": "2026-11-29T18:05:53.336171+01:00",
+   "expires": "2026-11-30T14:05:53.336171+01:00",
+   "files": [
+    "out/reel_BT2627SWRLCP01SWSP/reel.mp4"
+   ],
+   "ig_id": "18100075562470653",
+   "ig_story_ids": [],
+   "published": "2026-11-29T18:05:53.336171+01:00"
   }
  },
  "tg_offset": 969544682,
