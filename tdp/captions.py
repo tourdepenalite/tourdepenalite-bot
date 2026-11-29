@@ -20,10 +20,15 @@ Règles strictes :
 Légende Instagram (champ "caption"), optimisée pour la découverte :
 - Ligne 1 = accroche de 90 caractères maximum, visible avant « plus » : le nom de l'athlète et le fait le plus fort. Un emoji au plus.
 - Puis 2 à 4 lignes courtes, avec en clair les mots que les fans recherchent : biathlon, Coupe du monde, le lieu, la discipline, les noms des Français.
-- Dernière ligne : une question simple qui appelle un commentaire. Pour un carrousel, invite aussi à faire défiler ou à enregistrer.
-- Aucun hashtag : ils sont ajoutés automatiquement."""
+- Dernière ligne : une question simple qui appelle un commentaire. Pour un carrousel, invite aussi à faire défiler.
+- Pas d'appel à s'abonner, partager ou enregistrer (il est sur la dernière slide), ni de hashtag : ils sont ajoutés automatiquement."""
 
 HASHTAGS = "#biathlon #biathlonfrance #coupedumondebiathlon #equipedefrance"  # secours
+
+
+def _finish(cap: str, tags: list[str] | None, reel: bool = False) -> str:
+    cap = (cap or "").strip()
+    return cap + "\n\n" + hashtags(tags)   # l'appel a l'action est dans le visuel (derniere slide, fin du Reel)
 
 
 def _tag(text: str) -> str:
@@ -96,7 +101,7 @@ Rends ce JSON :
             "headline": out.get("stat_headline") if _safe(out.get("stat_headline"), c["fact"], 80) else c.get("short", c["fact"]),
             "detail": out.get("stat_detail") if _safe(out.get("stat_detail"), c["fact"], 170) else c["fact"],
         }
-    res["caption"] = res["caption"].strip() + "\n\n" + hashtags(tags)
+    res["caption"] = _finish(res["caption"], tags)
     return res
 
 
@@ -110,4 +115,4 @@ Rends ce JSON :
     out = _ask(prompt) or {}
     head = out.get("headline") if _safe(out.get("headline"), facts, 60) else fallback_headline
     cap = out.get("caption") if _safe(out.get("caption"), facts, 1500) else fallback_caption
-    return {"headline": head, "caption": cap.strip() + "\n\n" + hashtags(tags)}
+    return {"headline": head, "caption": _finish(cap, tags, reel="reel" in kind.lower())}

@@ -69,6 +69,35 @@ def _decor(height: int) -> str:
 <polygon points='0,260 140,200 250,240 380,175 510,245 640,205 760,255 900,195 1080,250 1080,330 0,330' fill='var(--mount1)'/></svg>"""
 
 
+# Icones (trait, 24x24) de l'appel a l'action, proches de celles d'Instagram.
+ICON = {
+    "save": "<path d='M6 3.5h12v17l-6-4.6-6 4.6z'/>",
+    "share": "<path d='M21.5 2.5 10.6 13.4'/><path d='M21.5 2.5 14.7 21l-4.1-7.6L3 9.3z'/>",
+    "follow": "<circle cx='9' cy='8' r='4'/><path d='M2 21c0-3.9 3.1-6.2 7-6.2s7 2.3 7 6.2'/><path d='M19 7.5v6M16 10.5h6'/>",
+}
+
+
+def icon(name: str, size: int, color: str = "currentColor", width: float = 2.3) -> str:
+    return (f"<svg width='{size}' height='{size}' viewBox='0 0 24 24' fill='none' stroke='{color}' stroke-width='{width}' "
+            f"stroke-linecap='round' stroke-linejoin='round' style='flex:none'>{ICON[name]}</svg>")
+
+
+CTA_ITEMS = (("save", "Enregistrer"), ("share", "Partager"), ("follow", "S'abonner"))
+
+
+def cta_chips(font: int = 30, icon_size: int = 38, extra=lambda i: "") -> str:
+    """Trois pastilles separees « Enregistrer · Partager · S'abonner » (S'abonner en couleur du compte).
+    Utilisees en pied de derniere slide et en fin de Reel ; extra(i) ajoute du style (animation du Reel)."""
+    pad = f"{round(font * .47)}px {round(font * .87)}px {round(font * .47)}px {round(font * .67)}px"
+    return "".join(
+        f"<div style='display:flex;align-items:center;gap:{round(font * .4)}px;border-radius:999px;padding:{pad};"
+        f"font-size:{font}px;font-weight:800;white-space:nowrap;"
+        + ("background:var(--flash);color:var(--on-flash);" if k == "follow" else "background:#fff;color:var(--ink);")
+        + "box-shadow:0 6px 22px rgba(0,40,100,.14);" + extra(i) + "'>"
+        + icon(k, icon_size, "var(--on-flash)" if k == "follow" else "var(--flash)") + lab + "</div>"
+        for i, (k, lab) in enumerate(CTA_ITEMS))
+
+
 NEXT_MARK = "[[SUITE]]"
 
 
@@ -117,9 +146,13 @@ def page(body: str, h1: str, h2: str, idx: int = 0, total: int = 0, height: int 
                 f"<span>@tourdepenalite · Données : IBU{count}</span>"
                 f"<span style='display:flex;align-items:center;gap:12px;font-size:26px;font-weight:900;color:{O}'>"
                 f"{NEXT_MARK}<span style='font-size:40px;line-height:1'>→</span></span></div>")
+    elif not story:
+        # Derniere slide (ou image seule) : appel a l'action enregistrer / partager / s'abonner.
+        foot = (f"<div class='foot' style='bottom:44px;align-items:center'>"
+                f"<span>Données : IBU{count}</span><span style='display:flex;gap:12px'>{cta_chips(24, 30)}</span></div>")
     else:
-        foot = (f"<div class='foot' style='bottom:{360 if story else 52}px'>"
-                f"<span>{'' if story else '@tourdepenalite'}</span><span>Données : IBU{count}</span></div>")
+        foot = (f"<div class='foot' style='bottom:360px'>"
+                f"<span></span><span>Données : IBU{count}</span></div>")
     mock = "<div class='mock'>MAQUETTE · DONNÉES FICTIVES</div>" if config.WATERMARK else ""
     return f"""<html><head><meta charset='utf-8'><style>{_theme_css()}{CSS}body{{height:{height}px}}</style></head><body>{_decor(height)}
 {"" if story else top}

@@ -21,10 +21,10 @@ import tempfile
 
 from . import config
 from .stats import fmt_time, ordinal, ordinal_f, parse_time
-from .templates import HOME, flag, page, set_cat, a_site_txt, e
+from .templates import HOME, cta_chips, flag, page, set_cat, a_site_txt, e
 
 FPS = 30
-HOOK, INTRO, STAGE, FINISH, OUTRO = 3.0, 1.0, 4.8, 4.4, 1.8
+HOOK, INTRO, STAGE, FINISH, OUTRO = 3.0, 1.0, 4.8, 4.4, 2.6
 TOP_ROWS = 10
 TOP_FR = 3
 
@@ -439,6 +439,7 @@ STYLE = """
 
 def html(data: dict) -> str:
     set_cat("SW" if data["fem"] else "SM")
+    CTA_HTML = cta_chips(30, 38, lambda i: "opacity:${ease((ot - " + f"{0.35 + i * 0.18:.2f}" + ") / 0.3)}")  # l'une apres l'autre
     body = f"""<style>{STYLE}</style>
 <div id='head' style='position:absolute;top:270px;left:72px;right:150px'>
 <div class='k2'>REVIVRE LA COURSE</div>
@@ -634,7 +635,9 @@ function draw(t0) {{
   // fin
   const ou = document.getElementById('outro');
   const ot = t - (fin0 + T.finish);
-  ou.innerHTML = ot >= 0 ? `<div style='position:absolute;top:1400px;left:72px;right:150px;font-size:34px;font-weight:800;opacity:${{ease(ot / 0.4)}}'>Toutes les stats sur <span style='color:var(--flash)'>@tourdepenalite</span> 🎯</div>` : '';
+  ou.innerHTML = ot >= 0 ? `<div style='position:absolute;top:1370px;left:72px;right:150px;opacity:${{ease(ot / 0.4)}};transform:translateY(${{(1 - ease(ot / 0.4)) * 30}}px)'>
+      <div style='font-size:34px;font-weight:900'>Plus de stats sur <span style='color:var(--flash)'>@tourdepenalite</span></div>
+      <div style='display:flex;gap:16px;margin-top:22px'>{CTA_HTML}</div></div>` : '';
 }}
 window.draw = draw;
 draw(0);
