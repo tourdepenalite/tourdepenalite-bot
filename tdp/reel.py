@@ -21,7 +21,7 @@ import tempfile
 
 from . import config
 from .stats import fmt_time, ordinal, ordinal_f, parse_time
-from .templates import HOME, CTA_ITEMS, flag, icon, page, set_cat, a_site_txt, e
+from .templates import HOME, cta_chips, flag, page, set_cat, a_site_txt, e
 
 FPS = 30
 HOOK, INTRO, STAGE, FINISH, OUTRO = 3.0, 1.0, 4.8, 4.4, 2.6
@@ -439,12 +439,7 @@ STYLE = """
 
 def html(data: dict) -> str:
     set_cat("SW" if data["fem"] else "SM")
-    CTA_HTML = "".join(   # pastilles qui apparaissent l'une apres l'autre
-        "<div style='display:flex;align-items:center;gap:12px;border-radius:999px;padding:14px 26px 14px 20px;font-size:30px;font-weight:800;"
-        + ("background:var(--flash);color:var(--on-flash);" if k == "follow" else "background:#fff;color:var(--ink);")
-        + "box-shadow:0 6px 22px rgba(0,40,100,.14);opacity:${ease((ot - " + f"{0.35 + i * 0.18:.2f}" + ") / 0.3)}'>"
-        + icon(k, 38, "var(--on-flash)" if k == "follow" else "var(--flash)") + lab + "</div>"
-        for i, (k, lab) in enumerate(CTA_ITEMS))
+    CTA_HTML = cta_chips(30, 38, lambda i: "opacity:${ease((ot - " + f"{0.35 + i * 0.18:.2f}" + ") / 0.3)}")  # l'une apres l'autre
     body = f"""<style>{STYLE}</style>
 <div id='head' style='position:absolute;top:270px;left:72px;right:150px'>
 <div class='k2'>REVIVRE LA COURSE</div>

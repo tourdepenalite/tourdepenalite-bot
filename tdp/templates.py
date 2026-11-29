@@ -85,16 +85,17 @@ def icon(name: str, size: int, color: str = "currentColor", width: float = 2.3) 
 CTA_ITEMS = (("save", "Enregistrer"), ("share", "Partager"), ("follow", "S'abonner"))
 
 
-def cta_pill() -> str:
-    """Pastille « Enregistrer · Partager · S'abonner » en pied de derniere slide."""
-    sep = "<span style='width:2px;height:30px;background:var(--line);flex:none'></span>"
-    items = sep.join(
-        f"<span style='display:flex;align-items:center;gap:10px;color:{'var(--on-flash)' if k == 'follow' else 'var(--ink)'};"
-        f"{'background:var(--flash);border-radius:999px;padding:10px 20px 10px 16px;margin-right:-14px' if k == 'follow' else ''}'>"
-        f"{icon(k, 30, 'var(--on-flash)' if k == 'follow' else 'var(--flash)')}{lab}</span>"
-        for k, lab in CTA_ITEMS)
-    return (f"<span style='display:flex;align-items:center;gap:20px;background:#fff;border-radius:999px;padding:8px 14px 8px 24px;"
-            f"box-shadow:0 6px 22px rgba(0,40,100,.14);font-size:24px;font-weight:800;letter-spacing:-.2px'>{items}</span>")
+def cta_chips(font: int = 30, icon_size: int = 38, extra=lambda i: "") -> str:
+    """Trois pastilles separees « Enregistrer · Partager · S'abonner » (S'abonner en couleur du compte).
+    Utilisees en pied de derniere slide et en fin de Reel ; extra(i) ajoute du style (animation du Reel)."""
+    pad = f"{round(font * .47)}px {round(font * .87)}px {round(font * .47)}px {round(font * .67)}px"
+    return "".join(
+        f"<div style='display:flex;align-items:center;gap:{round(font * .4)}px;border-radius:999px;padding:{pad};"
+        f"font-size:{font}px;font-weight:800;white-space:nowrap;"
+        + ("background:var(--flash);color:var(--on-flash);" if k == "follow" else "background:#fff;color:var(--ink);")
+        + "box-shadow:0 6px 22px rgba(0,40,100,.14);" + extra(i) + "'>"
+        + icon(k, icon_size, "var(--on-flash)" if k == "follow" else "var(--flash)") + lab + "</div>"
+        for i, (k, lab) in enumerate(CTA_ITEMS))
 
 
 NEXT_MARK = "[[SUITE]]"
@@ -148,7 +149,7 @@ def page(body: str, h1: str, h2: str, idx: int = 0, total: int = 0, height: int 
     elif not story:
         # Derniere slide (ou image seule) : appel a l'action enregistrer / partager / s'abonner.
         foot = (f"<div class='foot' style='bottom:44px;align-items:center'>"
-                f"<span>Données : IBU{count}</span>{cta_pill()}</div>")
+                f"<span>Données : IBU{count}</span><span style='display:flex;gap:12px'>{cta_chips(24, 30)}</span></div>")
     else:
         foot = (f"<div class='foot' style='bottom:360px'>"
                 f"<span></span><span>Données : IBU{count}</span></div>")
