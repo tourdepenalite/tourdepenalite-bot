@@ -927,9 +927,11 @@ def story_tricolore(meta: dict, podium_fr: list[dict]) -> str:
             rk_txt = f"<div class='r' style='font-size:{int(22 * big)}px'>{ordinal(rk)} temps</div>" if rk else ""
             return (f"<div class='tc-stat' style='padding:{int(16 * big)}px 18px'><div class='k' style='font-size:{int(20 * big)}px'>{e(k)}</div>"
                     f"<div class='v' style='font-size:{int(40 * big)}px'>{e(v)}</div>{rk_txt}</div>")
-        stats_html = (stat("SKI", fmt_time(ski[0]) if ski[0] else "-", ski[1])
+        # Temps d'analyse pas encore publies (story partie des le classement) : on n'affiche que ce qui est connu.
+        stats_html = ((stat("SKI", fmt_time(ski[0]), ski[1]) if ski[0] else "")
                       + stat("TIR", f"{hits}/{r['shots']}" if hits is not None else "-")
-                      + stat("PAS DE TIR", fmt_time(rng[0]) if rng[0] else "-", rng[1]))
+                      + (stat("PAS DE TIR", fmt_time(rng[0]), rng[1]) if rng[0] else "")
+                      + ("" if ski[0] or rng[0] else stat("TEMPS", fmt_time(r["time_s"]) if r["rank"] == 1 else fmt_gap(r["behind_s"]))))
         medal = {1: "🥇", 2: "🥈", 3: "🥉"}.get(r["rank"], "")
         cards += (f"<div class='tc-card' style='border-left-color:{[BLEU, ROUGE, BLEU][r['rank'] - 1]}'>"
                   f"<div style='display:flex;align-items:center;gap:20px'>"
