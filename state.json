@@ -465,6 +465,65 @@
     "18069590363795277"
    ],
    "published": "2026-11-29T14:16:05.540599+01:00"
+  },
+  "post:BT2627SWRLCP01SMSP": {
+   "kind": "apres_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP01SMSP/20261129134620_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP01SMSP/20261129134620_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP01SMSP/20261129134620_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP01SMSP/20261129134620_s_04.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP01SMSP/20261129134620_s_05.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP01SMSP/20261129134620_s_06.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP01SMSP/20261129134620_s_07.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP01SMSP/20261129134620_s_08.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP01SMSP/20261129134620_s_09.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP01SMSP/20261129134620_s_10.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP01SMSP/20261129134620_s_11.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP01SMSP/20261129134620_s_12.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP01SMSP/20261129134620_s_13.jpg"
+   ],
+   "caption": "🏆 Eric Perrot remporte le sprint hommes 10 km à Kontiolahti\nCoupe du monde de biathlon, le podium : Eric Perrot, Campbell Wright (+26.8), Sebastian Samuelsson (+29.6).\n🇫🇷 Meilleur Français : Eric Perrot, 1er.\nSki, tir et fiche de chaque Bleu dans le carrousel 👉\nQui vous a le plus impressionné aujourd'hui ?\n\n#biathlon #kontiolahti #ericperrot #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Top 10 : 1. Eric Perrot (FRA, sans faute), 2. Campbell Wright (USA, 1 faute), 3. Sebastian Samuelsson (SWE, sans faute), 4. Philipp Nawrath (GER, sans faute), 5. Justus Strelow (GER, sans faute), 6. Johan-Olav Smoerdal Botn (NOR, 2 fautes), 7. Gaetan Paturel (FRA, sans faute), 8. Martin Uldal (NOR, 1 faute), 9. Vitezslav Hornig (CZE, sans faute), 10. Thierry Langer (BEL, sans faute).",
+    "Stat du jour : Botn, meilleur temps de ski. Johan-Olav Smoerdal Botn (NOR) signe le meilleur temps de ski mais finit 6e avec 2 fautes. Chaque faute impose un tour de pénalité, environ 25 s : sans elles, il était probablement devant.",
+    "Fiche de Eric Perrot : 1er, 2e temps de ski, 10/10 au tir.",
+    "Fiche de Gaetan Paturel : 7e, 11e temps de ski, 10/10 au tir.",
+    "Fiche de Oscar Lombardot : 16e, 15e temps de ski, 9/10 au tir.",
+    "Fiche de Emilien Claude : 17e, 18e temps de ski, 9/10 au tir.",
+    "Fiche de Quentin Fillon Maillet : 18e, 19e temps de ski, 9/10 au tir.",
+    "Fiche de Fabien Claude : 26e, 23e temps de ski, 8/10 au tir.",
+    "Fiche de Valentin Lejeune : 60e, 67e temps de ski, 8/10 au tir.",
+    "Podium du sprint hommes 10 km de Coupe du monde de biathlon à Kontiolahti : 1. Eric Perrot (FRA), 2. Campbell Wright (USA), 3. Sebastian Samuelsson (SWE)."
+   ],
+   "created": "2026-11-29T14:46:06.521981+01:00",
+   "expires": "2026-11-30T10:46:06.521981+01:00",
+   "files": [
+    "out/post_BT2627SWRLCP01SMSP/s_01.jpg",
+    "out/post_BT2627SWRLCP01SMSP/s_02.jpg",
+    "out/post_BT2627SWRLCP01SMSP/s_03.jpg",
+    "out/post_BT2627SWRLCP01SMSP/s_04.jpg",
+    "out/post_BT2627SWRLCP01SMSP/s_05.jpg",
+    "out/post_BT2627SWRLCP01SMSP/s_06.jpg",
+    "out/post_BT2627SWRLCP01SMSP/s_07.jpg",
+    "out/post_BT2627SWRLCP01SMSP/s_08.jpg",
+    "out/post_BT2627SWRLCP01SMSP/s_09.jpg",
+    "out/post_BT2627SWRLCP01SMSP/s_10.jpg",
+    "out/post_BT2627SWRLCP01SMSP/s_11.jpg",
+    "out/post_BT2627SWRLCP01SMSP/s_12.jpg",
+    "out/post_BT2627SWRLCP01SMSP/s_13.jpg"
+   ],
+   "ig_id": "18659248972006426",
+   "ig_story_ids": [
+    "18099058016172177",
+    "18097636115170580",
+    "18031152344926742"
+   ],
+   "published": "2026-11-29T14:46:06.521981+01:00",
+   "complete": true
   }
  },
  "tg_offset": 969544682,
@@ -535,7 +594,7 @@
   },
   "BT2627SWRLCP01SMSP": {
    "sig": "b9d68799d43c2bdf4e1bb665e955fcf0",
-   "status": "Unofficial | Unofficial",
+   "status": "Final | Final",
    "ready_at": "2026-11-29T14:31:18.545073+01:00"
   }
  }
