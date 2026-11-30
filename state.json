@@ -671,6 +671,33 @@
    "ig_id": "18100075562470653",
    "ig_story_ids": [],
    "published": "2026-11-29T18:05:53.336171+01:00"
+  },
+  "bilan:BT2627SWRLCP01": {
+   "kind": "bilan",
+   "status": "failed",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bilan/BT2627SWRLCP01/20261130080210_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bilan/BT2627SWRLCP01/20261130080210_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bilan/BT2627SWRLCP01/20261130080210_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bilan/BT2627SWRLCP01/20261130080210_s_04.jpg"
+   ],
+   "story_urls": [],
+   "caption": "Kontiolahti : 3 podiums français, dont 1 victoire 🔥\nLe bilan de l'étape de Coupe du monde de biathlon est là.\n4 courses individuelles disputées à Kontiolahti.\nAu tir, les Français ont affiché 86 %.\nQuel est le meilleur souvenir de l'étape pour les Bleus ?\n\n#biathlon #kontiolahti #bilan #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : Kontiolahti : 3 podiums français, dont 1 victoire 🔥 (visuel 1/4)",
+    "Tour de pénalité, statistiques de biathlon : Kontiolahti : 3 podiums français, dont 1 victoire 🔥 (visuel 2/4)",
+    "Tour de pénalité, statistiques de biathlon : Kontiolahti : 3 podiums français, dont 1 victoire 🔥 (visuel 3/4)",
+    "Tour de pénalité, statistiques de biathlon : Kontiolahti : 3 podiums français, dont 1 victoire 🔥 (visuel 4/4)"
+   ],
+   "created": "2026-11-30T09:01:57.290578+01:00",
+   "expires": "2026-12-01T05:01:57.290578+01:00",
+   "files": [
+    "out/bilan_BT2627SWRLCP01/s_01.jpg",
+    "out/bilan_BT2627SWRLCP01/s_02.jpg",
+    "out/bilan_BT2627SWRLCP01/s_03.jpg",
+    "out/bilan_BT2627SWRLCP01/s_04.jpg"
+   ],
+   "error": "Instagram 17841465586399371/media_publish: 403 {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"Nous restreignons certaines activités afin de protéger notre communauté. Si vous pensez que nous avons fait erreur, faites-le-nous savoir.\",\"error_u"
   }
  },
  "tg_offset": 969544682,
@@ -749,5 +776,6 @@
    "status": "Final | Final",
    "ready_at": "2026-11-29T17:46:14.725618+01:00"
   }
- }
+ },
+ "anniv_list": "2026-11-30"
 }
