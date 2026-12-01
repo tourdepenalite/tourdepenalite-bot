@@ -225,6 +225,30 @@ KIND_FR = {"apres_course": "Post après course", "avant_course": "Avant course",
            "anniversaire": "Story anniversaire", "relais": "Post après relais", "leaders": "Meilleurs tireurs et skieurs", "profils": "Profils des Bleus (jeudi)", "tricolore": "Story tricolore"}
 
 
+def reconcile_blocked(st: dict):
+    """Posts notes en echec avec le 403 anti-spam (2207051) mais bien en ligne : on les retrouve
+    dans le fil par leur legende et on les repasse en publies (une seule verification par post)."""
+    todo = [(k, p) for k, p in st["posts"].items()
+            if p.get("status") == "failed" and publish.BLOCKED in (p.get("error") or "")
+            and not p.get("checked_online") and p.get("caption") and (p.get("urls") or p.get("video_url"))]
+    if not todo or config.DRY_RUN:
+        return
+    try:
+        feed = publish.recent(False, 25)
+    except Exception as exc:
+        print("[verification fil]", exc)
+        return
+    for key, p in todo:
+        p["checked_online"] = True
+        head = p["caption"].strip()[:80]
+        hit = next((m for m in feed if (m.get("caption") or "").strip()[:80] == head), None)
+        if hit:
+            p.update(status="published", ig_id=hit["id"], published=hit["timestamp"])
+            p.pop("error", None)
+            link = publish.permalink(hit["id"]) or "https://www.instagram.com/tourdepenalite/"
+            publish.notify(f"✅ Finalement en ligne malgré l'erreur 403 : {KIND_FR.get(p.get('kind'), p.get('kind'))}\n{key}\n{link}")
+
+
 def notify_published(key: str, p: dict):
     """Message Telegram a chaque publication, avec le lien, pour aller verifier."""
     parts = []
@@ -1023,6 +1047,7 @@ def run(now: dt.datetime):
 
 def _run(st: dict, now: dt.datetime):
     handle_decisions(st, now)
+    reconcile_blocked(st)
     S = Season(Client(), now)
     todo = []
 
