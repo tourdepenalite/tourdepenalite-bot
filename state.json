@@ -698,6 +698,84 @@
     "out/bilan_BT2627SWRLCP01/s_04.jpg"
    ],
    "error": "Instagram 17841465586399371/media_publish: 403 {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"Nous restreignons certaines activités afin de protéger notre communauté. Si vous pensez que nous avons fait erreur, faites-le-nous savoir.\",\"error_u"
+  },
+  "bleus:BT2627SWRLCP01:SM": {
+   "kind": "bleus",
+   "status": "failed",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP01/SM/20261201080148_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP01/SM/20261201080148_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP01/SM/20261201080148_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP01/SM/20261201080148_s_04.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP01/SM/20261201080148_s_05.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP01/SM/20261201080148_s_06.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP01/SM/20261201080148_s_07.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP01/SM/20261201080148_s_08.jpg"
+   ],
+   "story_urls": [],
+   "caption": "Eric Perrot : une victoire et 3e du général 🔥\nLe bilan des Français en Coupe du monde de biathlon.\nPerrot termine 3e au général avec 90 % au tir. Emilien Claude est 12e, Oscar Lombardot 13e, Gaetan Paturel 14e.\nPaturel a décroché un 7e rang, Emilien Claude un 8e, Lombardot un 10e.\nQuentin Fillon Maillet finit 26e, Fabien Claude 40e.\nQuel Français vous a le plus marqués ? Faites défiler pour voir tous les chiffres.\n\n#biathlon #equipedefrance #ericperrot #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : Eric Perrot : une victoire et 3e du général 🔥 (visuel 1/8)",
+    "Tour de pénalité, statistiques de biathlon : Eric Perrot : une victoire et 3e du général 🔥 (visuel 2/8)",
+    "Tour de pénalité, statistiques de biathlon : Eric Perrot : une victoire et 3e du général 🔥 (visuel 3/8)",
+    "Tour de pénalité, statistiques de biathlon : Eric Perrot : une victoire et 3e du général 🔥 (visuel 4/8)",
+    "Tour de pénalité, statistiques de biathlon : Eric Perrot : une victoire et 3e du général 🔥 (visuel 5/8)",
+    "Tour de pénalité, statistiques de biathlon : Eric Perrot : une victoire et 3e du général 🔥 (visuel 6/8)",
+    "Tour de pénalité, statistiques de biathlon : Eric Perrot : une victoire et 3e du général 🔥 (visuel 7/8)",
+    "Tour de pénalité, statistiques de biathlon : Eric Perrot : une victoire et 3e du général 🔥 (visuel 8/8)"
+   ],
+   "created": "2026-12-01T09:01:33.944990+01:00",
+   "expires": "2026-12-02T05:01:33.944990+01:00",
+   "files": [
+    "out/bleus_BT2627SWRLCP01_SM/s_01.jpg",
+    "out/bleus_BT2627SWRLCP01_SM/s_02.jpg",
+    "out/bleus_BT2627SWRLCP01_SM/s_03.jpg",
+    "out/bleus_BT2627SWRLCP01_SM/s_04.jpg",
+    "out/bleus_BT2627SWRLCP01_SM/s_05.jpg",
+    "out/bleus_BT2627SWRLCP01_SM/s_06.jpg",
+    "out/bleus_BT2627SWRLCP01_SM/s_07.jpg",
+    "out/bleus_BT2627SWRLCP01_SM/s_08.jpg"
+   ],
+   "error": "Instagram 17841465586399371/media_publish: 403 {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"Nous restreignons certaines activités afin de protéger notre communauté. Si vous pensez que nous avons fait erreur, faites-le-nous savoir.\",\"error_u"
+  },
+  "bleus:BT2627SWRLCP01:SW": {
+   "kind": "bleus",
+   "status": "failed",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP01/SW/20261201080328_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP01/SW/20261201080328_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP01/SW/20261201080328_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP01/SW/20261201080328_s_04.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP01/SW/20261201080328_s_05.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP01/SW/20261201080328_s_06.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP01/SW/20261201080328_s_07.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP01/SW/20261201080328_s_08.jpg"
+   ],
+   "story_urls": [],
+   "caption": "🇫🇷 Le week-end des Françaises à Kontiolahti\nRésultats, tir et forme de chaque athlète, week-end et saison, dans le carrousel 👉\nQuelle Française vous a le plus marqué ?\n\n#biathlon #equipedefrance #oceanemichelon #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises à Kontiolahti (visuel 1/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises à Kontiolahti (visuel 2/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises à Kontiolahti (visuel 3/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises à Kontiolahti (visuel 4/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises à Kontiolahti (visuel 5/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises à Kontiolahti (visuel 6/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises à Kontiolahti (visuel 7/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises à Kontiolahti (visuel 8/8)"
+   ],
+   "created": "2026-12-01T09:01:33.944990+01:00",
+   "expires": "2026-12-02T05:01:33.944990+01:00",
+   "files": [
+    "out/bleus_BT2627SWRLCP01_SW/s_01.jpg",
+    "out/bleus_BT2627SWRLCP01_SW/s_02.jpg",
+    "out/bleus_BT2627SWRLCP01_SW/s_03.jpg",
+    "out/bleus_BT2627SWRLCP01_SW/s_04.jpg",
+    "out/bleus_BT2627SWRLCP01_SW/s_05.jpg",
+    "out/bleus_BT2627SWRLCP01_SW/s_06.jpg",
+    "out/bleus_BT2627SWRLCP01_SW/s_07.jpg",
+    "out/bleus_BT2627SWRLCP01_SW/s_08.jpg"
+   ],
+   "error": "Instagram 17841465586399371/media_publish: 403 {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"Nous restreignons certaines activités afin de protéger notre communauté. Si vous pensez que nous avons fait erreur, faites-le-nous savoir.\",\"error_u"
   }
  },
  "tg_offset": 969544682,
