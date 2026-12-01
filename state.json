@@ -776,6 +776,27 @@
     "out/bleus_BT2627SWRLCP01_SW/s_08.jpg"
    ],
    "error": "Instagram 17841465586399371/media_publish: 403 {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"Nous restreignons certaines activités afin de protéger notre communauté. Si vous pensez que nous avons fait erreur, faites-le-nous savoir.\",\"error_u"
+  },
+  "duel:BT2627SWRLCP01": {
+   "kind": "duel",
+   "status": "failed",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/duel/BT2627SWRLCP01/20261201120144_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/duel/BT2627SWRLCP01/20261201120144_s_02.jpg"
+   ],
+   "story_urls": [],
+   "caption": "⚔️ Le duel de la semaine\n\nFemmes : Elvira Oeberg (SWE, 1re du général, 180 pts, 2 victoire(s)) contre Oceane Michelon (FRA, 2e, 110 pts, 0 victoire(s)). Écart 70 pts. Face-à-face cette saison : 2-0.\nHommes : Campbell Wright (USA, 1er du général, 165 pts, 1 victoire(s)) contre Eric Perrot (FRA, 3e, 120 pts, 1 victoire(s)). Écart 45 pts. Face-à-face cette saison : 1-1.\n\nQui finira devant à la fin de la saison ?\n\n#biathlon #duel #elviraoeberg #oceanemichelon #biathlonfrance",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : ⚔️ Le duel de la semaine (visuel 1/2)",
+    "Tour de pénalité, statistiques de biathlon : ⚔️ Le duel de la semaine (visuel 2/2)"
+   ],
+   "created": "2026-12-01T13:01:33.550343+01:00",
+   "expires": "2026-12-02T09:01:33.550343+01:00",
+   "files": [
+    "out/duel_BT2627SWRLCP01/s_01.jpg",
+    "out/duel_BT2627SWRLCP01/s_02.jpg"
+   ],
+   "error": "Instagram 17841465586399371/media_publish: 403 {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"Nous restreignons certaines activités afin de protéger notre communauté. Si vous pensez que nous avons fait erreur, faites-le-nous savoir.\",\"error_u"
   }
  },
  "tg_offset": 969544682,
