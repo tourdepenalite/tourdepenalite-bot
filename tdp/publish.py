@@ -68,6 +68,43 @@ def _container(top: bool = True, **params) -> str:
     return _ig("POST", f"{config.IG_USER_ID}/media", **params)["id"]
 
 
+BLOCKED = "2207051"   # blocage anti-spam d'Instagram : media_publish repond 403, mais la publication passe souvent
+
+
+def _iso(ts: str) -> float:
+    import datetime as dt
+    return dt.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S%z").timestamp()
+
+
+def recent(story: bool = False, limit: int = 5) -> list[dict]:
+    """Dernieres publications du compte (fil ou stories en cours), les plus recentes d'abord."""
+    edge = "stories" if story else "media"
+    return _ig("GET", f"{config.IG_USER_ID}/{edge}", fields="id,timestamp,caption", limit=str(limit)).get("data") or []
+
+
+def _publish(cid: str, story: bool = False) -> str:
+    t0 = time.time()
+    try:
+        return _ig("POST", f"{config.IG_USER_ID}/media_publish", creation_id=cid)["id"]
+    except RuntimeError as exc:
+        if BLOCKED not in str(exc):
+            raise
+        # Instagram renvoie 403 (sous-code 2207051) alors que le post est souvent bien en ligne :
+        # on verifie le conteneur et les dernieres publications avant de conclure a un echec.
+        time.sleep(15)
+        status = None
+        try:
+            status = _ig("GET", cid, fields="status_code").get("status_code")
+            for m in recent(story, 3):
+                if _iso(m["timestamp"]) >= t0 - 120:
+                    return m["id"]
+        except Exception:
+            pass
+        if status == "PUBLISHED":
+            return cid
+        raise
+
+
 def publish_feed(urls: list[str], caption: str, alts: list[str] | None = None) -> str:
     """alt_text : texte alternatif par image (images du fil uniquement, pas les stories)."""
     if config.DRY_RUN:
@@ -83,7 +120,7 @@ def publish_feed(urls: list[str], caption: str, alts: list[str] | None = None) -
                     for i, u in enumerate(urls[: config.MAX_CAROUSEL])]
         cid = _container(media_type="CAROUSEL", children=",".join(children), caption=caption)
     _wait(cid)
-    return _ig("POST", f"{config.IG_USER_ID}/media_publish", creation_id=cid)["id"]
+    return _publish(cid)
 
 
 def publish_reel(url: str, caption: str, thumb_ms: int = 0) -> str:
@@ -92,7 +129,7 @@ def publish_reel(url: str, caption: str, thumb_ms: int = 0) -> str:
         return "dry-run"
     cid = _container(media_type="REELS", video_url=url, caption=caption, share_to_feed="true", thumb_offset=str(thumb_ms))
     _wait(cid)
-    return _ig("POST", f"{config.IG_USER_ID}/media_publish", creation_id=cid)["id"]
+    return _publish(cid)
 
 
 def publish_story(url: str) -> str:
@@ -100,7 +137,7 @@ def publish_story(url: str) -> str:
         return "dry-run"
     cid = _container(image_url=url, media_type="STORIES")
     _wait(cid)
-    return _ig("POST", f"{config.IG_USER_ID}/media_publish", creation_id=cid)["id"]
+    return _publish(cid, story=True)
 
 
 def permalink(media_id: str) -> str | None:
