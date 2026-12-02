@@ -833,6 +833,35 @@
     "18162441298561252"
    ],
    "published": "2026-12-02T09:02:01.459682+01:00"
+  },
+  "gen:BT2627SWRLCP02": {
+   "kind": "classement",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/gen/BT2627SWRLCP02/20261202090212_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/gen/BT2627SWRLCP02/20261202090212_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/gen/BT2627SWRLCP02/20261202090212_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/gen/BT2627SWRLCP02/20261202090212_s_04.jpg"
+   ],
+   "story_urls": [],
+   "caption": "📊 Le classement général de la Coupe du monde de biathlon avant Hochfilzen\nhommes : Campbell Wright 165 pts, Justus Strelow 125 pts.\nfemmes : Elvira Oeberg 180 pts, Oceane Michelon 110 pts.\nQui finira en jaune cette saison ?\n\n#biathlon #hochfilzen #classementgeneral #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : 📊 Le classement général de la Coupe du monde de biathlon avant Hochfilzen (visuel 1/4)",
+    "Tour de pénalité, statistiques de biathlon : 📊 Le classement général de la Coupe du monde de biathlon avant Hochfilzen (visuel 2/4)",
+    "Tour de pénalité, statistiques de biathlon : 📊 Le classement général de la Coupe du monde de biathlon avant Hochfilzen (visuel 3/4)",
+    "Tour de pénalité, statistiques de biathlon : 📊 Le classement général de la Coupe du monde de biathlon avant Hochfilzen (visuel 4/4)"
+   ],
+   "created": "2026-12-02T10:01:45.787092+01:00",
+   "expires": "2026-12-03T06:01:45.787092+01:00",
+   "files": [
+    "out/gen_BT2627SWRLCP02/s_01.jpg",
+    "out/gen_BT2627SWRLCP02/s_02.jpg",
+    "out/gen_BT2627SWRLCP02/s_03.jpg",
+    "out/gen_BT2627SWRLCP02/s_04.jpg"
+   ],
+   "ig_id": "18228484330340968",
+   "ig_story_ids": [],
+   "published": "2026-12-02T10:01:45.787092+01:00"
   }
  },
  "tg_offset": 969544682,
