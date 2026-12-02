@@ -1046,8 +1046,8 @@ def leaders_slide(cat: str, kind: str, rows: list[dict], fr: dict | None, min_ra
 SEASON_COLOR = "#1d8a5a"   # serie « saison » (validee CVD contre le rose et le violet)
 
 
-def _radar(week: dict | None, season: dict, color: str, size: int = 880) -> str:
-    """Radar 5 axes (0-100) : saison en vert pointille, dernier week-end en couleur pleine."""
+def _radar_multi(series: list[tuple[dict, str, bool, float]], size: int = 880) -> str:
+    """Radar 5 axes (0-100). series : (notes, couleur, pointille, opacite du remplissage), dessinees dans l'ordre."""
     import math
     from .stats import PROFILE_AXES
     cx = cy = size / 2
@@ -1075,8 +1075,50 @@ def _radar(week: dict | None, season: dict, color: str, size: int = 880) -> str:
                        for i, v in enumerate(vals))
         return (f"<polygon points='{pts}' fill='{col}' fill-opacity='{fill}' stroke='{col}' stroke-width='4' "
                 f"stroke-linejoin='round' {'stroke-dasharray=\'14 10\'' if dash else ''}/>{dots}")
-    series = poly(season, SEASON_COLOR, True, 0.06) + (poly(week, color, False, 0.16) if week else "")
-    return f"<svg width='{size}' height='{size}' viewBox='0 0 {size} {size}'>{grid}{axes}{series}</svg>"
+    body = "".join(poly(*x) for x in series if x[0])
+    return f"<svg width='{size}' height='{size}' viewBox='0 0 {size} {size}'>{grid}{axes}{body}</svg>"
+
+
+def _radar(week: dict | None, season: dict, color: str, size: int = 880) -> str:
+    """Radar du profil : saison en vert pointille, dernier week-end en couleur pleine."""
+    return _radar_multi([(season, SEASON_COLOR, True, 0.06), (week, color, False, 0.16)], size)
+
+
+def duel_profile(cat: str, site: str, d: dict, pa: dict, pb: dict, idx: int, total: int) -> str:
+    """Duel : les profils des deux athletes sur la saison, superposes sur le meme radar."""
+    from .stats import PROFILE_AXES
+    set_cat(cat)
+    a, b = d["a"], d["b"]
+    ca, cb = config.FLASH_BY_CAT.get(cat, O), SEASON_COLOR
+    name = lambda x: e(x["last"].upper())
+
+    def cell(v, other, col):
+        win = v is not None and other is not None and v > other
+        return (f"<span class='num' style='width:120px;font-size:34px;font-weight:900;"
+                f"color:{col if win else 'var(--soft)'}'>{v if v is not None else '-'}</span>")
+    rows = "".join(
+        f"<div style='display:flex;align-items:center;padding:4px 0;border-top:1px solid var(--line)'>{cell(pa.get(k), pb.get(k), ca)}"
+        f"<span style='flex:1;text-align:center;font-size:22px;color:{GREY};font-weight:800;letter-spacing:.08em'>{e(lab.upper())}</span>"
+        f"<span style='width:120px;text-align:right'>{cell(pb.get(k), pa.get(k), cb).replace('width:120px;', '')}</span></div>"
+        for k, lab in PROFILE_AXES)
+
+    def best(p, q):   # axe ou l'ecart en sa faveur est le plus grand
+        diffs = [(p[k] - q[k], lab) for k, lab in PROFILE_AXES if p.get(k) is not None and q.get(k) is not None]
+        top = max(diffs, default=None)
+        return top if top and top[0] > 0 else None
+    fa, fb = best(pa, pb), best(pb, pa)
+    forts = " · ".join(
+        f"<span style='color:{c}'>{name(x)}</span> : {e(f[1].lower())} (+{f[0]})" for x, f, c in ((a, fa, ca), (b, fb, cb)) if f)
+    legend = (f"<div style='display:flex;gap:34px;font-size:26px;font-weight:900'>"
+              f"<span><span style='display:inline-block;width:34px;height:6px;background:{ca};vertical-align:middle;margin-right:10px'></span>{name(a)}</span>"
+              f"<span><span style='display:inline-block;width:34px;height:0;border-top:5px dashed {cb};vertical-align:middle;margin-right:10px'></span>{name(b)}</span></div>")
+    body = f"""<div style='position:absolute;top:180px;left:72px;right:72px'>{kicker('LE DUEL · ' + ('FEMMES' if cat == 'SW' else 'HOMMES') + ' · PROFILS')}
+<div style='font-size:30px;color:var(--soft);font-weight:700;margin-top:10px'>Points forts et points faibles sur la saison</div></div>
+<div style='position:absolute;top:290px;left:130px;height:560px;overflow:visible'><div style='margin-top:-100px'>{_radar_multi([(pb, cb, True, 0.08), (pa, ca, False, 0.14)], 780)}</div></div>
+<div style='position:absolute;top:850px;left:72px;right:72px'>{legend}
+<div style='font-size:17px;color:{MUTED};font-weight:800;letter-spacing:.08em;margin:10px 0 2px'>NOTE /100 (100 = MEILLEUR DU PELOTON)</div>{rows}
+{f"<div style='font-size:24px;font-weight:800;margin-top:12px;color:var(--soft)'>Plus gros avantage · {forts}</div>" if forts else ''}</div>"""
+    return page(body, "Le duel", f"Après {apres_site(site)}", idx, total)
 
 
 def profile_slide(cat: str, a: dict, gen_rank: int | None, fr_rank: int, score: int, week: dict | None, season: dict,

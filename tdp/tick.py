@@ -779,8 +779,17 @@ def p_duel(st, S: Season, ev):
         d = stats.duel(stats.standings(S.c, S.id, cat), [(m, r) for m, r in races if m["cat"] == cat], config.HOME_NAT)
         if d:
             duels.append((cat, d))
-    for i, (cat, d) in enumerate(duels):
-        slides.append(templates.duel(cat, site, d, i + 1, len(duels)))
+    specs = []   # par categorie : la slide du duel, puis les deux profils superposes sur le radar
+    for cat, d in duels:
+        cat_races = [(m, r) for m, r in races if m["cat"] == cat]
+        pa, pb = stats.profile(cat_races, d["a"]["ibu"]), stats.profile(cat_races, d["b"]["ibu"])
+        specs.append(("duel", cat, d, None, None))
+        if pa and pb:
+            specs.append(("profil", cat, d, pa, pb))
+    for i, (kind, cat, d, pa, pb) in enumerate(specs):
+        slides.append(templates.duel(cat, site, d, i + 1, len(specs)) if kind == "duel"
+                      else templates.duel_profile(cat, site, d, pa, pb, i + 1, len(specs)))
+    for cat, d in duels:
         a, b = d["a"], d["b"]
         o = stats.ordinal_f if cat == "SW" else stats.ordinal
         facts.append(f"{'Femmes' if cat == 'SW' else 'Hommes'} : {a['name']} ({a['nat']}, {o(1)} du général, {a['score']} pts, "
