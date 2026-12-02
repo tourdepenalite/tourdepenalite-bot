@@ -222,7 +222,7 @@ def do_publish(st: dict, key: str):
 KIND_FR = {"apres_course": "Post après course", "avant_course": "Avant course", "reel": "Reel", "depart": "Story « C'est parti ! »",
            "grille": "Story grille de départ", "programme": "Programme", "classement": "Classement général",
            "bilan": "Bilan du lundi", "bleus": "Carrousel des Bleu·es", "duel": "Duel du mardi", "an_dernier": "L'an dernier ici",
-           "anniversaire": "Story anniversaire", "relais": "Post après relais", "leaders": "Meilleurs tireurs et skieurs", "profils": "Profils des Bleus (jeudi)", "tricolore": "Story tricolore"}
+           "anniversaire": "Story anniversaire", "relais": "Post après relais", "leaders": "Meilleurs tireurs et skieurs", "profils": "Profils des Bleus (mercredi)", "tricolore": "Story tricolore"}
 
 
 def reconcile_blocked(st: dict):
@@ -984,7 +984,7 @@ def p_leaders(st, S: Season, ev):
 
 def p_profils(st, S: Season, key: str):
     """Jeudi 9h : profils des 5 meilleurs Francais et des 5 meilleures Francaises (general), du 5e au 1er,
-    en alternant femmes et hommes ; radar dernier week-end / saison. Seules les courses d'avant ce jeudi comptent."""
+    en alternant femmes et hommes ; radar dernier week-end / saison. Seules les courses d'avant ce jour comptent."""
     today = NOW.date()
     races = [(m, r) for m, r in S.finished_races() if not m["relay"] and m["start"].date() < today]
     if not races:
@@ -1096,14 +1096,14 @@ def _run(st: dict, now: dt.datetime):
     done = S.just_ended()
     if done and at(now, config.SCHEDULE["bilan"]):
         todo.append((f"bilan:{done['EventId']}", lambda: p_bilan(st, S, done)))
-    if done and at(now, config.SCHEDULE["bleus"]):
-        for cat in ("SM", "SW"):
+    for cat, rule in (("SW", "bleues"), ("SM", "bleus")):   # les Bleues a 8h, les Bleus a 9h
+        if done and at(now, config.SCHEDULE[rule]):
             todo.append((f"bleus:{done['EventId']}:{cat}", lambda cat=cat: p_bleus(st, S, done, cat)))
     if done and at(now, config.SCHEDULE["duel"]):
         todo.append((f"duel:{done['EventId']}", lambda: p_duel(st, S, done)))
     if at(now, config.SCHEDULE["profils"]) and S.finished_races():
         todo.append((f"profils:{now.date().isoformat()}", lambda: p_profils(st, S, f"profils:{now.date().isoformat()}")))
-    if done and at(now, config.SCHEDULE["leaders"]) and now.isocalendar()[1] % 2 == 0:
+    if done and at(now, config.SCHEDULE["leaders"]):   # chaque semaine apres une etape
         todo.append((f"leaders:{done['EventId']}", lambda: p_leaders(st, S, done)))
     todo += birthdays_todo(st, S, now)
 
