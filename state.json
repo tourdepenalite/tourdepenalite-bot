@@ -805,6 +805,34 @@
    "checked_online": true,
    "ig_id": "18091567502301211",
    "published": "2026-12-01T12:02:01+0000"
+  },
+  "prog:BT2627SWRLCP02": {
+   "kind": "programme",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/prog/BT2627SWRLCP02/20261202080209_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/prog/BT2627SWRLCP02/20261202080209_s_02.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/prog/BT2627SWRLCP02/20261202080209_s_03.jpg"
+   ],
+   "caption": "Hochfilzen, 6 courses en 3 jours 🎯\nBiathlon, Coupe du monde : le week-end s'annonce chargé en Autriche.\nChez les hommes, Campbell Wright mène avec 40 points d'avance sur Justus Strelow. Eric Perrot est 3e du général, meilleur Français.\nChez les femmes, Elvira Oeberg est devant avec 70 points sur Oceane Michelon, 2e et meilleure Française.\nÀ suivre : Justus Strelow (125 points à Kontiolahti) et Marthe Krakstad Johansen (100 points à Kontiolahti).\nQuelle course attends-tu le plus ce week-end ?\n\n#biathlon #hochfilzen #programme #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : Hochfilzen, 6 courses en 3 jours 🎯 (visuel 1/2)",
+    "Tour de pénalité, statistiques de biathlon : Hochfilzen, 6 courses en 3 jours 🎯 (visuel 2/2)"
+   ],
+   "created": "2026-12-02T09:02:01.459682+01:00",
+   "expires": "2026-12-03T05:02:01.459682+01:00",
+   "files": [
+    "out/prog_BT2627SWRLCP02/s_01.jpg",
+    "out/prog_BT2627SWRLCP02/s_02.jpg",
+    "out/prog_BT2627SWRLCP02/s_03.jpg"
+   ],
+   "ig_id": "18117536642140686",
+   "ig_story_ids": [
+    "18162441298561252"
+   ],
+   "published": "2026-12-02T09:02:01.459682+01:00"
   }
  },
  "tg_offset": 969544682,
