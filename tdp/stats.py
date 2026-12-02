@@ -734,8 +734,10 @@ def profile(races: list[tuple[dict, list[dict]]], ibu: str) -> dict | None:
     """Profil d'un athlete sur un ensemble de courses individuelles : 5 notes de 0 a 100, chacune etant la position
     dans le peloton de la course (100 = meilleur, 0 = dernier), moyennee sur les courses.
     Resultat (classement), ski (temps de parcours), reussite au tir (% de balles touchees), vitesse de tir
-    (temps de tir pur), pas de tir (temps passe au stand)."""
+    (temps de tir pur), pas de tir (temps passe au stand).
+    "raw" donne les vraies valeurs moyennes pour les tableaux : position, ecart au meilleur, %, temps par passage au tir."""
     acc = {k: [] for k, _ in PROFILE_AXES}
+    raw = {"perf": [], "hits": 0, "shots": 0, **{f"{k}_{x}": [] for k in ("ski", "shoot", "range") for x in ("t", "gap", "rank")}}
     n_races = 0
 
     def pct(rank, n):
@@ -747,17 +749,29 @@ def profile(races: list[tuple[dict, list[dict]]], ibu: str) -> dict | None:
         n_races += 1
         fin = [r for r in rows if r["rank"]]
         acc["perf"].append(pct(me["rank"], len(fin)))
-        for key, field in (("ski", "ski"), ("shoot", "shoot"), ("range", "range")):
-            vals = [r[field] for r in fin if r.get(field)]
-            if me.get(field) and vals:
-                rank = 1 + sum(1 for v in vals if v[0] < me[field][0])
+        raw["perf"].append(me["rank"])
+        stages = max(1, round((me["shots"] or 0) / 5))   # tir et stand ramenes a un passage au tir
+        for key in ("ski", "shoot", "range"):
+            vals = [r[key][0] for r in fin if r.get(key)]
+            if me.get(key) and vals:
+                rank = 1 + sum(1 for v in vals if v < me[key][0])
                 acc[key].append(pct(rank, len(vals)))
+                div = 1 if key == "ski" else stages
+                raw[f"{key}_rank"].append(rank)
+                raw[f"{key}_gap"].append((me[key][0] - min(vals)) / div)
+                raw[f"{key}_t"].append(me[key][0] / div)
         rates = [(r["shots"] - (r["misses_total"] or 0)) / r["shots"] for r in fin if r["shots"]]
         if me["shots"] and rates:
             mine = (me["shots"] - (me["misses_total"] or 0)) / me["shots"]
             rank = 1 + sum(1 for v in rates if v > mine)
             acc["hit"].append(pct(rank, len(rates)))
+            raw["hits"] += me["shots"] - (me["misses_total"] or 0)
+            raw["shots"] += me["shots"]
     if not n_races:
         return None
-    return {"n": n_races, **{k: (round(sum(v) / len(v)) if v else None) for k, v in acc.items()}}
-
+    avg = lambda v: (sum(v) / len(v)) if v else None
+    detail = {"perf": {"rank": avg(raw["perf"])},
+              "ski": {"rank": avg(raw["ski_rank"]), "gap": avg(raw["ski_gap"])},
+              "hit": {"pct": round(100 * raw["hits"] / raw["shots"]) if raw["shots"] else None},
+              **{k: {"t": avg(raw[f"{k}_t"]), "gap": avg(raw[f"{k}_gap"]), "rank": avg(raw[f"{k}_rank"])} for k in ("shoot", "range")}}
+    return {"n": n_races, "raw": detail, **{k: (round(sum(v) / len(v)) if v else None) for k, v in acc.items()}}

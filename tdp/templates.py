@@ -1046,6 +1046,51 @@ def leaders_slide(cat: str, kind: str, rows: list[dict], fr: dict | None, min_ra
 SEASON_COLOR = "#1d8a5a"   # serie « saison » (validee CVD contre le rose et le violet)
 
 
+def _rank_avg(x: float | None, fem: bool) -> str:
+    """Position moyenne : entiere si c'en est une (ordinal), sinon a une decimale (« 8,4e »)."""
+    if x is None:
+        return "-"
+    if abs(x - round(x)) < 0.05:
+        return (ordinal_f if fem else ordinal)(round(x))
+    return f"{x:.1f}e".replace(".", ",")
+
+
+def _secs(x: float, plus: bool = False) -> str:
+    sign = "+" if plus else ""
+    if x >= 60:
+        m, sec = divmod(x, 60)
+        return f"{sign}{int(m)}:{sec:04.1f}".replace(".", ",")
+    return f"{sign}{x:.1f} s".replace(".", ",")
+
+
+def profile_values(p: dict | None, key: str, fem: bool) -> tuple[str, str]:
+    """Vraies valeurs d'un axe du profil pour les tableaux : (valeur principale, detail)."""
+    r = ((p or {}).get("raw") or {}).get(key) or {}
+    if key == "perf":
+        return _rank_avg(r.get("rank"), fem), ""
+    if key == "ski":
+        return _rank_avg(r.get("rank"), fem), (_secs(r["gap"], True) if r.get("gap") is not None else "")
+    if key == "hit":
+        return (f"{r['pct']} %" if r.get("pct") is not None else "-"), ""
+    if r.get("t") is None:
+        return "-", ""
+    return _secs(r["t"]), f"{_secs(r['gap'], True)} · {_rank_avg(r.get('rank'), fem)}"
+
+
+PROFILE_TABLE_NOTE = "MOYENNES · ÉCART AU 1ER · TIR ET STAND : PAR PASSAGE"
+
+
+def profile_better(p: dict, q: dict, key: str) -> bool:
+    """p fait-il mieux que q sur cet axe, en vraies valeurs (rang plus petit, % plus haut, temps plus court) ?"""
+    a, b = (p.get("raw") or {}).get(key) or {}, (q.get("raw") or {}).get(key) or {}
+    field, high = {"perf": ("rank", False), "ski": ("rank", False), "hit": ("pct", True),
+                   "shoot": ("t", False), "range": ("t", False)}[key]
+    x, y = a.get(field), b.get(field)
+    if x is None or y is None or round(x, 1) == round(y, 1):
+        return False
+    return x > y if high else x < y
+
+
 def _radar_multi(series: list[tuple[dict, str, bool, float]], size: int = 880) -> str:
     """Radar 5 axes (0-100). series : (notes, couleur, pointille, opacite du remplissage), dessinees dans l'ordre."""
     import math
@@ -1092,14 +1137,18 @@ def duel_profile(cat: str, site: str, d: dict, pa: dict, pb: dict, idx: int, tot
     ca, cb = config.FLASH_BY_CAT.get(cat, O), SEASON_COLOR
     name = lambda x: e(x["last"].upper())
 
-    def cell(v, other, col):
-        win = v is not None and other is not None and v > other
-        return (f"<span class='num' style='width:120px;font-size:34px;font-weight:900;"
-                f"color:{col if win else 'var(--soft)'}'>{v if v is not None else '-'}</span>")
+    fem = cat == "SW"
+
+    def cell(p, q, k, col, align):
+        win = profile_better(p, q, k)   # la meilleure vraie valeur en couleur
+        main, sub = profile_values(p, k, fem)
+        return (f"<span class='num' style='width:300px;text-align:{align};white-space:nowrap'>"
+                f"<span style='font-size:32px;font-weight:900;color:{col if win else 'var(--soft)'}'>{e(main)}</span>"
+                f"{f' <span style=\'font-size:19px;color:{GREY};font-weight:700\'>{e(sub)}</span>' if sub else ''}</span>")
     rows = "".join(
-        f"<div style='display:flex;align-items:center;padding:4px 0;border-top:1px solid var(--line)'>{cell(pa.get(k), pb.get(k), ca)}"
-        f"<span style='flex:1;text-align:center;font-size:22px;color:{GREY};font-weight:800;letter-spacing:.08em'>{e(lab.upper())}</span>"
-        f"<span style='width:120px;text-align:right'>{cell(pb.get(k), pa.get(k), cb).replace('width:120px;', '')}</span></div>"
+        f"<div style='display:flex;align-items:center;padding:4px 0;border-top:1px solid var(--line)'>{cell(pa, pb, k, ca, 'left')}"
+        f"<span style='flex:1;text-align:center;font-size:20px;color:{GREY};font-weight:800;letter-spacing:.06em'>{e(lab.upper())}</span>"
+        f"{cell(pb, pa, k, cb, 'right')}</div>"
         for k, lab in PROFILE_AXES)
 
     def best(p, q):   # axe ou l'ecart en sa faveur est le plus grand
@@ -1108,7 +1157,7 @@ def duel_profile(cat: str, site: str, d: dict, pa: dict, pb: dict, idx: int, tot
         return top if top and top[0] > 0 else None
     fa, fb = best(pa, pb), best(pb, pa)
     forts = " · ".join(
-        f"<span style='color:{c}'>{name(x)}</span> : {e(f[1].lower())} (+{f[0]})" for x, f, c in ((a, fa, ca), (b, fb, cb)) if f)
+        f"<span style='color:{c}'>{name(x)}</span> : {e(f[1].lower())}" for x, f, c in ((a, fa, ca), (b, fb, cb)) if f)
     legend = (f"<div style='display:flex;gap:34px;font-size:26px;font-weight:900'>"
               f"<span><span style='display:inline-block;width:34px;height:6px;background:{ca};vertical-align:middle;margin-right:10px'></span>{name(a)}</span>"
               f"<span><span style='display:inline-block;width:34px;height:0;border-top:5px dashed {cb};vertical-align:middle;margin-right:10px'></span>{name(b)}</span></div>")
@@ -1116,8 +1165,8 @@ def duel_profile(cat: str, site: str, d: dict, pa: dict, pb: dict, idx: int, tot
 <div style='font-size:30px;color:var(--soft);font-weight:700;margin-top:10px'>Points forts et points faibles sur la saison</div></div>
 <div style='position:absolute;top:290px;left:130px;height:560px;overflow:visible'><div style='margin-top:-100px'>{_radar_multi([(pb, cb, True, 0.08), (pa, ca, False, 0.14)], 780)}</div></div>
 <div style='position:absolute;top:850px;left:72px;right:72px'>{legend}
-<div style='font-size:17px;color:{MUTED};font-weight:800;letter-spacing:.08em;margin:10px 0 2px'>NOTE /100 (100 = MEILLEUR DU PELOTON)</div>{rows}
-{f"<div style='font-size:24px;font-weight:800;margin-top:12px;color:var(--soft)'>Plus gros avantage · {forts}</div>" if forts else ''}</div>"""
+<div style='font-size:15px;color:{MUTED};font-weight:800;letter-spacing:.04em;margin:10px 0 2px'>{PROFILE_TABLE_NOTE}</div>{rows}
+{f"<div style='font-size:24px;font-weight:800;margin-top:12px;color:var(--soft)'>Point fort · {forts}</div>" if forts else ''}</div>"""
     return page(body, "Le duel", f"Après {apres_site(site)}", idx, total)
 
 
@@ -1129,11 +1178,13 @@ def profile_slide(cat: str, a: dict, gen_rank: int | None, fr_rank: int, score: 
     fem = cat == "SW"
     o = ordinal_f if fem else ordinal
     color = config.FLASH_BY_CAT.get(cat, O)
+    def val(p, k, col):
+        main, sub = profile_values(p, k, fem)
+        return (f"<span class='num' style='width:270px;text-align:right;white-space:nowrap'><span style='font-weight:900;color:{col}'>{e(main)}</span>"
+                f"{f' <span style=\'font-size:18px;color:{GREY};font-weight:700\'>{e(sub)}</span>' if sub else ''}</span>")
     rows = "".join(
         f"<div style='display:flex;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:23px;font-weight:700'>"
-        f"<span style='flex:1;color:var(--soft)'>{e(lab)}</span>"
-        f"<span class='num' style='width:150px;text-align:right;font-weight:900;color:{color}'>{(week or {}).get(k) if week and week.get(k) is not None else '-'}</span>"
-        f"<span class='num' style='width:150px;text-align:right;font-weight:900;color:{SEASON_COLOR}'>{season.get(k) if season.get(k) is not None else '-'}</span></div>"
+        f"<span style='flex:1;color:var(--soft)'>{e(lab)}</span>{val(week, k, color)}{val(season, k, SEASON_COLOR)}</div>"
         for k, lab in PROFILE_AXES)
     legend = (f"<div style='display:flex;gap:30px;font-size:24px;font-weight:800;margin-top:6px'>"
               f"<span><span style='display:inline-block;width:34px;height:6px;background:{color};vertical-align:middle;margin-right:10px'></span>{e(week_label)}{'' if week else ' (absent' + ('e' if fem else '') + ')'}</span>"
@@ -1147,6 +1198,7 @@ def profile_slide(cat: str, a: dict, gen_rank: int | None, fr_rank: int, score: 
 <div style='font-size:24px;color:var(--soft);font-weight:700;margin-top:6px'>{e(gen)}</div></div></div>
 <div style='position:absolute;top:300px;left:100px;height:640px;overflow:visible'><div style='margin-top:-85px'>{_radar(week, season, color)}</div></div>
 <div style='position:absolute;top:960px;left:72px;right:72px'>{legend}
-<div style='display:flex;font-size:18px;color:{MUTED};font-weight:800;letter-spacing:.08em;margin-top:10px'><span style='flex:1'>NOTE /100 (100 = MEILLEUR DU PELOTON)</span><span style='width:150px;text-align:right'>WEEK-END</span><span style='width:150px;text-align:right'>SAISON</span></div>{rows}</div>"""
+<div style='display:flex;font-size:18px;color:{MUTED};font-weight:800;letter-spacing:.08em;margin-top:10px'><span style='flex:1'></span><span style='width:270px;text-align:right'>WEEK-END</span><span style='width:270px;text-align:right'>SAISON</span></div>{rows}
+<div style='font-size:15px;color:{MUTED};font-weight:700;letter-spacing:.04em;margin-top:6px'>{PROFILE_TABLE_NOTE} · RADAR : NOTE /100</div></div>"""
     return page(body, "Profils des Bleu·es", week_label, idx, total)
 
