@@ -15,16 +15,17 @@ WATERMARK = os.environ.get("TDP_WATERMARK", "0") == "1"
 
 # Grille editoriale (heure de Paris)
 SCHEDULE = {
-    "programme": {"weekday": 2, "hour": 9},    # mercredi 9h
-    "an_dernier": {"weekday": 2, "hour": 12},  # mercredi 12h
-    "classement": {"weekday": 2, "hour": 15},  # mercredi 15h
+    "bilan": {"weekday": 0, "hour": 8},        # lundi 8h : bilan de l'etape
+    "leaders": {"weekday": 0, "hour": 17},     # lundi 17h : meilleurs tireurs et skieurs (chaque semaine)
+    "bleues": {"weekday": 1, "hour": 8},       # mardi 8h : bilan des Bleues (femmes)
+    "bleus": {"weekday": 1, "hour": 9},        # mardi 9h : bilan des Bleus (hommes)
+    "duel": {"weekday": 1, "hour": 17},        # mardi 17h
+    "classement": {"weekday": 2, "hour": 8},   # mercredi 8h
+    "profils": {"weekday": 2, "hour": 12},     # mercredi 12h : profils radar des 5 meilleurs Francais et Francaises
+    "programme": {"weekday": 2, "hour": 18},   # mercredi 18h
+    "an_dernier": {"weekday": 3, "hour": 8},   # jeudi 8h
     "pre_race_minutes": 120,                    # 2 h avant le depart
-    "bilan": {"weekday": 0, "hour": 9},        # lundi 9h
-    "bleus": {"weekday": 1, "hour": 9},        # mardi 9h
-    "duel": {"weekday": 1, "hour": 13},        # mardi 13h
     "anniversaire_hour": 9,                     # chaque jour, 9h
-    "leaders": {"weekday": 0, "hour": 18},
-    "profils": {"weekday": 3, "hour": 9},      # jeudi 9h : profils des 5 meilleurs Francais et Francaises     # lundi 18h, une semaine sur deux (semaines ISO paires)
 }
 LEADERS_MIN_RACES = 3        # courses individuelles minimum pour figurer dans les meilleurs tireurs / skieurs
 REEL = os.environ.get("TDP_REEL", "1") == "1"   # Reel « Revivre la course » apres chaque course individuelle
