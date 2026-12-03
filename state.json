@@ -909,6 +909,32 @@
    "ig_id": "18149993791567122",
    "ig_story_ids": [],
    "published": "2026-12-02T12:02:42.233861+01:00"
+  },
+  "ici:BT2627SWRLCP02": {
+   "kind": "an_dernier",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/ici/BT2627SWRLCP02/20261203070154_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/ici/BT2627SWRLCP02/20261203070154_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/ici/BT2627SWRLCP02/20261203070154_s_03.jpg"
+   ],
+   "story_urls": [],
+   "caption": "🔙 L’an dernier à Hochfilzen (saison 2025-26)\nLes podiums femmes et hommes et les chiffres à retenir, dans le carrousel 👉\nQui va faire mieux cette année ?\n\n#biathlon #hochfilzen #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : 🔙 L’an dernier à Hochfilzen (saison 2025-26) (visuel 1/3)",
+    "Tour de pénalité, statistiques de biathlon : 🔙 L’an dernier à Hochfilzen (saison 2025-26) (visuel 2/3)",
+    "Tour de pénalité, statistiques de biathlon : 🔙 L’an dernier à Hochfilzen (saison 2025-26) (visuel 3/3)"
+   ],
+   "created": "2026-12-03T08:01:41.489068+01:00",
+   "expires": "2026-12-04T04:01:41.489068+01:00",
+   "files": [
+    "out/ici_BT2627SWRLCP02/s_01.jpg",
+    "out/ici_BT2627SWRLCP02/s_02.jpg",
+    "out/ici_BT2627SWRLCP02/s_03.jpg"
+   ],
+   "ig_id": "17999814216103477",
+   "ig_story_ids": [],
+   "published": "2026-12-03T08:01:41.489068+01:00"
   }
  },
  "tg_offset": 969544682,
