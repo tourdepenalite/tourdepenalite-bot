@@ -196,7 +196,11 @@ def test_profile():
                                                "shots": 20, "misses_total": miss}
     race = ({}, [r("a", 1, 100, 30, 120, 0), r("b", 2, 101, 25, 110, 2), r("c", 3, 99, 35, 130, 4)])
     p = stats.profile([race], "a")
+    raw = p.pop("raw")
     assert p == {"n": 1, "perf": 100, "ski": 50, "hit": 100, "shoot": 50, "range": 50}
+    # vraies valeurs : 4 passages au tir (20 balles), temps et ecarts ramenes a un passage
+    assert raw["perf"]["rank"] == 1 and raw["ski"] == {"rank": 2, "gap": 1} and raw["hit"]["pct"] == 100
+    assert raw["shoot"] == {"t": 7.5, "gap": 1.25, "rank": 2} and raw["range"] == {"t": 30, "gap": 2.5, "rank": 2}
     p = stats.profile([race, race], "c")
     assert p["perf"] == 0 and p["ski"] == 100 and p["n"] == 2
     assert stats.profile([race], "zz") is None
