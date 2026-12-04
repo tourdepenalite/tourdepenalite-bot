@@ -1114,6 +1114,23 @@
     "18102432593409974"
    ],
    "published": "2026-12-04T13:06:04.652399+01:00"
+  },
+  "reel:BT2627SWRLCP02SWSP": {
+   "kind": "reel",
+   "status": "published",
+   "urls": [],
+   "story_urls": [],
+   "video_url": "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/reel/BT2627SWRLCP02SWSP/20261204121205_reel.mp4",
+   "thumb_ms": 1600,
+   "caption": "⏪ Revivez le sprint femmes 7,5 km à Hochfilzen, tir par tir\nVittozzi s'impose, aucune faute · partie 70e.\nÀ quel tir la course s'est-elle jouée ? 👇\n\n#biathlon #hochfilzen #lisavittozzi #biathlonfrance #coupedumondebiathlon",
+   "created": "2026-12-04T13:11:14.536430+01:00",
+   "expires": "2026-12-05T09:11:14.536430+01:00",
+   "files": [
+    "out/reel_BT2627SWRLCP02SWSP/reel.mp4"
+   ],
+   "ig_id": "18027528476927110",
+   "ig_story_ids": [],
+   "published": "2026-12-04T13:11:14.536430+01:00"
   }
  },
  "tg_offset": 969544682,
