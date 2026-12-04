@@ -998,6 +998,31 @@
     "18064700960543040"
    ],
    "published": "2026-12-04T11:25:56.304844+01:00"
+  },
+  "pre:BT2627SWRLCP02SMSP": {
+   "kind": "avant_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP02SMSP/20261204111619_s_01.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP02SMSP/20261204111619_s_02.jpg"
+   ],
+   "caption": "⏱️ Sprint hommes 10 km à Hochfilzen, départ à 14:15\nNos favoris : Campbell Wright, Justus Strelow, Eric Perrot.\nVotre pronostic pour la victoire ? 👇\n\n#biathlon #hochfilzen #campbellwright #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : ⏱️ Sprint hommes 10 km à Hochfilzen, départ à 14:15 (visuel 1/1)"
+   ],
+   "created": "2026-12-04T12:16:10.813720+01:00",
+   "expires": "2026-12-04T14:15:00+01:00",
+   "files": [
+    "out/pre_BT2627SWRLCP02SMSP/s_01.jpg",
+    "out/pre_BT2627SWRLCP02SMSP/s_02.jpg"
+   ],
+   "ig_id": "18096425717198978",
+   "ig_story_ids": [
+    "18096108476285867"
+   ],
+   "published": "2026-12-04T12:16:10.813720+01:00"
   }
  },
  "tg_offset": 969544682,
