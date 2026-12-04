@@ -935,6 +935,31 @@
    "ig_id": "17999814216103477",
    "ig_story_ids": [],
    "published": "2026-12-03T08:01:41.489068+01:00"
+  },
+  "pre:BT2627SWRLCP02SWSP": {
+   "kind": "avant_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP02SWSP/20261204082607_s_01.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP02SWSP/20261204082607_s_02.jpg"
+   ],
+   "caption": "Elvira Oeberg : 2 victoires sur les 2 dernières courses 🎯\nBiathlon, Coupe du monde : sprint femmes 7,5 km à Hochfilzen, départ à 11:25.\nOcéane Michelon (FRA) a fait 100 % au tir sur les dernières courses.\nMême chiffre pour Marthe Krakstad Johansen (NOR).\nQui gagne ce sprint : Oeberg, Michelon ou Krakstad Johansen ?\n\n#biathlon #hochfilzen #elviraoeberg #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : Elvira Oeberg : 2 victoires sur les 2 dernières courses 🎯 (visuel 1/1)"
+   ],
+   "created": "2026-12-04T09:25:57.450969+01:00",
+   "expires": "2026-12-04T11:25:00+01:00",
+   "files": [
+    "out/pre_BT2627SWRLCP02SWSP/s_01.jpg",
+    "out/pre_BT2627SWRLCP02SWSP/s_02.jpg"
+   ],
+   "ig_id": "17925485061451412",
+   "ig_story_ids": [
+    "18114743399336600"
+   ],
+   "published": "2026-12-04T09:25:57.450969+01:00"
   }
  },
  "tg_offset": 969544682,
