@@ -1225,6 +1225,23 @@
    ],
    "published": "2026-12-04T15:57:17.179619+01:00",
    "complete": true
+  },
+  "reel:BT2627SWRLCP02SMSP": {
+   "kind": "reel",
+   "status": "published",
+   "urls": [],
+   "story_urls": [],
+   "video_url": "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/reel/BT2627SWRLCP02SMSP/20261204150239_reel.mp4",
+   "thumb_ms": 1600,
+   "caption": "Einar Hedegart part 25e et s'impose avec 1 faute 🎯\nBiathlon, Coupe du monde : on rejoue la course tir par tir.\nAprès le tir 1, Botn, Laegreid et Hedegart sont devant.\nAprès le tir 2, le Norvégien prend la tête. Nawrath est deuxième, Perrot troisième.\nQui avait vu Hedegart gagner après un départ en 25e position ?\n\n#biathlon #hochfilzen #einarhedegart #biathlonfrance #coupedumondebiathlon",
+   "created": "2026-12-04T16:01:51.828537+01:00",
+   "expires": "2026-12-05T12:01:51.828537+01:00",
+   "files": [
+    "out/reel_BT2627SWRLCP02SMSP/reel.mp4"
+   ],
+   "ig_id": "18224626417349873",
+   "ig_story_ids": [],
+   "published": "2026-12-04T16:01:51.828537+01:00"
   }
  },
  "tg_offset": 969544682,
