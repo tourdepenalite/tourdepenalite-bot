@@ -1402,6 +1402,42 @@
    ],
    "published": "2026-12-05T13:16:46.464730+01:00",
    "complete": true
+  },
+  "reel:BT2627SWRLCP02SWPU": {
+   "kind": "reel",
+   "status": "published",
+   "urls": [],
+   "story_urls": [],
+   "video_url": "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/reel/BT2627SWRLCP02SWPU/20261205122240_reel.mp4",
+   "thumb_ms": 1600,
+   "caption": "⏪ Revivez la poursuite femmes 10 km à Hochfilzen, tir par tir\nSimon s'impose, 1 faute.\nÀ quel tir la course s'est-elle jouée ? 👇\n\n#biathlon #hochfilzen #juliasimon #biathlonfrance #coupedumondebiathlon",
+   "created": "2026-12-05T13:21:29.394244+01:00",
+   "expires": "2026-12-06T09:21:29.394244+01:00",
+   "files": [
+    "out/reel_BT2627SWRLCP02SWPU/reel.mp4"
+   ],
+   "ig_id": "18192649882410649",
+   "ig_story_ids": [],
+   "published": "2026-12-05T13:21:29.394244+01:00"
+  },
+  "grid:BT2627SWRLCP02SMPU": {
+   "kind": "grille",
+   "status": "published",
+   "urls": [],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/grid/BT2627SWRLCP02SMPU/20261205122326_s_01.jpg"
+   ],
+   "caption": "",
+   "alts": [],
+   "created": "2026-12-05T13:21:29.394244+01:00",
+   "expires": "2026-12-05T14:30:00+01:00",
+   "files": [
+    "out/grid_BT2627SWRLCP02SMPU/s_01.jpg"
+   ],
+   "ig_story_ids": [
+    "18181850707382001"
+   ],
+   "published": "2026-12-05T13:21:29.394244+01:00"
   }
  },
  "tg_offset": 969544682,
