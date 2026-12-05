@@ -1305,6 +1305,31 @@
     "18063803420803150"
    ],
    "published": "2026-12-05T12:16:52.205031+01:00"
+  },
+  "pre:BT2627SWRLCP02SMPU": {
+   "kind": "avant_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP02SMPU/20261205113126_s_01.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP02SMPU/20261205113126_s_02.jpg"
+   ],
+   "caption": "Hedegart part en tête de la poursuite d'Hochfilzen 🎯\nPoursuite hommes 12,5 km, Coupe du monde de biathlon à Hochfilzen. Départ à 14:30.\nPhilipp Nawrath part 2e, à +15.6.\nEric Perrot, notre Français, part 3e, à +19.0.\nQui monte sur le podium de cette poursuite ?\n\n#biathlon #hochfilzen #einarhedegart #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : Hedegart part en tête de la poursuite d'Hochfilzen 🎯 (visuel 1/1)"
+   ],
+   "created": "2026-12-05T12:31:19.111031+01:00",
+   "expires": "2026-12-05T14:30:00+01:00",
+   "files": [
+    "out/pre_BT2627SWRLCP02SMPU/s_01.jpg",
+    "out/pre_BT2627SWRLCP02SMPU/s_02.jpg"
+   ],
+   "ig_id": "18104370839395081",
+   "ig_story_ids": [
+    "17870805546671161"
+   ],
+   "published": "2026-12-05T12:31:19.111031+01:00"
   }
  },
  "tg_offset": 969544682,
