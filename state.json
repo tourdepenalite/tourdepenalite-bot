@@ -1532,6 +1532,23 @@
    ],
    "published": "2026-12-05T15:33:14.788239+01:00",
    "complete": true
+  },
+  "reel:BT2627SWRLCP02SMPU": {
+   "kind": "reel",
+   "status": "published",
+   "urls": [],
+   "story_urls": [],
+   "video_url": "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/reel/BT2627SWRLCP02SMPU/20261205143826_reel.mp4",
+   "thumb_ms": 1600,
+   "caption": "Eric PERROT s'impose avec 1 seule faute 🇫🇷\nBiathlon, Coupe du monde : on rejoue la course tir par tir.\nHEDEGART mène après les tirs 1 et 2. PERROT passe devant au tir 3 et ne lâche plus rien.\nLAEGREID le suit au tir 4, Emilien CLAUDE complète le podium provisoire.\nPour toi, c'était quel tir le tournant de la course ?\n\n#biathlon #hochfilzen #ericperrot #biathlonfrance #coupedumondebiathlon",
+   "created": "2026-12-05T15:37:23.939232+01:00",
+   "expires": "2026-12-06T11:37:23.939232+01:00",
+   "files": [
+    "out/reel_BT2627SWRLCP02SMPU/reel.mp4"
+   ],
+   "ig_id": "18111300965346039",
+   "ig_story_ids": [],
+   "published": "2026-12-05T15:37:23.939232+01:00"
   }
  },
  "tg_offset": 969544682,
