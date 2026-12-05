@@ -1242,6 +1242,31 @@
    "ig_id": "18224626417349873",
    "ig_story_ids": [],
    "published": "2026-12-04T16:01:51.828537+01:00"
+  },
+  "pre:BT2627SWRLCP02SWPU": {
+   "kind": "avant_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP02SWPU/20261205091627_s_01.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP02SWPU/20261205091627_s_02.jpg"
+   ],
+   "caption": "⏱️ Poursuite femmes 10 km à Hochfilzen, départ à 12:15\nNos favoris : Lisa Vittozzi, Maren Kirkeeide, Oceane Michelon.\nVotre pronostic pour la victoire ? 👇\n\n#biathlon #hochfilzen #lisavittozzi #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : ⏱️ Poursuite femmes 10 km à Hochfilzen, départ à 12:15 (visuel 1/1)"
+   ],
+   "created": "2026-12-05T10:16:16.291099+01:00",
+   "expires": "2026-12-05T12:15:00+01:00",
+   "files": [
+    "out/pre_BT2627SWRLCP02SWPU/s_01.jpg",
+    "out/pre_BT2627SWRLCP02SWPU/s_02.jpg"
+   ],
+   "ig_id": "17998127586062985",
+   "ig_story_ids": [
+    "17933519949431632"
+   ],
+   "published": "2026-12-05T10:16:16.291099+01:00"
   }
  },
  "tg_offset": 969544682,
