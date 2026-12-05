@@ -1330,6 +1330,78 @@
     "17870805546671161"
    ],
    "published": "2026-12-05T12:31:19.111031+01:00"
+  },
+  "tri:BT2627SWRLCP02SWPU": {
+   "kind": "tricolore",
+   "status": "published",
+   "urls": [],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/tri/BT2627SWRLCP02SWPU/20261205121651_s_01.jpg"
+   ],
+   "caption": "🇫🇷 Victoire ou podium français",
+   "alts": [],
+   "created": "2026-12-05T13:16:46.464730+01:00",
+   "expires": "2026-12-06T09:16:46.464730+01:00",
+   "files": [
+    "out/tri_BT2627SWRLCP02SWPU/s_01.jpg"
+   ],
+   "ig_story_ids": [
+    "17996607576081387"
+   ],
+   "published": "2026-12-05T13:16:46.464730+01:00"
+  },
+  "post:BT2627SWRLCP02SWPU": {
+   "kind": "apres_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP02SWPU/20261205121715_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP02SWPU/20261205121715_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP02SWPU/20261205121715_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP02SWPU/20261205121715_s_04.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP02SWPU/20261205121715_s_05.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP02SWPU/20261205121715_s_06.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP02SWPU/20261205121715_s_07.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP02SWPU/20261205121715_s_08.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP02SWPU/20261205121715_s_09.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP02SWPU/20261205121715_s_10.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP02SWPU/20261205121715_s_11.jpg"
+   ],
+   "caption": "🏆 Julia Simon remporte la poursuite femmes 10 km à Hochfilzen\nCoupe du monde de biathlon, le podium : Julia Simon, Karoline Offigstad Knotten (+5.8), Janina Hettich-Walz (+17.4).\n🇫🇷 Meilleure Française : Julia Simon, 1re.\nSki, tir et fiche de chaque Bleue dans le carrousel 👉\nQui vous a le plus impressionné aujourd'hui ?\n\n#biathlon #hochfilzen #juliasimon #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Top 10 : 1. Julia Simon (FRA, 1 faute), 2. Karoline Offigstad Knotten (NOR, 1 faute), 3. Janina Hettich-Walz (GER, 1 faute), 4. Lisa Vittozzi (ITA, 3 fautes), 5. Oceane Michelon (FRA, 3 fautes), 6. Anna Magnusson (SWE, 1 faute), 7. Marthe Krakstad Johansen (NOR, 1 faute), 8. Maren Kirkeeide (NOR, 5 fautes), 9. Justine Braisaz-Bouchet (FRA, 4 fautes), 10. Elvira Oeberg (SWE, 2 fautes).",
+    "Stat du jour : Oeberg, meilleur temps de ski. Elvira Oeberg (SWE) signe le meilleur temps de ski mais finit 10e avec 2 fautes.",
+    "Fiche de Julia Simon : 1re, 17e temps de ski, 19/20 au tir.",
+    "Fiche de Oceane Michelon : 5e, 27e temps de ski, 17/20 au tir.",
+    "Fiche de Justine Braisaz-Bouchet : 9e, 2e temps de ski, 16/20 au tir.",
+    "Fiche de Gilonne Guigonnat : 12e, 13e temps de ski, 18/20 au tir.",
+    "Fiche de Camille Bened : 15e, 14e temps de ski, 17/20 au tir.",
+    "Podium de la poursuite femmes 10 km de Coupe du monde de biathlon à Hochfilzen : 1. Julia Simon (FRA), 2. Karoline Offigstad Knotten (NOR), 3. Janina Hettich-Walz (GER)."
+   ],
+   "created": "2026-12-05T13:16:46.464730+01:00",
+   "expires": "2026-12-06T09:16:46.464730+01:00",
+   "files": [
+    "out/post_BT2627SWRLCP02SWPU/s_01.jpg",
+    "out/post_BT2627SWRLCP02SWPU/s_02.jpg",
+    "out/post_BT2627SWRLCP02SWPU/s_03.jpg",
+    "out/post_BT2627SWRLCP02SWPU/s_04.jpg",
+    "out/post_BT2627SWRLCP02SWPU/s_05.jpg",
+    "out/post_BT2627SWRLCP02SWPU/s_06.jpg",
+    "out/post_BT2627SWRLCP02SWPU/s_07.jpg",
+    "out/post_BT2627SWRLCP02SWPU/s_08.jpg",
+    "out/post_BT2627SWRLCP02SWPU/s_09.jpg",
+    "out/post_BT2627SWRLCP02SWPU/s_10.jpg",
+    "out/post_BT2627SWRLCP02SWPU/s_11.jpg"
+   ],
+   "ig_id": "17986036020135568",
+   "ig_story_ids": [
+    "18476729092187365",
+    "18017123984763931",
+    "18120300278011147"
+   ],
+   "published": "2026-12-05T13:16:46.464730+01:00",
+   "complete": true
   }
  },
  "tg_offset": 969544682,
@@ -1539,7 +1611,8 @@
   },
   "BT2627SWRLCP02SWPU": {
    "sig": "3b9246afdc3ec8fe1b18768b6f295d6c",
-   "status": "Unofficial | Final"
+   "status": "Final | Final",
+   "ready_at": "2026-12-05T13:16:46.464730+01:00"
   }
  },
  "anniv_list": "2026-11-30"
