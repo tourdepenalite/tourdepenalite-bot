@@ -1549,6 +1549,31 @@
    "ig_id": "18111300965346039",
    "ig_story_ids": [],
    "published": "2026-12-05T15:37:23.939232+01:00"
+  },
+  "pre:BT2627SWRLCP02SWRL": {
+   "kind": "avant_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP02SWRL/20261206083129_s_01.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP02SWRL/20261206083129_s_02.jpg"
+   ],
+   "caption": "⏱️ Relais femmes à Hochfilzen, départ à 11:30\nLes équipes favorites : France, Norvège, Suède.\nQuel podium pour ce relais ? 👇\n\n#biathlon #hochfilzen #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : ⏱️ Relais femmes à Hochfilzen, départ à 11:30 (visuel 1/1)"
+   ],
+   "created": "2026-12-06T09:31:18.276083+01:00",
+   "expires": "2026-12-06T11:30:00+01:00",
+   "files": [
+    "out/pre_BT2627SWRLCP02SWRL/s_01.jpg",
+    "out/pre_BT2627SWRLCP02SWRL/s_02.jpg"
+   ],
+   "ig_id": "17976873237002362",
+   "ig_story_ids": [
+    "18040066037888372"
+   ],
+   "published": "2026-12-06T09:31:18.276083+01:00"
   }
  },
  "tg_offset": 969544682,
