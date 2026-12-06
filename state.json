@@ -1612,6 +1612,31 @@
     "18119905160080561"
    ],
    "published": "2026-12-06T11:31:16.396009+01:00"
+  },
+  "pre:BT2627SWRLCP02SMRL": {
+   "kind": "avant_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP02SMRL/20261206111623_s_01.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP02SMRL/20261206111623_s_02.jpg"
+   ],
+   "caption": "⏱️ Relais hommes à Hochfilzen, départ à 14:15\nLes équipes favorites : France, Norvège, Allemagne.\nQuel podium pour ce relais ? 👇\n\n#biathlon #hochfilzen #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : ⏱️ Relais hommes à Hochfilzen, départ à 14:15 (visuel 1/1)"
+   ],
+   "created": "2026-12-06T12:16:10.245435+01:00",
+   "expires": "2026-12-06T14:15:00+01:00",
+   "files": [
+    "out/pre_BT2627SWRLCP02SMRL/s_01.jpg",
+    "out/pre_BT2627SWRLCP02SMRL/s_02.jpg"
+   ],
+   "ig_id": "18092758922280413",
+   "ig_story_ids": [
+    "18085827569765450"
+   ],
+   "published": "2026-12-06T12:16:10.245435+01:00"
   }
  },
  "tg_offset": 969544682,
