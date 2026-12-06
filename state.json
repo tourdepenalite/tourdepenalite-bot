@@ -1712,6 +1712,25 @@
     "17990058717087221"
    ],
    "published": "2026-12-06T13:06:14.085603+01:00"
+  },
+  "go:BT2627SWRLCP02SMRL": {
+   "kind": "depart",
+   "status": "published",
+   "urls": [],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/go/BT2627SWRLCP02SMRL/20261206131624_s_01.jpg"
+   ],
+   "caption": "",
+   "alts": [],
+   "created": "2026-12-06T14:16:17.085843+01:00",
+   "expires": "2026-12-06T14:45:00+01:00",
+   "files": [
+    "out/go_BT2627SWRLCP02SMRL/s_01.jpg"
+   ],
+   "ig_story_ids": [
+    "18113486075191027"
+   ],
+   "published": "2026-12-06T14:16:17.085843+01:00"
   }
  },
  "tg_offset": 969544682,
