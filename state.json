@@ -1676,6 +1676,23 @@
    "ig_id": "18116120258071660",
    "ig_story_ids": [],
    "published": "2026-12-06T12:51:02.653587+01:00"
+  },
+  "reel:BT2627SWRLCP02SWRL": {
+   "kind": "reel",
+   "status": "published",
+   "urls": [],
+   "story_urls": [],
+   "video_url": "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/reel/BT2627SWRLCP02SWRL/20261206120321_reel.mp4",
+   "thumb_ms": 1600,
+   "caption": "⏪ Revivez le relais femmes à Hochfilzen, tir par tir\nVictoire : France (3 pioches).\nQuel relais a fait la différence ? 👇\n\n#biathlon #hochfilzen #biathlonfrance #coupedumondebiathlon",
+   "created": "2026-12-06T13:01:40.153149+01:00",
+   "expires": "2026-12-07T09:01:40.153149+01:00",
+   "files": [
+    "out/reel_BT2627SWRLCP02SWRL/reel.mp4"
+   ],
+   "ig_id": "18035243963686519",
+   "ig_story_ids": [],
+   "published": "2026-12-06T13:01:40.153149+01:00"
   }
  },
  "tg_offset": 969544682,
