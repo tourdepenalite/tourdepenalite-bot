@@ -1637,6 +1637,45 @@
     "18085827569765450"
    ],
    "published": "2026-12-06T12:16:10.245435+01:00"
+  },
+  "tri:BT2627SWRLCP02SWRL": {
+   "kind": "tricolore",
+   "status": "published",
+   "urls": [],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/tri/BT2627SWRLCP02SWRL/20261206115105_s_01.jpg"
+   ],
+   "caption": "🇫🇷 Victoire ou podium français",
+   "alts": [],
+   "created": "2026-12-06T12:51:02.653587+01:00",
+   "expires": "2026-12-07T08:51:02.653587+01:00",
+   "files": [
+    "out/tri_BT2627SWRLCP02SWRL/s_01.jpg"
+   ],
+   "ig_story_ids": [
+    "17918920230557913"
+   ],
+   "published": "2026-12-06T12:51:02.653587+01:00"
+  },
+  "post:BT2627SWRLCP02SWRL": {
+   "kind": "relais",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP02SWRL/20261206115151_s_01.jpg"
+   ],
+   "story_urls": [],
+   "caption": "🇫🇷 La France remporte le relais, 0 tour de pénalité\n\nUne victoire propre en Coupe du monde de biathlon.\nPas un seul tour de pénalité pour l'équipe de France.\nUn relais parfait au tir, voilà comment on gagne.\n\nQuel relayeur t'a le plus impressionné ?\n\n#biathlon #hochfilzen #relais #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 La France remporte le relais, 0 tour de pénalité (visuel 1/1)"
+   ],
+   "created": "2026-12-06T12:51:02.653587+01:00",
+   "expires": "2026-12-07T08:51:02.653587+01:00",
+   "files": [
+    "out/post_BT2627SWRLCP02SWRL/s_01.jpg"
+   ],
+   "ig_id": "18116120258071660",
+   "ig_story_ids": [],
+   "published": "2026-12-06T12:51:02.653587+01:00"
   }
  },
  "tg_offset": 969544682,
@@ -1856,7 +1895,7 @@
   },
   "BT2627SWRLCP02SWRL": {
    "sig": "f0a18804b4db0f57b173928fa2aca017",
-   "status": "Unofficial | Running"
+   "status": "Unofficial | Unofficial"
   }
  },
  "anniv_list": "2026-11-30"
