@@ -1731,6 +1731,29 @@
     "18113486075191027"
    ],
    "published": "2026-12-06T14:16:17.085843+01:00"
+  },
+  "tri:BT2627SWRLCP02SMRL": {
+   "status": "skipped"
+  },
+  "post:BT2627SWRLCP02SMRL": {
+   "kind": "relais",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP02SMRL/20261206144615_s_01.jpg"
+   ],
+   "story_urls": [],
+   "caption": "La Norvège s'impose en relais, la France termine 5e 🇫🇷\nBiathlon, Coupe du monde : la Norvège remporte le relais.\nLes Bleus prennent la 5e place.\n3 tours de pénalité pour la France sur la course.\nUne 5e place, c'est un bon résultat pour les Bleus ?\n\n#biathlon #hochfilzen #relais #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : La Norvège s'impose en relais, la France termine 5e 🇫🇷 (visuel 1/1)"
+   ],
+   "created": "2026-12-06T15:46:06.210960+01:00",
+   "expires": "2026-12-07T11:46:06.210960+01:00",
+   "files": [
+    "out/post_BT2627SWRLCP02SMRL/s_01.jpg"
+   ],
+   "ig_id": "17868265644693988",
+   "ig_story_ids": [],
+   "published": "2026-12-06T15:46:06.210960+01:00"
   }
  },
  "tg_offset": 969544682,
