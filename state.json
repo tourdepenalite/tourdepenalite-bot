@@ -1771,6 +1771,38 @@
    "ig_id": "18119234078160438",
    "ig_story_ids": [],
    "published": "2026-12-06T15:55:56.901905+01:00"
+  },
+  "bilan:BT2627SWRLCP02": {
+   "kind": "bilan",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bilan/BT2627SWRLCP02/20261207070157_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bilan/BT2627SWRLCP02/20261207070157_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bilan/BT2627SWRLCP02/20261207070157_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bilan/BT2627SWRLCP02/20261207070157_s_04.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bilan/BT2627SWRLCP02/20261207070157_s_05.jpg"
+   ],
+   "story_urls": [],
+   "caption": "🏁 Oceane Michelon prend le dossard jaune\nLe bilan de l'étape de Coupe du monde de biathlon à Hochfilzen.\nTir des Français : 89 %.\nNouveau leader : Oceane Michelon.\nVotre moment fort du week-end ?\n\n#biathlon #hochfilzen #bilan #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : 🏁 Oceane Michelon prend le dossard jaune (visuel 1/5)",
+    "Tour de pénalité, statistiques de biathlon : 🏁 Oceane Michelon prend le dossard jaune (visuel 2/5)",
+    "Tour de pénalité, statistiques de biathlon : 🏁 Oceane Michelon prend le dossard jaune (visuel 3/5)",
+    "Tour de pénalité, statistiques de biathlon : 🏁 Oceane Michelon prend le dossard jaune (visuel 4/5)",
+    "Tour de pénalité, statistiques de biathlon : 🏁 Oceane Michelon prend le dossard jaune (visuel 5/5)"
+   ],
+   "created": "2026-12-07T08:01:41.069140+01:00",
+   "expires": "2026-12-08T04:01:41.069140+01:00",
+   "files": [
+    "out/bilan_BT2627SWRLCP02/s_01.jpg",
+    "out/bilan_BT2627SWRLCP02/s_02.jpg",
+    "out/bilan_BT2627SWRLCP02/s_03.jpg",
+    "out/bilan_BT2627SWRLCP02/s_04.jpg",
+    "out/bilan_BT2627SWRLCP02/s_05.jpg"
+   ],
+   "ig_id": "18006655178805943",
+   "ig_story_ids": [],
+   "published": "2026-12-07T08:01:41.069140+01:00"
   }
  },
  "tg_offset": 969544682,
