@@ -1803,6 +1803,35 @@
    "ig_id": "18103234412425730",
    "ig_story_ids": [],
    "published": "2026-12-07T08:16:27.604099+01:00"
+  },
+  "leaders:BT2627SWRLCP02": {
+   "kind": "leaders",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/leaders/BT2627SWRLCP02/20261207160200_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/leaders/BT2627SWRLCP02/20261207160200_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/leaders/BT2627SWRLCP02/20261207160200_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/leaders/BT2627SWRLCP02/20261207160200_s_04.jpg"
+   ],
+   "story_urls": [],
+   "caption": "🎯⛷️ Les meilleurs tireurs et les plus rapides à ski de la saison\nTop 5 hommes et femmes, et la place des Bleus.\nPlutôt tir ou plutôt ski ? 👇\n📌 Enregistre pour suivre l'évolution\n\n#biathlon #tir #ski #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : 🎯⛷️ Les meilleurs tireurs et les plus rapides à ski de la saison (visuel 1/4)",
+    "Tour de pénalité, statistiques de biathlon : 🎯⛷️ Les meilleurs tireurs et les plus rapides à ski de la saison (visuel 2/4)",
+    "Tour de pénalité, statistiques de biathlon : 🎯⛷️ Les meilleurs tireurs et les plus rapides à ski de la saison (visuel 3/4)",
+    "Tour de pénalité, statistiques de biathlon : 🎯⛷️ Les meilleurs tireurs et les plus rapides à ski de la saison (visuel 4/4)"
+   ],
+   "created": "2026-12-07T17:01:46.251540+01:00",
+   "expires": "2026-12-08T13:01:46.251540+01:00",
+   "files": [
+    "out/leaders_BT2627SWRLCP02/s_01.jpg",
+    "out/leaders_BT2627SWRLCP02/s_02.jpg",
+    "out/leaders_BT2627SWRLCP02/s_03.jpg",
+    "out/leaders_BT2627SWRLCP02/s_04.jpg"
+   ],
+   "ig_id": "17892890772475473",
+   "ig_story_ids": [],
+   "published": "2026-12-07T17:01:46.251540+01:00"
   }
  },
  "tg_offset": 969544682,
