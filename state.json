@@ -1914,6 +1914,35 @@
    "ig_id": "18137648878742503",
    "ig_story_ids": [],
    "published": "2026-12-08T09:01:30.757105+01:00"
+  },
+  "duel:BT2627SWRLCP02": {
+   "kind": "duel",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/duel/BT2627SWRLCP02/20261208161207_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/duel/BT2627SWRLCP02/20261208161207_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/duel/BT2627SWRLCP02/20261208161207_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/duel/BT2627SWRLCP02/20261208161207_s_04.jpg"
+   ],
+   "story_urls": [],
+   "caption": "⚔️ Le duel de la semaine\n\nFemmes : Oceane Michelon (FRA, 1re du général, 225 pts, 0 victoire(s)) contre Karoline Offigstad Knotten (NOR, 2e, 216 pts, 0 victoire(s)). Écart 9 pts. Face-à-face cette saison : 3-1.\nHommes : Campbell Wright (USA, 1er du général, 280 pts, 1 victoire(s)) contre Eric Perrot (FRA, 2e, 275 pts, 2 victoire(s)). Écart 5 pts. Face-à-face cette saison : 1-3.\n\nQui finira devant à la fin de la saison ?\n\n#biathlon #duel #oceanemichelon #karolineoffigstadknotten #biathlonfrance",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : ⚔️ Le duel de la semaine (visuel 1/4)",
+    "Tour de pénalité, statistiques de biathlon : ⚔️ Le duel de la semaine (visuel 2/4)",
+    "Tour de pénalité, statistiques de biathlon : ⚔️ Le duel de la semaine (visuel 3/4)",
+    "Tour de pénalité, statistiques de biathlon : ⚔️ Le duel de la semaine (visuel 4/4)"
+   ],
+   "created": "2026-12-08T17:11:54.469052+01:00",
+   "expires": "2026-12-09T13:11:54.469052+01:00",
+   "files": [
+    "out/duel_BT2627SWRLCP02/s_01.jpg",
+    "out/duel_BT2627SWRLCP02/s_02.jpg",
+    "out/duel_BT2627SWRLCP02/s_03.jpg",
+    "out/duel_BT2627SWRLCP02/s_04.jpg"
+   ],
+   "ig_id": "18142685299754817",
+   "ig_story_ids": [],
+   "published": "2026-12-08T17:11:54.469052+01:00"
   }
  },
  "tg_offset": 969544682,
