@@ -1832,6 +1832,47 @@
    "ig_id": "17892890772475473",
    "ig_story_ids": [],
    "published": "2026-12-07T17:01:46.251540+01:00"
+  },
+  "bleus:BT2627SWRLCP02:SW": {
+   "kind": "bleus",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP02/SW/20261208070208_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP02/SW/20261208070208_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP02/SW/20261208070208_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP02/SW/20261208070208_s_04.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP02/SW/20261208070208_s_05.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP02/SW/20261208070208_s_06.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP02/SW/20261208070208_s_07.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP02/SW/20261208070208_s_08.jpg"
+   ],
+   "story_urls": [],
+   "caption": "🇫🇷 Le week-end des Françaises à Hochfilzen\nRésultats, tir et forme de chaque athlète, week-end et saison, dans le carrousel 👉\nQuelle Française vous a le plus marqué ?\n\n#biathlon #equipedefrance #oceanemichelon #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises à Hochfilzen (visuel 1/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises à Hochfilzen (visuel 2/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises à Hochfilzen (visuel 3/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises à Hochfilzen (visuel 4/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises à Hochfilzen (visuel 5/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises à Hochfilzen (visuel 6/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises à Hochfilzen (visuel 7/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises à Hochfilzen (visuel 8/8)"
+   ],
+   "created": "2026-12-08T08:01:51.321996+01:00",
+   "expires": "2026-12-09T04:01:51.321996+01:00",
+   "files": [
+    "out/bleus_BT2627SWRLCP02_SW/s_01.jpg",
+    "out/bleus_BT2627SWRLCP02_SW/s_02.jpg",
+    "out/bleus_BT2627SWRLCP02_SW/s_03.jpg",
+    "out/bleus_BT2627SWRLCP02_SW/s_04.jpg",
+    "out/bleus_BT2627SWRLCP02_SW/s_05.jpg",
+    "out/bleus_BT2627SWRLCP02_SW/s_06.jpg",
+    "out/bleus_BT2627SWRLCP02_SW/s_07.jpg",
+    "out/bleus_BT2627SWRLCP02_SW/s_08.jpg"
+   ],
+   "ig_id": "18008271557834622",
+   "ig_story_ids": [],
+   "published": "2026-12-08T08:01:51.321996+01:00"
   }
  },
  "tg_offset": 969544682,
