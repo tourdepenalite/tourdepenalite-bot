@@ -1873,6 +1873,47 @@
    "ig_id": "18008271557834622",
    "ig_story_ids": [],
    "published": "2026-12-08T08:01:51.321996+01:00"
+  },
+  "bleus:BT2627SWRLCP02:SM": {
+   "kind": "bleus",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP02/SM/20261208080142_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP02/SM/20261208080142_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP02/SM/20261208080142_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP02/SM/20261208080142_s_04.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP02/SM/20261208080142_s_05.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP02/SM/20261208080142_s_06.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP02/SM/20261208080142_s_07.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP02/SM/20261208080142_s_08.jpg"
+   ],
+   "story_urls": [],
+   "caption": "🇫🇷 Le week-end des Français à Hochfilzen\nRésultats, tir et forme de chaque athlète, week-end et saison, dans le carrousel 👉\nQuel Français vous a le plus marqué ?\n\n#biathlon #equipedefrance #ericperrot #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Français à Hochfilzen (visuel 1/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Français à Hochfilzen (visuel 2/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Français à Hochfilzen (visuel 3/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Français à Hochfilzen (visuel 4/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Français à Hochfilzen (visuel 5/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Français à Hochfilzen (visuel 6/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Français à Hochfilzen (visuel 7/8)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Français à Hochfilzen (visuel 8/8)"
+   ],
+   "created": "2026-12-08T09:01:30.757105+01:00",
+   "expires": "2026-12-09T05:01:30.757105+01:00",
+   "files": [
+    "out/bleus_BT2627SWRLCP02_SM/s_01.jpg",
+    "out/bleus_BT2627SWRLCP02_SM/s_02.jpg",
+    "out/bleus_BT2627SWRLCP02_SM/s_03.jpg",
+    "out/bleus_BT2627SWRLCP02_SM/s_04.jpg",
+    "out/bleus_BT2627SWRLCP02_SM/s_05.jpg",
+    "out/bleus_BT2627SWRLCP02_SM/s_06.jpg",
+    "out/bleus_BT2627SWRLCP02_SM/s_07.jpg",
+    "out/bleus_BT2627SWRLCP02_SM/s_08.jpg"
+   ],
+   "ig_id": "18137648878742503",
+   "ig_story_ids": [],
+   "published": "2026-12-08T09:01:30.757105+01:00"
   }
  },
  "tg_offset": 969544682,
