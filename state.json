@@ -1972,6 +1972,53 @@
    "ig_id": "18075293957789728",
    "ig_story_ids": [],
    "published": "2026-12-09T08:01:42.588916+01:00"
+  },
+  "profils:2026-12-09": {
+   "kind": "profils",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/profils/2026-12-09/20261209110203_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/profils/2026-12-09/20261209110203_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/profils/2026-12-09/20261209110203_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/profils/2026-12-09/20261209110203_s_04.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/profils/2026-12-09/20261209110203_s_05.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/profils/2026-12-09/20261209110203_s_06.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/profils/2026-12-09/20261209110203_s_07.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/profils/2026-12-09/20261209110203_s_08.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/profils/2026-12-09/20261209110203_s_09.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/profils/2026-12-09/20261209110203_s_10.jpg"
+   ],
+   "story_urls": [],
+   "caption": "📊 Le profil des 5 meilleurs Français et Françaises\nSki, tir, pas de tir : leurs forces, le dernier week-end et sur la saison.\nNotes sur 100 : 100 = meilleur du peloton, 50 = milieu de peloton.\nQui a le profil le plus complet ? 👇\n\n#biathlon #profil #equipedefrance #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : 📊 Le profil des 5 meilleurs Français et Françaises (visuel 1/10)",
+    "Tour de pénalité, statistiques de biathlon : 📊 Le profil des 5 meilleurs Français et Françaises (visuel 2/10)",
+    "Tour de pénalité, statistiques de biathlon : 📊 Le profil des 5 meilleurs Français et Françaises (visuel 3/10)",
+    "Tour de pénalité, statistiques de biathlon : 📊 Le profil des 5 meilleurs Français et Françaises (visuel 4/10)",
+    "Tour de pénalité, statistiques de biathlon : 📊 Le profil des 5 meilleurs Français et Françaises (visuel 5/10)",
+    "Tour de pénalité, statistiques de biathlon : 📊 Le profil des 5 meilleurs Français et Françaises (visuel 6/10)",
+    "Tour de pénalité, statistiques de biathlon : 📊 Le profil des 5 meilleurs Français et Françaises (visuel 7/10)",
+    "Tour de pénalité, statistiques de biathlon : 📊 Le profil des 5 meilleurs Français et Françaises (visuel 8/10)",
+    "Tour de pénalité, statistiques de biathlon : 📊 Le profil des 5 meilleurs Français et Françaises (visuel 9/10)",
+    "Tour de pénalité, statistiques de biathlon : 📊 Le profil des 5 meilleurs Français et Françaises (visuel 10/10)"
+   ],
+   "created": "2026-12-09T12:01:47.238135+01:00",
+   "expires": "2026-12-10T08:01:47.238135+01:00",
+   "files": [
+    "out/profils_2026-12-09/s_01.jpg",
+    "out/profils_2026-12-09/s_02.jpg",
+    "out/profils_2026-12-09/s_03.jpg",
+    "out/profils_2026-12-09/s_04.jpg",
+    "out/profils_2026-12-09/s_05.jpg",
+    "out/profils_2026-12-09/s_06.jpg",
+    "out/profils_2026-12-09/s_07.jpg",
+    "out/profils_2026-12-09/s_08.jpg",
+    "out/profils_2026-12-09/s_09.jpg",
+    "out/profils_2026-12-09/s_10.jpg"
+   ],
+   "ig_id": "18100055141149769",
+   "ig_story_ids": [],
+   "published": "2026-12-09T12:01:47.238135+01:00"
   }
  },
  "tg_offset": 969544682,
