@@ -2019,6 +2019,34 @@
    "ig_id": "18100055141149769",
    "ig_story_ids": [],
    "published": "2026-12-09T12:01:47.238135+01:00"
+  },
+  "prog:BT2627SWRLCP03": {
+   "kind": "programme",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/prog/BT2627SWRLCP03/20261209170202_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/prog/BT2627SWRLCP03/20261209170202_s_02.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/prog/BT2627SWRLCP03/20261209170202_s_03.jpg"
+   ],
+   "caption": "📅 Le programme de la Coupe du monde de biathlon au Grand Bornand\n6 courses en 4 jours, heures françaises dans le carrousel 👉\nEnregistrez le post pour ne rien manquer. Quelle course attendez-vous le plus ?\n\n#biathlon #legrandbornand #programme #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : 📅 Le programme de la Coupe du monde de biathlon au Grand Bornand (visuel 1/2)",
+    "Tour de pénalité, statistiques de biathlon : 📅 Le programme de la Coupe du monde de biathlon au Grand Bornand (visuel 2/2)"
+   ],
+   "created": "2026-12-09T18:01:50.887209+01:00",
+   "expires": "2026-12-10T14:01:50.887209+01:00",
+   "files": [
+    "out/prog_BT2627SWRLCP03/s_01.jpg",
+    "out/prog_BT2627SWRLCP03/s_02.jpg",
+    "out/prog_BT2627SWRLCP03/s_03.jpg"
+   ],
+   "ig_id": "17899520745683737",
+   "ig_story_ids": [
+    "18357393502283425"
+   ],
+   "published": "2026-12-09T18:01:50.887209+01:00"
   }
  },
  "tg_offset": 969544682,
