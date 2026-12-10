@@ -2050,6 +2050,31 @@
   },
   "ici:BT2627SWRLCP03": {
    "status": "skipped"
+  },
+  "pre:BT2627SWRLCP03SWSP": {
+   "kind": "avant_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP03SWSP/20261210111631_s_01.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP03SWSP/20261210111631_s_02.jpg"
+   ],
+   "caption": "Sprint femmes au Grand Bornand, Océane Michelon en embuscade 🎯\nBiathlon, Coupe du monde, sprint 7,5 km au Grand Bornand. Départ à 14h15.\nMarthe Krakstad Johansen affiche 98 % au tir sur les dernières courses.\nKaroline Offigstad Knotten et Océane Michelon sont à 95 %.\nLa Française va devoir viser juste face aux Norvégiennes.\nQui monte sur le podium du sprint ?\n\n#biathlon #legrandbornand #oceanemichelon #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : Sprint femmes au Grand Bornand, Océane Michelon en embuscade 🎯 (visuel 1/1)"
+   ],
+   "created": "2026-12-10T12:16:25.358620+01:00",
+   "expires": "2026-12-10T14:15:00+01:00",
+   "files": [
+    "out/pre_BT2627SWRLCP03SWSP/s_01.jpg",
+    "out/pre_BT2627SWRLCP03SWSP/s_02.jpg"
+   ],
+   "ig_id": "18244371385316034",
+   "ig_story_ids": [
+    "18139860946678924"
+   ],
+   "published": "2026-12-10T12:16:25.358620+01:00"
   }
  },
  "tg_offset": 969544682,
