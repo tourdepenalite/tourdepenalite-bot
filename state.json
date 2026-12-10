@@ -2478,6 +2478,10 @@
   "BT2627SWRLCP02SMRL": {
    "sig": "80f202e8cb30c9c9450f6ff41a355a0f",
    "status": "Unofficial | Unofficial"
+  },
+  "BT2627SWRLCP03SWSP": {
+   "sig": "74faf5bb7e039e808761d692174ef36c",
+   "status": "Running | Running"
   }
  },
  "anniv_list": "2026-12-07"
