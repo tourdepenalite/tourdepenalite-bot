@@ -2169,6 +2169,23 @@
    ],
    "published": "2026-12-10T15:51:13.639161+01:00",
    "complete": true
+  },
+  "reel:BT2627SWRLCP03SWSP": {
+   "kind": "reel",
+   "status": "published",
+   "urls": [],
+   "story_urls": [],
+   "video_url": "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/reel/BT2627SWRLCP03SWSP/20261210145656_reel.mp4",
+   "thumb_ms": 1600,
+   "caption": "Elvira Oeberg gagne sans faute après être partie 46e 🔥\nBiathlon, Coupe du monde : la course rejouée tir par tir.\nAprès le tir 1, Arneklev devant, Vittozzi deuxième, Gandler troisième. Après le tir 2, Oeberg prend la tête.\nMeilleure Française : Océane Michelon, 6e.\nQue retenir de cette course ?\n\n#biathlon #legrandbornand #elviraoeberg #biathlonfrance #coupedumondebiathlon",
+   "created": "2026-12-10T15:56:01.348952+01:00",
+   "expires": "2026-12-11T11:56:01.348952+01:00",
+   "files": [
+    "out/reel_BT2627SWRLCP03SWSP/reel.mp4"
+   ],
+   "ig_id": "18134150932701772",
+   "ig_story_ids": [],
+   "published": "2026-12-10T15:56:01.348952+01:00"
   }
  },
  "tg_offset": 969544682,
