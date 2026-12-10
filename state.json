@@ -2116,6 +2116,59 @@
   },
   "tri:BT2627SWRLCP03SWSP": {
    "status": "skipped"
+  },
+  "post:BT2627SWRLCP03SWSP": {
+   "kind": "apres_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SWSP/20261210145127_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SWSP/20261210145127_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SWSP/20261210145127_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SWSP/20261210145127_s_04.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SWSP/20261210145127_s_05.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SWSP/20261210145127_s_06.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SWSP/20261210145127_s_07.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SWSP/20261210145127_s_08.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SWSP/20261210145127_s_09.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SWSP/20261210145127_s_10.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SWSP/20261210145127_s_11.jpg"
+   ],
+   "caption": "🏆 Elvira Oeberg remporte le sprint femmes 7,5 km au Grand Bornand\nCoupe du monde de biathlon, le podium : Elvira Oeberg, Lisa Vittozzi (+20.5), Karoline Offigstad Knotten (+24.3).\n🇫🇷 Meilleure Française : Oceane Michelon, 6e.\nSki, tir et fiche de chaque Bleue dans le carrousel 👉\nQui vous a le plus impressionné aujourd'hui ?\n\n#biathlon #legrandbornand #elviraoeberg #oceanemichelon #biathlonfrance",
+   "alts": [
+    "Top 10 : 1. Elvira Oeberg (SWE, sans faute), 2. Lisa Vittozzi (ITA, sans faute), 3. Karoline Offigstad Knotten (NOR, sans faute), 4. Maren Kirkeeide (NOR, 1 faute), 5. Julia Kink (GER, 1 faute), 6. Oceane Michelon (FRA, 1 faute), 7. Sonja Leinamo (FIN, sans faute), 8. Anna Gandler (AUT, 1 faute), 9. Dunja Zdouc (AUT, sans faute), 10. Aita Gasparin (SUI, sans faute).",
+    "Stat du jour : Kirkeeide, meilleur temps de ski. Maren Kirkeeide (NOR) signe le meilleur temps de ski mais finit 4e avec 1 faute.",
+    "Fiche de Oceane Michelon : 6e, 5e temps de ski, 9/10 au tir.",
+    "Fiche de Gilonne Guigonnat : 12e, 24e temps de ski, 10/10 au tir.",
+    "Fiche de Lou Jeanmonnot : 15e, 9e temps de ski, 8/10 au tir.",
+    "Fiche de Julia Simon : 16e, 12e temps de ski, 8/10 au tir.",
+    "Fiche de Justine Braisaz-Bouchet : 51e, 16e temps de ski, 7/10 au tir.",
+    "Fiche de Sophie Chauveau : 68e, 44e temps de ski, 7/10 au tir.",
+    "Podium du sprint femmes 7,5 km de Coupe du monde de biathlon au Grand Bornand : 1. Elvira Oeberg (SWE), 2. Lisa Vittozzi (ITA), 3. Karoline Offigstad Knotten (NOR)."
+   ],
+   "created": "2026-12-10T15:51:13.639161+01:00",
+   "expires": "2026-12-11T11:51:13.639161+01:00",
+   "files": [
+    "out/post_BT2627SWRLCP03SWSP/s_01.jpg",
+    "out/post_BT2627SWRLCP03SWSP/s_02.jpg",
+    "out/post_BT2627SWRLCP03SWSP/s_03.jpg",
+    "out/post_BT2627SWRLCP03SWSP/s_04.jpg",
+    "out/post_BT2627SWRLCP03SWSP/s_05.jpg",
+    "out/post_BT2627SWRLCP03SWSP/s_06.jpg",
+    "out/post_BT2627SWRLCP03SWSP/s_07.jpg",
+    "out/post_BT2627SWRLCP03SWSP/s_08.jpg",
+    "out/post_BT2627SWRLCP03SWSP/s_09.jpg",
+    "out/post_BT2627SWRLCP03SWSP/s_10.jpg",
+    "out/post_BT2627SWRLCP03SWSP/s_11.jpg"
+   ],
+   "ig_id": "17961254049277685",
+   "ig_story_ids": [
+    "18121498087824987",
+    "18124207958106383"
+   ],
+   "published": "2026-12-10T15:51:13.639161+01:00",
+   "complete": true
   }
  },
  "tg_offset": 969544682,
