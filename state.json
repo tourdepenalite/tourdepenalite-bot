@@ -2113,6 +2113,9 @@
     "18223174123342455"
    ],
    "published": "2026-12-10T14:16:08.420544+01:00"
+  },
+  "tri:BT2627SWRLCP03SWSP": {
+   "status": "skipped"
   }
  },
  "tg_offset": 969544682,
@@ -2481,7 +2484,8 @@
   },
   "BT2627SWRLCP03SWSP": {
    "sig": "04ac2aa0d763907d63487cd7d471eb57",
-   "status": "Unofficial | Final"
+   "status": "Unofficial | Final",
+   "ready_at": "2026-12-10T15:45:50.583703+01:00"
   }
  },
  "anniv_list": "2026-12-07"
