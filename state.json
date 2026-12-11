@@ -2252,6 +2252,59 @@
   },
   "tri:BT2627SWRLCP03SMSP": {
    "status": "skipped"
+  },
+  "post:BT2627SWRLCP03SMSP": {
+   "kind": "apres_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SMSP/20261211150232_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SMSP/20261211150232_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SMSP/20261211150232_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SMSP/20261211150232_s_04.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SMSP/20261211150232_s_05.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SMSP/20261211150232_s_06.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SMSP/20261211150232_s_07.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SMSP/20261211150232_s_08.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SMSP/20261211150232_s_09.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SMSP/20261211150232_s_10.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/post/BT2627SWRLCP03SMSP/20261211150232_s_11.jpg"
+   ],
+   "caption": "🏆 Sebastian Samuelsson remporte le sprint hommes 10 km au Grand Bornand\nCoupe du monde de biathlon, le podium : Sebastian Samuelsson, Campbell Wright (+0.8), Martin Ponsiluoma (+12.7).\n🇫🇷 Meilleur Français : Eric Perrot, 6e.\nSki, tir et fiche de chaque Bleu dans le carrousel 👉\nQui vous a le plus impressionné aujourd'hui ?\n\n#biathlon #legrandbornand #sebastiansamuelsson #ericperrot #biathlonfrance",
+   "alts": [
+    "Top 10 : 1. Sebastian Samuelsson (SWE, sans faute), 2. Campbell Wright (USA, sans faute), 3. Martin Ponsiluoma (SWE, sans faute), 4. Johan-Olav Smoerdal Botn (NOR, sans faute), 5. Sturla Holm Laegreid (NOR, sans faute), 6. Eric Perrot (FRA, 1 faute), 7. Michal Krcmar (CZE, sans faute), 8. Viktor Brandt (SWE, 1 faute), 9. Tommaso Giacomel (ITA, 2 fautes), 10. Philipp Nawrath (GER, sans faute).",
+    "Stat du jour : Wright, meilleur temps de ski. Campbell Wright (USA) signe le meilleur temps de ski mais finit 2e avec 0 faute.",
+    "Fiche de Eric Perrot : 6e, 6e temps de ski, 9/10 au tir.",
+    "Fiche de Fabien Claude : 12e, 11e temps de ski, 9/10 au tir.",
+    "Fiche de Oscar Lombardot : 16e, 16e temps de ski, 9/10 au tir.",
+    "Fiche de Gaetan Paturel : 18e, 21e temps de ski, 9/10 au tir.",
+    "Fiche de Emilien Claude : 20e, 34e temps de ski, 9/10 au tir.",
+    "Fiche de Quentin Fillon Maillet : 42e, 10e temps de ski, 6/10 au tir.",
+    "Podium du sprint hommes 10 km de Coupe du monde de biathlon au Grand Bornand : 1. Sebastian Samuelsson (SWE), 2. Campbell Wright (USA), 3. Martin Ponsiluoma (SWE)."
+   ],
+   "created": "2026-12-11T16:02:20.286811+01:00",
+   "expires": "2026-12-12T12:02:20.286811+01:00",
+   "files": [
+    "out/post_BT2627SWRLCP03SMSP/s_01.jpg",
+    "out/post_BT2627SWRLCP03SMSP/s_02.jpg",
+    "out/post_BT2627SWRLCP03SMSP/s_03.jpg",
+    "out/post_BT2627SWRLCP03SMSP/s_04.jpg",
+    "out/post_BT2627SWRLCP03SMSP/s_05.jpg",
+    "out/post_BT2627SWRLCP03SMSP/s_06.jpg",
+    "out/post_BT2627SWRLCP03SMSP/s_07.jpg",
+    "out/post_BT2627SWRLCP03SMSP/s_08.jpg",
+    "out/post_BT2627SWRLCP03SMSP/s_09.jpg",
+    "out/post_BT2627SWRLCP03SMSP/s_10.jpg",
+    "out/post_BT2627SWRLCP03SMSP/s_11.jpg"
+   ],
+   "ig_id": "18460409599126098",
+   "ig_story_ids": [
+    "18027057386928690",
+    "18120052262045356"
+   ],
+   "published": "2026-12-11T16:02:20.286811+01:00",
+   "complete": true
   }
  },
  "tg_offset": 969544682,
@@ -2625,7 +2678,7 @@
   },
   "BT2627SWRLCP03SMSP": {
    "sig": "8fab1fa8c74278691c1743920b49cae9",
-   "status": "Unofficial | Final",
+   "status": "Final | Final",
    "ready_at": "2026-12-11T15:38:41.082478+01:00"
   }
  },
