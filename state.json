@@ -2230,6 +2230,25 @@
     "18109356734149895"
    ],
    "published": "2026-12-11T13:05:52.998850+01:00"
+  },
+  "go:BT2627SWRLCP03SMSP": {
+   "kind": "depart",
+   "status": "published",
+   "urls": [],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/go/BT2627SWRLCP03SMSP/20261211131650_s_01.jpg"
+   ],
+   "caption": "",
+   "alts": [],
+   "created": "2026-12-11T14:16:42.572558+01:00",
+   "expires": "2026-12-11T14:45:00+01:00",
+   "files": [
+    "out/go_BT2627SWRLCP03SMSP/s_01.jpg"
+   ],
+   "ig_story_ids": [
+    "18009115035031360"
+   ],
+   "published": "2026-12-11T14:16:42.572558+01:00"
   }
  },
  "tg_offset": 969544682,
