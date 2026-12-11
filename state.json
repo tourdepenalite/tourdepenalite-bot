@@ -2305,6 +2305,23 @@
    ],
    "published": "2026-12-11T16:02:20.286811+01:00",
    "complete": true
+  },
+  "reel:BT2627SWRLCP03SMSP": {
+   "kind": "reel",
+   "status": "published",
+   "urls": [],
+   "story_urls": [],
+   "video_url": "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/reel/BT2627SWRLCP03SMSP/20261211150733_reel.mp4",
+   "thumb_ms": 1600,
+   "caption": "Samuelsson gagne sans faute, parti 39e 🎯\nBiathlon, Coupe du monde : la course rejouée tir par tir.\nAprès le tir 1, Fabien Claude mène devant Giacomel et Wright.\nAprès le tir 2, Samuelsson passe en tête, devant Wright et Laegreid.\nMeilleur Français : Éric Perrot, 6e.\nTon favori sur cette course, c'était qui ?\n\n#biathlon #legrandbornand #sebastiansamuelsson #biathlonfrance #coupedumondebiathlon",
+   "created": "2026-12-11T16:06:45.070259+01:00",
+   "expires": "2026-12-12T12:06:45.070259+01:00",
+   "files": [
+    "out/reel_BT2627SWRLCP03SMSP/reel.mp4"
+   ],
+   "ig_id": "18204123181389903",
+   "ig_story_ids": [],
+   "published": "2026-12-11T16:06:45.070259+01:00"
   }
  },
  "tg_offset": 969544682,
