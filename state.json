@@ -2186,6 +2186,31 @@
    "ig_id": "18134150932701772",
    "ig_story_ids": [],
    "published": "2026-12-10T15:56:01.348952+01:00"
+  },
+  "pre:BT2627SWRLCP03SMSP": {
+   "kind": "avant_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP03SMSP/20261211111632_s_01.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP03SMSP/20261211111632_s_02.jpg"
+   ],
+   "caption": "Perrot, 2 victoires sur 4 courses, sprint au Grand Bornand 🔥\nLe sprint hommes 10 km de Coupe du monde de biathlon part à 14:15.\nEric Perrot (FRA) vient de gagner 2 des 4 dernières courses.\nCampbell Wright (USA) affiche 95 % au tir sur les dernières courses.\nPhilipp Nawrath (GER) tourne autour de la 8e place en moyenne sur les 4 dernières courses.\nEric Perrot peut-il faire plaisir au public français sur la piste du Grand Bornand ?\n\n#biathlon #legrandbornand #campbellwright #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : Perrot, 2 victoires sur 4 courses, sprint au Grand Bornand 🔥 (visuel 1/1)"
+   ],
+   "created": "2026-12-11T12:16:26.021950+01:00",
+   "expires": "2026-12-11T14:15:00+01:00",
+   "files": [
+    "out/pre_BT2627SWRLCP03SMSP/s_01.jpg",
+    "out/pre_BT2627SWRLCP03SMSP/s_02.jpg"
+   ],
+   "ig_id": "18085796969744241",
+   "ig_story_ids": [
+    "17928975207442717"
+   ],
+   "published": "2026-12-11T12:16:26.021950+01:00"
   }
  },
  "tg_offset": 969544682,
