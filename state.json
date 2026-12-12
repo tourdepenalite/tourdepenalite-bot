@@ -2322,6 +2322,31 @@
    "ig_id": "18204123181389903",
    "ig_story_ids": [],
    "published": "2026-12-11T16:06:45.070259+01:00"
+  },
+  "pre:BT2627SWRLCP03SWPU": {
+   "kind": "avant_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP03SWPU/20261212091636_s_01.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP03SWPU/20261212091636_s_02.jpg"
+   ],
+   "caption": "Elvira Oeberg part en tête de la poursuite 🎯\nBiathlon, Coupe du monde, Le Grand Bornand. Poursuite femmes 10 km, départ à 12:15.\nLisa Vittozzi part 2e, à +20.5.\nKaroline Offigstad Knotten part 3e, à +24.3.\nQui va s'imposer sur cette poursuite ?\n\n#biathlon #legrandbornand #elviraoeberg #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : Elvira Oeberg part en tête de la poursuite 🎯 (visuel 1/1)"
+   ],
+   "created": "2026-12-12T10:16:26.191445+01:00",
+   "expires": "2026-12-12T12:15:00+01:00",
+   "files": [
+    "out/pre_BT2627SWRLCP03SWPU/s_01.jpg",
+    "out/pre_BT2627SWRLCP03SWPU/s_02.jpg"
+   ],
+   "ig_id": "18094914062267681",
+   "ig_story_ids": [
+    "18118245482171564"
+   ],
+   "published": "2026-12-12T10:16:26.191445+01:00"
   }
  },
  "tg_offset": 969544682,
