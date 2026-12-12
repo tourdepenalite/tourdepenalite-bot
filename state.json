@@ -2537,6 +2537,25 @@
     "18082274891756601"
    ],
    "published": "2026-12-12T14:46:28.991672+01:00"
+  },
+  "tri:BT2627SWRLCP03SMPU": {
+   "kind": "tricolore",
+   "status": "published",
+   "urls": [],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/tri/BT2627SWRLCP03SMPU/20261212144611_s_01.jpg"
+   ],
+   "caption": "🇫🇷 Victoire ou podium français",
+   "alts": [],
+   "created": "2026-12-12T15:46:08.193103+01:00",
+   "expires": "2026-12-13T11:46:08.193103+01:00",
+   "files": [
+    "out/tri_BT2627SWRLCP03SMPU/s_01.jpg"
+   ],
+   "ig_story_ids": [
+    "17958856653295808"
+   ],
+   "published": "2026-12-12T15:46:08.193103+01:00"
   }
  },
  "tg_offset": 969544682,
@@ -2920,7 +2939,8 @@
   },
   "BT2627SWRLCP03SMPU": {
    "sig": "b79b52cc6de740277aee0a83df06207c",
-   "status": "Unofficial | Unofficial"
+   "status": "Unofficial | Unofficial",
+   "ready_at": "2026-12-12T15:46:08.193103+01:00"
   }
  },
  "anniv_list": "2026-12-07"
