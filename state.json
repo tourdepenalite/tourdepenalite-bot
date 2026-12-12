@@ -2482,6 +2482,23 @@
    ],
    "published": "2026-12-12T13:16:01.050474+01:00",
    "complete": true
+  },
+  "reel:BT2627SWRLCP03SWPU": {
+   "kind": "reel",
+   "status": "published",
+   "urls": [],
+   "story_urls": [],
+   "video_url": "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/reel/BT2627SWRLCP03SWPU/20261212122159_reel.mp4",
+   "thumb_ms": 1600,
+   "caption": "Kirkeeide prend la tête au 4e tir, sans aucune faute 🎯\n\nBiathlon, Coupe du monde : Maren Kirkeeide (NOR) l'emporte au bout du suspense.\nElle est 3e après le tir 1 et le tir 2, puis 2e après le tir 3.\nOeberg menait jusque-là. Vittozzi restait dans le coup.\nTir par tir, la course se rejoue dans ce Reel.\n\nSelon toi, quel tir a fait la différence ?\n\n#biathlon #legrandbornand #marenkirkeeide #biathlonfrance #coupedumondebiathlon",
+   "created": "2026-12-12T13:21:13.229690+01:00",
+   "expires": "2026-12-13T09:21:13.229690+01:00",
+   "files": [
+    "out/reel_BT2627SWRLCP03SWPU/reel.mp4"
+   ],
+   "ig_id": "18084210794391680",
+   "ig_story_ids": [],
+   "published": "2026-12-12T13:21:13.229690+01:00"
   }
  },
  "tg_offset": 969544682,
