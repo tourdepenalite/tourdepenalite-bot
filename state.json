@@ -2385,6 +2385,31 @@
     "17959211034319868"
    ],
    "published": "2026-12-12T12:16:14.942893+01:00"
+  },
+  "pre:BT2627SWRLCP03SMPU": {
+   "kind": "avant_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP03SMPU/20261212114613_s_01.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP03SMPU/20261212114613_s_02.jpg"
+   ],
+   "caption": "Samuelsson part en tête de la poursuite au Grand Bornand 🔥\n\nBiathlon, Coupe du monde, poursuite hommes 12,5 km. Départ à 14:45.\nCampbell Wright (USA) part 2e, à +0.8. Martin Ponsiluoma (SWE) part 3e, à +12.7.\nLe Grand Bornand va nous offrir un sacré duel.\n\nQui s'impose selon vous ?\n\n#biathlon #legrandbornand #sebastiansamuelsson #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : Samuelsson part en tête de la poursuite au Grand Bornand 🔥 (visuel 1/1)"
+   ],
+   "created": "2026-12-12T12:46:07.570180+01:00",
+   "expires": "2026-12-12T14:45:00+01:00",
+   "files": [
+    "out/pre_BT2627SWRLCP03SMPU/s_01.jpg",
+    "out/pre_BT2627SWRLCP03SMPU/s_02.jpg"
+   ],
+   "ig_id": "18419855458089599",
+   "ig_story_ids": [
+    "18583376551075691"
+   ],
+   "published": "2026-12-12T12:46:07.570180+01:00"
   }
  },
  "tg_offset": 969544682,
