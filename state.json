@@ -2917,6 +2917,10 @@
    "sig": "d79c23e9aaf0c267936106fdfd71b007",
    "status": "Final | Final",
    "ready_at": "2026-12-12T13:16:01.050474+01:00"
+  },
+  "BT2627SWRLCP03SMPU": {
+   "sig": "026b2a89424df2bebdee682d7356dad7",
+   "status": "Running | Running"
   }
  },
  "anniv_list": "2026-12-07"
