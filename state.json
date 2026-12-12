@@ -2612,6 +2612,23 @@
    ],
    "published": "2026-12-12T16:46:28.285199+01:00",
    "complete": true
+  },
+  "reel:BT2627SWRLCP03SMPU": {
+   "kind": "reel",
+   "status": "published",
+   "urls": [],
+   "story_urls": [],
+   "video_url": "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/reel/BT2627SWRLCP03SMPU/20261212155214_reel.mp4",
+   "thumb_ms": 1600,
+   "caption": "🎯 Laegreid gagne sans aucune faute\n\nBiathlon, Coupe du monde : Sturla Holm Laegreid (NOR) signe un sans-faute au tir et s'impose.\nTroisième après le tir 1, il prend la tête au tir 3 et ne la lâche plus.\nEric Perrot termine 4e, meilleur Français.\nWright, Giacomel, Ponsiluoma : le Reel rejoue la course tir par tir.\n\nSelon toi, quel tir a fait basculer la course ?\n\n#biathlon #legrandbornand #sturlaholmlaegreid #biathlonfrance #coupedumondebiathlon",
+   "created": "2026-12-12T16:51:09.753812+01:00",
+   "expires": "2026-12-13T12:51:09.753812+01:00",
+   "files": [
+    "out/reel_BT2627SWRLCP03SMPU/reel.mp4"
+   ],
+   "ig_id": "18113765465275713",
+   "ig_story_ids": [],
+   "published": "2026-12-12T16:51:09.753812+01:00"
   }
  },
  "tg_offset": 969544682,
