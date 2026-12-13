@@ -2629,6 +2629,31 @@
    "ig_id": "18113765465275713",
    "ig_story_ids": [],
    "published": "2026-12-12T16:51:09.753812+01:00"
+  },
+  "pre:BT2627SWRLCP03SWMS": {
+   "kind": "avant_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP03SWMS/20261213091635_s_01.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP03SWMS/20261213091635_s_02.jpg"
+   ],
+   "caption": "⏱️ Mass start femmes 12,5 km au Grand Bornand, départ à 12:15\nNos favoris : Oceane Michelon, Karoline Offigstad Knotten, Lisa Vittozzi.\nVotre pronostic pour la victoire ? 👇\n\n#biathlon #legrandbornand #oceanemichelon #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : ⏱️ Mass start femmes 12,5 km au Grand Bornand, départ à 12:15 (visuel 1/1)"
+   ],
+   "created": "2026-12-13T10:16:25.401674+01:00",
+   "expires": "2026-12-13T12:15:00+01:00",
+   "files": [
+    "out/pre_BT2627SWRLCP03SWMS/s_01.jpg",
+    "out/pre_BT2627SWRLCP03SWMS/s_02.jpg"
+   ],
+   "ig_id": "17957857476269074",
+   "ig_story_ids": [
+    "18106259267539705"
+   ],
+   "published": "2026-12-13T10:16:25.401674+01:00"
   }
  },
  "tg_offset": 969544682,
