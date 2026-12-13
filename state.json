@@ -2692,6 +2692,31 @@
     "18135190645881465"
    ],
    "published": "2026-12-13T12:16:22.341517+01:00"
+  },
+  "pre:BT2627SWRLCP03SMMS": {
+   "kind": "avant_course",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP03SMMS/20261213114637_s_01.jpg"
+   ],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/pre/BT2627SWRLCP03SMMS/20261213114637_s_02.jpg"
+   ],
+   "caption": "Eric Perrot vise la mass start du Grand Bornand 🔥\nBiathlon, Coupe du monde, mass start hommes 15 km. Départ à 14:45.\nEric Perrot (FRA) arrive avec 2 victoires sur les 5 dernières courses.\nCampbell Wright (USA) affiche une moyenne de 4e sur ses 5 dernières courses. Johan-Olav Smoerdal Botn (NOR) tourne à la 6e place de moyenne.\nPerrot peut-il offrir une victoire française au Grand Bornand ?\n\n#biathlon #legrandbornand #ericperrot #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : Eric Perrot vise la mass start du Grand Bornand 🔥 (visuel 1/1)"
+   ],
+   "created": "2026-12-13T12:46:30.656328+01:00",
+   "expires": "2026-12-13T14:45:00+01:00",
+   "files": [
+    "out/pre_BT2627SWRLCP03SMMS/s_01.jpg",
+    "out/pre_BT2627SWRLCP03SMMS/s_02.jpg"
+   ],
+   "ig_id": "18390651196232392",
+   "ig_story_ids": [
+    "18114015437622031"
+   ],
+   "published": "2026-12-13T12:46:30.656328+01:00"
   }
  },
  "tg_offset": 969544682,
