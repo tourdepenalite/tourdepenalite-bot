@@ -3077,6 +3077,10 @@
    "sig": "628ff7aa7b69817e8cab849f7343dacd",
    "status": "Final | Final",
    "ready_at": "2026-12-12T15:46:08.193103+01:00"
+  },
+  "BT2627SWRLCP03SWMS": {
+   "sig": "73c1dff3f70a9b87e20d04be462191e9",
+   "status": "Running | Running"
   }
  },
  "anniv_list": "2026-12-07"
