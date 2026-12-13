@@ -2910,6 +2910,23 @@
    ],
    "published": "2026-12-13T15:46:24.749363+01:00",
    "complete": true
+  },
+  "reel:BT2627SWRLCP03SMMS": {
+   "kind": "reel",
+   "status": "published",
+   "urls": [],
+   "story_urls": [],
+   "video_url": "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/reel/BT2627SWRLCP03SMMS/20261213145219_reel.mp4",
+   "thumb_ms": 1600,
+   "caption": "⏪ Revivez la mass start hommes 15 km au Grand Bornand, tir par tir\nUldal s'impose, 1 faute.\nÀ quel tir la course s'est-elle jouée ? 👇\n\n#biathlon #legrandbornand #martinuldal #biathlonfrance #coupedumondebiathlon",
+   "created": "2026-12-13T15:51:07.142397+01:00",
+   "expires": "2026-12-14T11:51:07.142397+01:00",
+   "files": [
+    "out/reel_BT2627SWRLCP03SMMS/reel.mp4"
+   ],
+   "ig_id": "17898091602685262",
+   "ig_story_ids": [],
+   "published": "2026-12-13T15:51:07.142397+01:00"
   }
  },
  "tg_offset": 969544682,
