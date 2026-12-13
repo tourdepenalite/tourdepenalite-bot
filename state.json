@@ -2654,6 +2654,25 @@
     "18106259267539705"
    ],
    "published": "2026-12-13T10:16:25.401674+01:00"
+  },
+  "grid:BT2627SWRLCP03SWMS": {
+   "kind": "grille",
+   "status": "published",
+   "urls": [],
+   "story_urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/grid/BT2627SWRLCP03SWMS/20261213100621_s_01.jpg"
+   ],
+   "caption": "",
+   "alts": [],
+   "created": "2026-12-13T11:06:19.393002+01:00",
+   "expires": "2026-12-13T12:15:00+01:00",
+   "files": [
+    "out/grid_BT2627SWRLCP03SWMS/s_01.jpg"
+   ],
+   "ig_story_ids": [
+    "17996312457079095"
+   ],
+   "published": "2026-12-13T11:06:19.393002+01:00"
   }
  },
  "tg_offset": 969544682,
