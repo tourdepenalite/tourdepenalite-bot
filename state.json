@@ -2927,6 +2927,38 @@
    "ig_id": "17898091602685262",
    "ig_story_ids": [],
    "published": "2026-12-13T15:51:07.142397+01:00"
+  },
+  "bilan:BT2627SWRLCP03": {
+   "kind": "bilan",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bilan/BT2627SWRLCP03/20261214070149_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bilan/BT2627SWRLCP03/20261214070149_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bilan/BT2627SWRLCP03/20261214070149_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bilan/BT2627SWRLCP03/20261214070149_s_04.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bilan/BT2627SWRLCP03/20261214070149_s_05.jpg"
+   ],
+   "story_urls": [],
+   "caption": "Biathlon au Grand Bornand : 3 podiums français 🔥\n1 victoire française sur 6 courses individuelles en Coupe du monde.\nAu tir, les Français finissent à 88 %.\nElvira Oeberg devient la nouvelle leader.\nQuelle a été la plus belle course française de l'étape ?\n\n#biathlon #legrandbornand #bilan #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : Biathlon au Grand Bornand : 3 podiums français 🔥 (visuel 1/5)",
+    "Tour de pénalité, statistiques de biathlon : Biathlon au Grand Bornand : 3 podiums français 🔥 (visuel 2/5)",
+    "Tour de pénalité, statistiques de biathlon : Biathlon au Grand Bornand : 3 podiums français 🔥 (visuel 3/5)",
+    "Tour de pénalité, statistiques de biathlon : Biathlon au Grand Bornand : 3 podiums français 🔥 (visuel 4/5)",
+    "Tour de pénalité, statistiques de biathlon : Biathlon au Grand Bornand : 3 podiums français 🔥 (visuel 5/5)"
+   ],
+   "created": "2026-12-14T08:01:33.805177+01:00",
+   "expires": "2026-12-15T04:01:33.805177+01:00",
+   "files": [
+    "out/bilan_BT2627SWRLCP03/s_01.jpg",
+    "out/bilan_BT2627SWRLCP03/s_02.jpg",
+    "out/bilan_BT2627SWRLCP03/s_03.jpg",
+    "out/bilan_BT2627SWRLCP03/s_04.jpg",
+    "out/bilan_BT2627SWRLCP03/s_05.jpg"
+   ],
+   "ig_id": "18656388232046467",
+   "ig_story_ids": [],
+   "published": "2026-12-14T08:01:33.805177+01:00"
   }
  },
  "tg_offset": 969544682,
