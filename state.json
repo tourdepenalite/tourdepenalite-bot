@@ -3026,6 +3026,44 @@
    "ig_id": "18138123052781179",
    "ig_story_ids": [],
    "published": "2026-12-15T08:01:41.611195+01:00"
+  },
+  "bleus:BT2627SWRLCP03:SM": {
+   "kind": "bleus",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP03/SM/20261215080200_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP03/SM/20261215080200_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP03/SM/20261215080200_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP03/SM/20261215080200_s_04.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP03/SM/20261215080200_s_05.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP03/SM/20261215080200_s_06.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP03/SM/20261215080200_s_07.jpg"
+   ],
+   "story_urls": [],
+   "caption": "Eric Perrot 2e au général, Émilien Claude sur le podium 🔥\n\nLe bilan des Français en Coupe du monde de biathlon.\nEric Perrot : 4e en meilleur résultat, 92 % au tir. Emilien Claude : 3e, avec 96 % au tir, 7e au général.\nOscar Lombardot 15e, Gaetan Paturel 17e, Fabien Claude 21e et Quentin Fillon Maillet 25e.\n\nFais défiler pour voir le bilan de chaque Bleu. Quel Français t'a le plus marqué ?\n\n#biathlon #equipedefrance #ericperrot #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : Eric Perrot 2e au général, Émilien Claude sur le podium 🔥 (visuel 1/7)",
+    "Tour de pénalité, statistiques de biathlon : Eric Perrot 2e au général, Émilien Claude sur le podium 🔥 (visuel 2/7)",
+    "Tour de pénalité, statistiques de biathlon : Eric Perrot 2e au général, Émilien Claude sur le podium 🔥 (visuel 3/7)",
+    "Tour de pénalité, statistiques de biathlon : Eric Perrot 2e au général, Émilien Claude sur le podium 🔥 (visuel 4/7)",
+    "Tour de pénalité, statistiques de biathlon : Eric Perrot 2e au général, Émilien Claude sur le podium 🔥 (visuel 5/7)",
+    "Tour de pénalité, statistiques de biathlon : Eric Perrot 2e au général, Émilien Claude sur le podium 🔥 (visuel 6/7)",
+    "Tour de pénalité, statistiques de biathlon : Eric Perrot 2e au général, Émilien Claude sur le podium 🔥 (visuel 7/7)"
+   ],
+   "created": "2026-12-15T09:01:44.974579+01:00",
+   "expires": "2026-12-16T05:01:44.974579+01:00",
+   "files": [
+    "out/bleus_BT2627SWRLCP03_SM/s_01.jpg",
+    "out/bleus_BT2627SWRLCP03_SM/s_02.jpg",
+    "out/bleus_BT2627SWRLCP03_SM/s_03.jpg",
+    "out/bleus_BT2627SWRLCP03_SM/s_04.jpg",
+    "out/bleus_BT2627SWRLCP03_SM/s_05.jpg",
+    "out/bleus_BT2627SWRLCP03_SM/s_06.jpg",
+    "out/bleus_BT2627SWRLCP03_SM/s_07.jpg"
+   ],
+   "ig_id": "18121907063279992",
+   "ig_story_ids": [],
+   "published": "2026-12-15T09:01:44.974579+01:00"
   }
  },
  "tg_offset": 969544682,
