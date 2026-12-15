@@ -3064,6 +3064,35 @@
    "ig_id": "18121907063279992",
    "ig_story_ids": [],
    "published": "2026-12-15T09:01:44.974579+01:00"
+  },
+  "duel:BT2627SWRLCP03": {
+   "kind": "duel",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/duel/BT2627SWRLCP03/20261215160125_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/duel/BT2627SWRLCP03/20261215160125_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/duel/BT2627SWRLCP03/20261215160125_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/duel/BT2627SWRLCP03/20261215160125_s_04.jpg"
+   ],
+   "story_urls": [],
+   "caption": "⚔️ Le duel de la semaine\n\nFemmes : Elvira Oeberg (SWE, 1re du général, 431 pts, 3 victoire(s)) contre Oceane Michelon (FRA, 3e, 380 pts, 0 victoire(s)). Écart 51 pts. Face-à-face cette saison : 5-2.\nHommes : Campbell Wright (USA, 1er du général, 451 pts, 1 victoire(s)) contre Eric Perrot (FRA, 2e, 425 pts, 2 victoire(s)). Écart 26 pts. Face-à-face cette saison : 3-4.\n\nQui finira devant à la fin de la saison ?\n\n#biathlon #duel #elviraoeberg #oceanemichelon #biathlonfrance",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : ⚔️ Le duel de la semaine (visuel 1/4)",
+    "Tour de pénalité, statistiques de biathlon : ⚔️ Le duel de la semaine (visuel 2/4)",
+    "Tour de pénalité, statistiques de biathlon : ⚔️ Le duel de la semaine (visuel 3/4)",
+    "Tour de pénalité, statistiques de biathlon : ⚔️ Le duel de la semaine (visuel 4/4)"
+   ],
+   "created": "2026-12-15T17:01:14.997420+01:00",
+   "expires": "2026-12-16T13:01:14.997420+01:00",
+   "files": [
+    "out/duel_BT2627SWRLCP03/s_01.jpg",
+    "out/duel_BT2627SWRLCP03/s_02.jpg",
+    "out/duel_BT2627SWRLCP03/s_03.jpg",
+    "out/duel_BT2627SWRLCP03/s_04.jpg"
+   ],
+   "ig_id": "18353136169270265",
+   "ig_story_ids": [],
+   "published": "2026-12-15T17:01:14.997420+01:00"
   }
  },
  "tg_offset": 969544682,
