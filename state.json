@@ -2988,6 +2988,44 @@
    "ig_id": "18030938555922046",
    "ig_story_ids": [],
    "published": "2026-12-14T17:01:40.366633+01:00"
+  },
+  "bleus:BT2627SWRLCP03:SW": {
+   "kind": "bleus",
+   "status": "published",
+   "urls": [
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP03/SW/20261215070200_s_01.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP03/SW/20261215070200_s_02.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP03/SW/20261215070200_s_03.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP03/SW/20261215070200_s_04.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP03/SW/20261215070200_s_05.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP03/SW/20261215070200_s_06.jpg",
+    "https://kdlsbxrhdxxwuethmvpx.supabase.co/storage/v1/object/public/tdp-posts/bleus/BT2627SWRLCP03/SW/20261215070200_s_07.jpg"
+   ],
+   "story_urls": [],
+   "caption": "🇫🇷 Le week-end des Françaises au Grand Bornand\nRésultats, tir et forme de chaque athlète, week-end et saison, dans le carrousel 👉\nQuelle Française vous a le plus marqué ?\n\n#biathlon #equipedefrance #oceanemichelon #biathlonfrance #coupedumondebiathlon",
+   "alts": [
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises au Grand Bornand (visuel 1/7)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises au Grand Bornand (visuel 2/7)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises au Grand Bornand (visuel 3/7)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises au Grand Bornand (visuel 4/7)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises au Grand Bornand (visuel 5/7)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises au Grand Bornand (visuel 6/7)",
+    "Tour de pénalité, statistiques de biathlon : 🇫🇷 Le week-end des Françaises au Grand Bornand (visuel 7/7)"
+   ],
+   "created": "2026-12-15T08:01:41.611195+01:00",
+   "expires": "2026-12-16T04:01:41.611195+01:00",
+   "files": [
+    "out/bleus_BT2627SWRLCP03_SW/s_01.jpg",
+    "out/bleus_BT2627SWRLCP03_SW/s_02.jpg",
+    "out/bleus_BT2627SWRLCP03_SW/s_03.jpg",
+    "out/bleus_BT2627SWRLCP03_SW/s_04.jpg",
+    "out/bleus_BT2627SWRLCP03_SW/s_05.jpg",
+    "out/bleus_BT2627SWRLCP03_SW/s_06.jpg",
+    "out/bleus_BT2627SWRLCP03_SW/s_07.jpg"
+   ],
+   "ig_id": "18138123052781179",
+   "ig_story_ids": [],
+   "published": "2026-12-15T08:01:41.611195+01:00"
   }
  },
  "tg_offset": 969544682,
