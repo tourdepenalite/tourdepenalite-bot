@@ -18,7 +18,7 @@ import traceback
 import requests
 
 from . import captions, config, publish, stats, templates
-from .ibu import Client
+from .ibu import Client, IBUError
 from .render import render
 
 STATE = pathlib.Path(os.environ.get("TDP_STATE", "state.json"))
@@ -1050,6 +1050,16 @@ def run(now: dt.datetime):
     st = load_state()
     try:
         _run(st, now)
+        if st.get("ibu_down_since"):   # l'API IBU repond de nouveau
+            publish.notify(f"✅ L'API IBU répond de nouveau (panne depuis {st.pop('ibu_down_since')[11:16]}).")
+    except IBUError as exc:
+        # Panne de l'API IBU (biathlonresults.com) : rien a faire de notre cote. On ne fait pas echouer le
+        # passage (pas d'e-mail GitHub toutes les 5 min) et on previent une seule fois sur Telegram.
+        print("[IBU indisponible]", exc)
+        if not st.get("ibu_down_since"):
+            st["ibu_down_since"] = now.isoformat()
+            publish.notify("⚠️ L'API IBU (biathlonresults.com) ne répond pas. Le bot réessaie toutes les 5 min "
+                           "et te préviendra quand elle sera revenue.")
     finally:
         save_state(st)  # meme en cas d'erreur, pour ne pas perdre les decisions deja prises
 
