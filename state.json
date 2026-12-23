@@ -3140,6 +3140,11 @@
    "ig_id": "18027205091952564",
    "ig_story_ids": [],
    "published": "2026-12-16T12:01:25.661584+01:00"
+  },
+  "profils:2026-12-23": {
+   "status": "error",
+   "error": "Supabase 544 : {\"statusCode\":\"544\",\"error\":\"DatabaseTimeout\",\"message\":\"The connection to the database timed out\",\"code\":\"DatabaseTimeout\"} | cle de type sb_secret, 41 caracteres",
+   "attempts": 1
   }
  },
  "tg_offset": 969544682,
